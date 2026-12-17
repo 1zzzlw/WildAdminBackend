@@ -1,0 +1,536 @@
+{
+ "meta": {
+  "version": "1.1",
+  "type": "asset",
+  "name": "带种植池的木凳"
+ },
+ "geometry": {
+  "elements": [
+   {
+    "type": "primitive",
+    "id": "bench_base",
+    "shape": "box",
+    "position": [-0.214,0.085,0],
+    "dimensions": [1.776,0.17,0.625],
+    "material": "limestone",
+    "bevel": 0.025
+   },
+   {
+    "type": "primitive",
+    "id": "bench_pier_-0.928",
+    "shape": "box",
+    "position": [-0.928,0.251,0],
+    "dimensions": [0.274,0.318,0.569],
+    "material": "limestone",
+    "bevel": 0.022
+   },
+   {
+    "type": "primitive",
+    "id": "bench_pier_0.306",
+    "shape": "box",
+    "position": [0.306,0.251,0],
+    "dimensions": [0.274,0.318,0.569],
+    "material": "limestone",
+    "bevel": 0.022
+   },
+   {
+    "type": "primitive",
+    "id": "seat_board_0",
+    "shape": "box",
+    "position": [-0.236,0.439,-0.268],
+    "dimensions": [1.719,0.062,0.075],
+    "material": "oak",
+    "bevel": 0.014
+   },
+   {
+    "type": "primitive",
+    "id": "seat_board_1",
+    "shape": "box",
+    "position": [-0.236,0.439,-0.182],
+    "dimensions": [1.719,0.062,0.075],
+    "material": "oak",
+    "bevel": 0.014
+   },
+   {
+    "type": "primitive",
+    "id": "seat_board_2",
+    "shape": "box",
+    "position": [-0.236,0.439,-0.096],
+    "dimensions": [1.719,0.062,0.075],
+    "material": "oak",
+    "bevel": 0.014
+   },
+   {
+    "type": "primitive",
+    "id": "seat_board_3",
+    "shape": "box",
+    "position": [-0.236,0.439,-0.01],
+    "dimensions": [1.719,0.062,0.075],
+    "material": "oak",
+    "bevel": 0.014
+   },
+   {
+    "type": "primitive",
+    "id": "seat_board_4",
+    "shape": "box",
+    "position": [-0.236,0.439,0.076],
+    "dimensions": [1.719,0.062,0.075],
+    "material": "oak",
+    "bevel": 0.014
+   },
+   {
+    "type": "primitive",
+    "id": "seat_board_5",
+    "shape": "box",
+    "position": [-0.236,0.439,0.162],
+    "dimensions": [1.719,0.062,0.075],
+    "material": "oak",
+    "bevel": 0.014
+   },
+   {
+    "type": "primitive",
+    "id": "seat_board_6",
+    "shape": "box",
+    "position": [-0.236,0.439,0.248],
+    "dimensions": [1.719,0.062,0.075],
+    "material": "oak",
+    "bevel": 0.014
+   },
+   {
+    "type": "primitive",
+    "id": "planter_cast",
+    "shape": "box",
+    "position": [0.856,0.207,0],
+    "dimensions": [0.744,0.414,0.696],
+    "material": "limestone"
+   },
+   {
+    "type": "primitive",
+    "id": "planter_void",
+    "shape": "box",
+    "position": [0.856,0.358,0],
+    "dimensions": [0.564,0.42,0.518],
+    "material": "limestone"
+   },
+   {
+    "type": "solid",
+    "id": "planter_basin",
+    "kind": "boolean",
+    "operation": "difference",
+    "operands": [
+     "planter_cast",
+     "planter_void"
+    ],
+    "keepOperands": false,
+    "material": "limestone"
+   },
+   {
+    "type": "primitive",
+    "id": "planter_long_-1",
+    "shape": "box",
+    "position": [0.856,0.427,-0.305],
+    "dimensions": [0.744,0.027,0.084],
+    "material": "limestone",
+    "bevel": 0.009
+   },
+   {
+    "type": "primitive",
+    "id": "planter_short_-1",
+    "shape": "box",
+    "position": [0.528,0.427,0],
+    "dimensions": [0.087,0.027,0.526],
+    "material": "limestone",
+    "bevel": 0.009
+   },
+   {
+    "type": "primitive",
+    "id": "planter_long_1",
+    "shape": "box",
+    "position": [0.856,0.427,0.305],
+    "dimensions": [0.744,0.027,0.084],
+    "material": "limestone",
+    "bevel": 0.009
+   },
+   {
+    "type": "primitive",
+    "id": "planter_short_1",
+    "shape": "box",
+    "position": [1.184,0.427,0],
+    "dimensions": [0.087,0.027,0.526],
+    "material": "limestone",
+    "bevel": 0.009
+   },
+   {
+    "type": "primitive",
+    "id": "soil_bed",
+    "shape": "box",
+    "position": [0.856,0.232,0],
+    "dimensions": [0.564,0.16,0.518],
+    "material": "soil",
+    "bevel": 0.011
+   },
+   {
+    "type": "primitive",
+    "id": "stem_0",
+    "shape": "cylinder",
+    "position": [0.8355,0.386,0.068],
+    "radius": 0.015,
+    "height": 0.172757,
+    "segments": 32,
+    "material": "walnut",
+    "rotation": [0.057918,0.006625,0.227718]
+   },
+   {
+    "type": "primitive",
+    "id": "crown_0",
+    "shape": "sphere",
+    "position": [0.817,0.47,0.074],
+    "radius": 0.129,
+    "scale": [1.02,1.28,0.86],
+    "segments": 36,
+    "heightSegments": 22,
+    "material": "new_leaves"
+   },
+   {
+    "type": "primitive",
+    "id": "stem_1",
+    "shape": "cylinder",
+    "position": [0.888188,0.409023,-0.052515],
+    "radius": 0.015,
+    "height": 0.217799,
+    "segments": 32,
+    "material": "walnut",
+    "rotation": [0.04593,0.004147,0.180037]
+   },
+   {
+    "type": "primitive",
+    "id": "crown_1",
+    "shape": "sphere",
+    "position": [0.869688,0.516045,-0.046515],
+    "radius": 0.129,
+    "scale": [1.02,1.28,0.86],
+    "segments": 36,
+    "heightSegments": 22,
+    "material": "leaves"
+   },
+   {
+    "type": "primitive",
+    "id": "stem_2",
+    "shape": "cylinder",
+    "position": [0.739868,0.349954,0.01313],
+    "radius": 0.015,
+    "height": 0.104017,
+    "segments": 32,
+    "material": "walnut",
+    "rotation": [0.096304,0.018755,0.384403]
+   },
+   {
+    "type": "primitive",
+    "id": "crown_2",
+    "shape": "sphere",
+    "position": [0.721368,0.397909,0.01913],
+    "radius": 0.129,
+    "scale": [1.02,1.28,0.86],
+    "segments": 36,
+    "heightSegments": 22,
+    "material": "leaves"
+   },
+   {
+    "type": "primitive",
+    "id": "stem_3",
+    "shape": "cylinder",
+    "position": [0.92597,0.419413,0.070712],
+    "radius": 0.015,
+    "height": 0.238252,
+    "segments": 32,
+    "material": "walnut",
+    "rotation": [0.041985,0.00346,0.164433]
+   },
+   {
+    "type": "primitive",
+    "id": "crown_3",
+    "shape": "sphere",
+    "position": [0.90747,0.536826,0.076712],
+    "radius": 0.129,
+    "scale": [1.02,1.28,0.86],
+    "segments": 36,
+    "heightSegments": 22,
+    "material": "new_leaves"
+   },
+   {
+    "type": "primitive",
+    "id": "stem_4",
+    "shape": "cylinder",
+    "position": [0.81251,0.369733,-0.11612],
+    "radius": 0.015,
+    "height": 0.141322,
+    "segments": 32,
+    "material": "walnut",
+    "rotation": [0.070823,0.009971,0.279609]
+   },
+   {
+    "type": "primitive",
+    "id": "crown_4",
+    "shape": "sphere",
+    "position": [0.79401,0.437465,-0.11012],
+    "radius": 0.129,
+    "scale": [1.02,1.28,0.86],
+    "segments": 36,
+    "heightSegments": 22,
+    "material": "leaves"
+   },
+   {
+    "type": "primitive",
+    "id": "stem_5",
+    "shape": "cylinder",
+    "position": [0.754989,0.378057,0.121437],
+    "radius": 0.015,
+    "height": 0.157351,
+    "segments": 32,
+    "material": "walnut",
+    "rotation": [0.063597,0.008009,0.250472]
+   },
+   {
+    "type": "primitive",
+    "id": "crown_5",
+    "shape": "sphere",
+    "position": [0.736489,0.454113,0.127437],
+    "radius": 0.129,
+    "scale": [1.02,1.28,0.86],
+    "segments": 36,
+    "heightSegments": 22,
+    "material": "leaves"
+   },
+   {
+    "type": "primitive",
+    "id": "stem_6",
+    "shape": "cylinder",
+    "position": [0.997741,0.414704,-0.034717],
+    "radius": 0.015,
+    "height": 0.228976,
+    "segments": 32,
+    "material": "walnut",
+    "rotation": [0.043687,0.003748,0.171159]
+   },
+   {
+    "type": "primitive",
+    "id": "crown_6",
+    "shape": "sphere",
+    "position": [0.979241,0.527408,-0.028717],
+    "radius": 0.129,
+    "scale": [1.02,1.28,0.86],
+    "segments": 36,
+    "heightSegments": 22,
+    "material": "new_leaves"
+   },
+   {
+    "type": "primitive",
+    "id": "plug_-0.926_0",
+    "shape": "cylinder",
+    "position": [-0.926,0.47,-0.268],
+    "material": "wood",
+    "radius": 0.007,
+    "height": 0.002,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "plug_-0.926_1",
+    "shape": "cylinder",
+    "position": [-0.926,0.47,-0.182],
+    "material": "wood",
+    "radius": 0.007,
+    "height": 0.002,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "plug_-0.926_2",
+    "shape": "cylinder",
+    "position": [-0.926,0.47,-0.096],
+    "material": "wood",
+    "radius": 0.007,
+    "height": 0.002,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "plug_-0.926_3",
+    "shape": "cylinder",
+    "position": [-0.926,0.47,-0.01],
+    "material": "wood",
+    "radius": 0.007,
+    "height": 0.002,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "plug_-0.926_4",
+    "shape": "cylinder",
+    "position": [-0.926,0.47,0.076],
+    "material": "wood",
+    "radius": 0.007,
+    "height": 0.002,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "plug_-0.926_5",
+    "shape": "cylinder",
+    "position": [-0.926,0.47,0.162],
+    "material": "wood",
+    "radius": 0.007,
+    "height": 0.002,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "plug_-0.926_6",
+    "shape": "cylinder",
+    "position": [-0.926,0.47,0.248],
+    "material": "wood",
+    "radius": 0.007,
+    "height": 0.002,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "plug_0.309_0",
+    "shape": "cylinder",
+    "position": [0.309,0.47,-0.268],
+    "material": "wood",
+    "radius": 0.007,
+    "height": 0.002,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "plug_0.309_1",
+    "shape": "cylinder",
+    "position": [0.309,0.47,-0.182],
+    "material": "wood",
+    "radius": 0.007,
+    "height": 0.002,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "plug_0.309_2",
+    "shape": "cylinder",
+    "position": [0.309,0.47,-0.096],
+    "material": "wood",
+    "radius": 0.007,
+    "height": 0.002,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "plug_0.309_3",
+    "shape": "cylinder",
+    "position": [0.309,0.47,-0.01],
+    "material": "wood",
+    "radius": 0.007,
+    "height": 0.002,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "plug_0.309_4",
+    "shape": "cylinder",
+    "position": [0.309,0.47,0.076],
+    "material": "wood",
+    "radius": 0.007,
+    "height": 0.002,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "plug_0.309_5",
+    "shape": "cylinder",
+    "position": [0.309,0.47,0.162],
+    "material": "wood",
+    "radius": 0.007,
+    "height": 0.002,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "plug_0.309_6",
+    "shape": "cylinder",
+    "position": [0.309,0.47,0.248],
+    "material": "wood",
+    "radius": 0.007,
+    "height": 0.002,
+    "segments": 10
+   }
+  ]
+ },
+ "materials": {
+  "limestone": {
+   "baseColor": [0.76,0.709,0.603],
+   "roughness": 0.71,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "mineral",
+   "surfacePattern": "travertine"
+  },
+  "oak": {
+   "baseColor": [0.53,0.351,0.204],
+   "roughness": 0.49,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "wood",
+   "surfacePattern": "planks"
+  },
+  "soil": {
+   "baseColor": [0.227,0.15,0.097],
+   "roughness": 0.96,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  },
+  "walnut": {
+   "baseColor": [0.286,0.158,0.101],
+   "roughness": 0.53,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "wood",
+   "surfacePattern": "planks"
+  },
+  "new_leaves": {
+   "baseColor": [0.384,0.516,0.221],
+   "roughness": 0.89,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "plantCover": {
+    "kind": "leaf",
+    "density": 720,
+    "size": 0.072
+   }
+  },
+  "leaves": {
+   "baseColor": [0.261,0.413,0.183],
+   "roughness": 0.9,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "plantCover": {
+    "kind": "leaf",
+    "density": 720,
+    "size": 0.072
+   }
+  },
+  "wood": {
+   "baseColor": [0.395,0.234,0.144],
+   "roughness": 0.65,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "wood"
+  }
+ }
+}

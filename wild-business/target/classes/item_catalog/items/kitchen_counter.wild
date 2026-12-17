@@ -1,0 +1,44 @@
+{
+ "meta": {"version":"1.1","type":"asset","name":"橱柜台面"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"plinth","shape":"box","dimensions":[1.9,0.09,0.55],"position":[0,0.045,-0.04],"material":"ebony","bevel":0.0153},
+   {"type":"primitive","id":"body","shape":"box","dimensions":[1.96,0.6,0.63],"position":[0,0.39,-0.02],"material":"ebony","bevel":0.085},
+   {"type":"primitive","id":"counter","shape":"box","dimensions":[1.98,0.04,0.65],"position":[0,0.71,-0.01],"material":"stone","bevel":0.0068},
+   {"type":"primitive","id":"drawer_0","shape":"box","dimensions":[1.88,0.158,0.02],"position":[0,0.606,0.305],"material":"cream","bevel":0.0034},
+   {"type":"primitive","id":"door_0","shape":"box","dimensions":[0.62,0.412,0.02],"position":[-0.63,0.306,0.305],"material":"cream","bevel":0.0034},
+   {"type":"primitive","id":"knob_0","shape":"box","dimensions":[0.02,0.1,0.02],"position":[-0.38,0.3578,0.325],"material":"steel","bevel":0.006},
+   {"type":"primitive","id":"door_1","shape":"box","dimensions":[0.62,0.412,0.02],"position":[0,0.306,0.305],"material":"cream","bevel":0.0034},
+   {"type":"primitive","id":"knob_1","shape":"box","dimensions":[0.02,0.1,0.02],"position":[-0.25,0.3578,0.325],"material":"steel","bevel":0.006},
+   {"type":"primitive","id":"door_2","shape":"box","dimensions":[0.62,0.412,0.02],"position":[0.63,0.306,0.305],"material":"cream","bevel":0.0034},
+   {"type":"primitive","id":"knob_2","shape":"box","dimensions":[0.02,0.1,0.02],"position":[0.88,0.3578,0.325],"material":"steel","bevel":0.006},
+   {"type":"primitive","shape":"box","id":"drawer_0_inset","dimensions":[1.85156,0.12956,0.00356],"position":[0,0.606,0.31628],"material":"white","bevel":0.00156},
+   {"type":"primitive","shape":"box","id":"door_0_inset","dimensions":[0.54584,0.33784,0.00927],"position":[-0.63,0.306,0.31834],"material":"white","bevel":0.00408},
+   {"type":"primitive","shape":"box","id":"door_1_inset","dimensions":[0.54584,0.33784,0.00927],"position":[0,0.306,0.31834],"material":"white","bevel":0.00408},
+   {"type":"primitive","shape":"box","id":"door_2_inset","dimensions":[0.54584,0.33784,0.00927],"position":[0.63,0.306,0.31834],"material":"white","bevel":0.00408},
+   {"type":"primitive","id":"lug_0_-1","shape":"box","dimensions":[0.013,0.011,0.019],"bevel":0.003,"position":[-0.38,0.3188,0.315],"material":"steel"},
+   {"type":"primitive","id":"lug_0_1","shape":"box","dimensions":[0.013,0.011,0.019],"bevel":0.003,"position":[-0.38,0.3968,0.315],"material":"steel"},
+   {"type":"primitive","id":"drawer_pull_0","shape":"box","dimensions":[0.191,0.012,0.012],"bevel":0.005,"position":[-0.63,0.606,0.333],"material":"steel"},
+   {"type":"primitive","id":"drawer_pull_0_lug_-1","shape":"box","dimensions":[0.01,0.01,0.02],"bevel":0.002,"position":[-0.7145,0.606,0.3235],"material":"steel"},
+   {"type":"primitive","id":"drawer_pull_0_lug_1","shape":"box","dimensions":[0.01,0.01,0.02],"bevel":0.002,"position":[-0.5455,0.606,0.3235],"material":"steel"},
+   {"type":"primitive","id":"lug_1_-1","shape":"box","dimensions":[0.013,0.011,0.019],"bevel":0.003,"position":[-0.25,0.3188,0.315],"material":"steel"},
+   {"type":"primitive","id":"lug_1_1","shape":"box","dimensions":[0.013,0.011,0.019],"bevel":0.003,"position":[-0.25,0.3968,0.315],"material":"steel"},
+   {"type":"primitive","id":"drawer_pull_1","shape":"box","dimensions":[0.191,0.012,0.012],"bevel":0.005,"position":[0,0.606,0.333],"material":"steel"},
+   {"type":"primitive","id":"drawer_pull_1_lug_-1","shape":"box","dimensions":[0.01,0.01,0.02],"bevel":0.002,"position":[-0.0845,0.606,0.3235],"material":"steel"},
+   {"type":"primitive","id":"drawer_pull_1_lug_1","shape":"box","dimensions":[0.01,0.01,0.02],"bevel":0.002,"position":[0.0845,0.606,0.3235],"material":"steel"},
+   {"type":"primitive","id":"lug_2_-1","shape":"box","dimensions":[0.013,0.011,0.019],"bevel":0.003,"position":[0.88,0.3188,0.315],"material":"steel"},
+   {"type":"primitive","id":"lug_2_1","shape":"box","dimensions":[0.013,0.011,0.019],"bevel":0.003,"position":[0.88,0.3968,0.315],"material":"steel"},
+   {"type":"primitive","id":"drawer_pull_2","shape":"box","dimensions":[0.191,0.012,0.012],"bevel":0.005,"position":[0.63,0.606,0.333],"material":"steel"},
+   {"type":"primitive","id":"drawer_pull_2_lug_-1","shape":"box","dimensions":[0.01,0.01,0.02],"bevel":0.002,"position":[0.5455,0.606,0.3235],"material":"steel"},
+   {"type":"primitive","id":"drawer_pull_2_lug_1","shape":"box","dimensions":[0.01,0.01,0.02],"bevel":0.002,"position":[0.7145,0.606,0.3235],"material":"steel"}
+  ]
+ },
+ "materials": {
+  "ebony": {"baseColor":[0.224,0.153,0.122],"roughness":0.54,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks"},
+  "stone": {"baseColor":[0.255,0.263,0.251],"roughness":0.37,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"mineral","surfacePattern":"quartz"},
+  "cream": {"baseColor":[0.929,0.898,0.839],"roughness":0.26,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "steel": {"baseColor":[0.639,0.651,0.659],"roughness":0.31,"metallic":0.8,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.35},
+  "white": {"baseColor":[0.937,0.933,0.918],"roughness":0.29,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"}
+ },
+ "behaviors": {}
+}

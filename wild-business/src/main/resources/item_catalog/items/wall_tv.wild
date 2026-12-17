@@ -1,0 +1,26 @@
+{
+ "meta": {"version":"1.1","type":"asset","name":"壁挂电视"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"panel","shape":"box","dimensions":[1.24,0.72,0.034],"bevel":0.009,"position":[0,0.36,0],"material":"black"},
+   {"type":"primitive","id":"screen","shape":"box","dimensions":[1.206,0.682,0.006],"bevel":0.001,"position":[0,0.364,0.017],"material":"screen"},
+   {"type":"primitive","id":"chin","shape":"box","dimensions":[1.226,0.017,0.004],"bevel":0.001,"position":[0,0.00833,0.017],"material":"slate"},
+   {"type":"primitive","id":"led","shape":"cylinder","radius":0.0019,"height":0.002,"segments":32,"position":[0.55304,0.0085,0.019],"rotation":[1.5707963,0,0],"material":"green"},
+   {"type":"primitive","id":"badge","shape":"box","dimensions":[0.05332,0.00544,0.001],"position":[0,0.0085,0.019],"material":"steel"},
+   {"type":"primitive","id":"rear","shape":"box","dimensions":[0.7316,0.324,0.01],"bevel":0.0045,"position":[0,0.2736,-0.017],"material":"slate"},
+   {"type":"primitive","id":"vent_0","shape":"box","dimensions":[0.6076,0.003,0.002],"bevel":0.0006,"position":[0,0.37686,-0.022],"material":"rubber"},
+   {"type":"primitive","id":"vent_1","shape":"box","dimensions":[0.6076,0.003,0.002],"bevel":0.0006,"position":[0,0.38386,-0.022],"material":"rubber"},
+   {"type":"primitive","id":"vent_2","shape":"box","dimensions":[0.6076,0.003,0.002],"bevel":0.0006,"position":[0,0.39086,-0.022],"material":"rubber"},
+   {"type":"primitive","id":"vent_3","shape":"box","dimensions":[0.6076,0.003,0.002],"bevel":0.0006,"position":[0,0.39786,-0.022],"material":"rubber"}
+  ]
+ },
+ "materials": {
+  "black": {"baseColor":[0.086,0.098,0.11],"roughness":0.35,"metallic":0.18,"albedo":1,"lightingCondition":"D65_noon"},
+  "screen": {"baseColor":[0.031,0.075,0.125],"roughness":0.105,"metallic":0.24,"albedo":1,"lightingCondition":"D65_noon"},
+  "slate": {"baseColor":[0.188,0.212,0.231],"roughness":0.39,"metallic":0.32,"albedo":1,"lightingCondition":"D65_noon"},
+  "green": {"baseColor":[0.122,0.525,0.325],"roughness":0.28,"metallic":0.03,"albedo":1,"lightingCondition":"D65_noon","emissive":[0.012,0.2,0.035],"emissiveIntensity":0.34},
+  "steel": {"baseColor":[0.639,0.651,0.659],"roughness":0.31,"metallic":0.8,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.35},
+  "rubber": {"baseColor":[0.063,0.075,0.09],"roughness":0.84,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"}
+ },
+ "behaviors": {}
+}

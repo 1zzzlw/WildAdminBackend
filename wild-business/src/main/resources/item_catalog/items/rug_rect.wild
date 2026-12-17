@@ -1,0 +1,30 @@
+{
+ "meta": {"version":"1.0","type":"asset","name":"长方形地毯"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"rug","shape":"box","dimensions":[2.78,0.022,1.81],"position":[0,0.011,0],"material":"fabric","bevel":0.0099},
+   {"type":"primitive","id":"border","shape":"box","dimensions":[2.78,0.012,1.81],"position":[0,0.026,0],"material":"accent","bevel":0.0054},
+   {"type":"primitive","id":"field","shape":"box","dimensions":[2.6,0.008,1.63],"position":[0,0.03,0],"material":"fabric","bevel":0.0036},
+   {"type":"primitive","id":"lateral_-1","shape":"box","material":"accent","position":[0,0.034,-0.773],"dimensions":[2.514,0.003,0.017]},
+   {"type":"primitive","id":"selvedge_-1","shape":"box","material":"accent","position":[-1.249,0.034,0],"dimensions":[0.017,0.003,1.535]},
+   {"type":"primitive","id":"lateral_1","shape":"box","material":"accent","position":[0,0.034,0.773],"dimensions":[2.514,0.003,0.017]},
+   {"type":"primitive","id":"selvedge_1","shape":"box","material":"accent","position":[1.249,0.034,0],"dimensions":[0.017,0.003,1.535]},
+   {"type":"solid","id":"medallion_-2","kind":"extrude","profile":{"outer":[[-1.045,0],[-0.854,0.409],[-0.663,0],[-0.854,-0.409]],"holes":[[[-1.011,0],[-0.854,-0.349],[-0.697,0],[-0.854,0.349]]]},"vector":[0,0.003,0],"position":[0,0.033,0],"material":"accent"},
+   {"type":"solid","id":"center_-2","kind":"extrude","profile":{"outer":[[-0.918,0],[-0.854,0.132],[-0.79,0],[-0.854,-0.132]]},"vector":[0,0.003,0],"position":[0,0.033,0],"material":"terra"},
+   {"type":"solid","id":"medallion_-1","kind":"extrude","profile":{"outer":[[-0.618,0],[-0.427,0.409],[-0.236,0],[-0.427,-0.409]],"holes":[[[-0.584,0],[-0.427,-0.349],[-0.27,0],[-0.427,0.349]]]},"vector":[0,0.003,0],"position":[0,0.033,0],"material":"accent"},
+   {"type":"solid","id":"center_-1","kind":"extrude","profile":{"outer":[[-0.491,0],[-0.427,0.132],[-0.363,0],[-0.427,-0.132]]},"vector":[0,0.003,0],"position":[0,0.033,0],"material":"terra"},
+   {"type":"solid","id":"medallion_0","kind":"extrude","profile":{"outer":[[-0.191,0],[0,0.409],[0.191,0],[0,-0.409]],"holes":[[[-0.157,0],[0,-0.349],[0.157,0],[0,0.349]]]},"vector":[0,0.003,0],"position":[0,0.033,0],"material":"accent"},
+   {"type":"solid","id":"center_0","kind":"extrude","profile":{"outer":[[-0.064,0],[0,0.132],[0.064,0],[0,-0.132]]},"vector":[0,0.003,0],"position":[0,0.033,0],"material":"terra"},
+   {"type":"solid","id":"medallion_1","kind":"extrude","profile":{"outer":[[0.236,0],[0.427,0.409],[0.618,0],[0.427,-0.409]],"holes":[[[0.27,0],[0.427,-0.349],[0.584,0],[0.427,0.349]]]},"vector":[0,0.003,0],"position":[0,0.033,0],"material":"accent"},
+   {"type":"solid","id":"center_1","kind":"extrude","profile":{"outer":[[0.363,0],[0.427,0.132],[0.491,0],[0.427,-0.132]]},"vector":[0,0.003,0],"position":[0,0.033,0],"material":"terra"},
+   {"type":"solid","id":"medallion_2","kind":"extrude","profile":{"outer":[[0.663,0],[0.854,0.409],[1.045,0],[0.854,-0.409]],"holes":[[[0.697,0],[0.854,-0.349],[1.011,0],[0.854,0.349]]]},"vector":[0,0.003,0],"position":[0,0.033,0],"material":"accent"},
+   {"type":"solid","id":"center_2","kind":"extrude","profile":{"outer":[[0.79,0],[0.854,0.132],[0.918,0],[0.854,-0.132]]},"vector":[0,0.003,0],"position":[0,0.033,0],"material":"terra"}
+  ]
+ },
+ "materials": {
+  "fabric": {"baseColor":[0.674,0.562,0.431],"roughness":0.93,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"neutral","surfacePattern":"linen","materialClass":"fabric","sheen":0.45,"sheenColor":[0.93,0.87,0.76]},
+  "accent": {"baseColor":[0.087,0.195,0.215],"roughness":0.93,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"neutral","surfacePattern":"linen","materialClass":"fabric","sheen":0.45,"sheenColor":[0.93,0.87,0.76]},
+  "terra": {"baseColor":[0.524,0.158,0.076],"roughness":0.78,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"}
+ },
+ "behaviors": {}
+}

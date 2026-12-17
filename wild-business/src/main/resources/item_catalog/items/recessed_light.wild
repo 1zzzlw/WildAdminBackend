@@ -1,0 +1,20 @@
+{
+ "meta": {"version":"1.0","type":"asset","name":"筒灯"},
+ "geometry": {
+  "elements": [
+   {"type":"solid","id":"ring","kind":"revolve","section":{"outer":[[0.115,0.005],[0.115,0.027],[0.094,0.027],[0.094,0.005]]},"angle":6.283185307179586,"segments":40,"smoothAngle":0.5,"material":"shell"},
+   {"type":"primitive","id":"lens","shape":"cylinder","height":0.01,"segments":28,"position":[0,0.014,0],"material":"opal","radius":0.078,"lightSource":{"lightType":"spot","direction":[0,-1,0],"offset":[0,-0.012,0],"color":[1,0.9,0.75],"intensity":14,"distance":4.4,"angle":47}},
+   {"type":"solid","id":"reflector","kind":"revolve","position":[0,0,0],"section":{"outer":[[0.099,0.002],[0.099,0.018],[0.077,0.02],[0.074,0.008],[0.091,0.002]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"chrome"},
+   {"type":"solid","id":"baffle","kind":"revolve","position":[0,0.003,0],"section":{"outer":[[0.087,-0.003],[0.095,-0.003],[0.095,0.003],[0.087,0.003]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"dark"},
+   {"type":"solid","id":"trim","kind":"revolve","position":[0,0.004,0],"section":{"outer":[[0.108,-0.002],[0.114,-0.002],[0.114,0.002],[0.108,0.002]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"brass"}
+  ]
+ },
+ "materials": {
+  "shell": {"baseColor":[0.821,0.806,0.769],"roughness":0.28,"metallic":0.17,"albedo":1,"lightingCondition":"D65_noon","clearcoat":0.27},
+  "opal": {"baseColor":[0.96,0.94,0.89],"roughness":0.33,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","emissive":[1,0.84,0.66],"emissiveIntensity":0.95},
+  "chrome": {"baseColor":[0.68,0.71,0.72],"roughness":0.19,"metallic":0.91,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal"},
+  "dark": {"baseColor":[0.037,0.041,0.043],"roughness":0.44,"metallic":0.46,"albedo":1,"lightingCondition":"D65_noon"},
+  "brass": {"baseColor":[0.69,0.415,0.155],"roughness":0.28,"metallic":0.78,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.34,"anisotropyRotation":0}
+ },
+ "behaviors": {}
+}

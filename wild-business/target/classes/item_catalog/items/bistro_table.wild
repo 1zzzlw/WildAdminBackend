@@ -1,0 +1,52 @@
+{
+ "meta": {"version":"1.0","type":"asset","name":"圆餐桌"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"sub_top","shape":"cylinder","position":[0,0.696,0],"height":0.026,"segments":64,"radius":0.49,"material":"walnut"},
+   {"type":"solid","id":"inlay","kind":"revolve","section":{"outer":[[0.551,0],[0.550121,0.002121],[0.548,0.003],[0.545879,0.002121],[0.545,0],[0.545879,-0.002121],[0.548,-0.003],[0.550121,-0.002121]]},"angle":6.283185307179586,"segments":40,"smoothAngle":0.54,"position":[0,0.708,0],"material":"brass"},
+   {"type":"solid","id":"top","kind":"revolve","position":[0,0.707,0],"section":{"outer":[[0.0001,0],[0.534,0],[0.546,0.005],[0.55,0.013],[0.55,0.028],[0.548,0.032],[0.544,0.034],[0.0001,0.034]]},"angle":6.283185307179586,"segments":72,"smoothAngle":0.57,"material":"marble"},
+   {"type":"solid","id":"top_border","kind":"revolve","position":[0,0.7408,0],"section":{"outer":[[0.499,-0.0005],[0.504,-0.0005],[0.504,0.0005],[0.499,0.0005]]},"angle":6.283185307179586,"segments":72,"smoothAngle":0.57,"material":"brass"},
+   {"type":"solid","id":"column","kind":"revolve","position":[0,0,0],"section":{"outer":[[0.001,0.067],[0.132,0.067],[0.132,0.103],[0.115,0.117],[0.103,0.141],[0.099,0.178],[0.095,0.476],[0.099,0.518],[0.112,0.547],[0.133,0.561],[0.142,0.581],[0.142,0.615],[0.001,0.615]]},"angle":6.283185307179586,"segments":56,"smoothAngle":0.57,"material":"walnut"},
+   {"type":"solid","id":"base","kind":"revolve","position":[0,0,0],"section":{"outer":[[0.001,0],[0.284,0],[0.298,0.005],[0.3,0.021],[0.294,0.031],[0.227,0.042],[0.181,0.053],[0.153,0.066],[0.14,0.081],[0.001,0.081]]},"angle":6.283185307179586,"segments":64,"smoothAngle":0.57,"material":"metal"},
+   {"type":"solid","id":"collar","kind":"revolve","position":[0,0.085,0],"section":{"outer":[[0.13,-0.0095],[0.14,-0.0095],[0.14,0.0095],[0.13,0.0095]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"brass"},
+   {"type":"solid","id":"crown","kind":"revolve","position":[0,0.593,0],"section":{"outer":[[0.139,-0.007],[0.144,-0.007],[0.144,0.007],[0.139,0.007]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"brass"},
+   {"type":"solid","id":"support","kind":"revolve","position":[0,0,0],"section":{"outer":[[0.001,0.605],[0.154,0.605],[0.166,0.62],[0.207,0.646],[0.26,0.66],[0.32,0.669],[0.32,0.689],[0.001,0.689]]},"angle":6.283185307179586,"segments":56,"smoothAngle":0.57,"material":"metal"}
+  ],
+  "templates": {
+   "pedestal_reed": {"id":"pedestal_reed_model","type":"primitive","shape":"cylinder","material":"walnut","radius":0.0105,"height":0.39,"segments":12}
+  },
+  "instances": [
+   {"ref":"pedestal_reed","id":"reed_0","position":[0.098,0.335,0]},
+   {"ref":"pedestal_reed","id":"reed_1","position":[0.094661,0.335,0.025364]},
+   {"ref":"pedestal_reed","id":"reed_2","position":[0.08487,0.335,0.049]},
+   {"ref":"pedestal_reed","id":"reed_3","position":[0.069296,0.335,0.069296]},
+   {"ref":"pedestal_reed","id":"reed_4","position":[0.049,0.335,0.08487]},
+   {"ref":"pedestal_reed","id":"reed_5","position":[0.025364,0.335,0.094661]},
+   {"ref":"pedestal_reed","id":"reed_6","position":[0,0.335,0.098]},
+   {"ref":"pedestal_reed","id":"reed_7","position":[-0.025364,0.335,0.094661]},
+   {"ref":"pedestal_reed","id":"reed_8","position":[-0.049,0.335,0.08487]},
+   {"ref":"pedestal_reed","id":"reed_9","position":[-0.069296,0.335,0.069296]},
+   {"ref":"pedestal_reed","id":"reed_10","position":[-0.08487,0.335,0.049]},
+   {"ref":"pedestal_reed","id":"reed_11","position":[-0.094661,0.335,0.025364]},
+   {"ref":"pedestal_reed","id":"reed_12","position":[-0.098,0.335,0]},
+   {"ref":"pedestal_reed","id":"reed_13","position":[-0.094661,0.335,-0.025364]},
+   {"ref":"pedestal_reed","id":"reed_14","position":[-0.08487,0.335,-0.049]},
+   {"ref":"pedestal_reed","id":"reed_15","position":[-0.069296,0.335,-0.069296]},
+   {"ref":"pedestal_reed","id":"reed_16","position":[-0.049,0.335,-0.08487]},
+   {"ref":"pedestal_reed","id":"reed_17","position":[-0.025364,0.335,-0.094661]},
+   {"ref":"pedestal_reed","id":"reed_18","position":[0,0.335,-0.098]},
+   {"ref":"pedestal_reed","id":"reed_19","position":[0.025364,0.335,-0.094661]},
+   {"ref":"pedestal_reed","id":"reed_20","position":[0.049,0.335,-0.08487]},
+   {"ref":"pedestal_reed","id":"reed_21","position":[0.069296,0.335,-0.069296]},
+   {"ref":"pedestal_reed","id":"reed_22","position":[0.08487,0.335,-0.049]},
+   {"ref":"pedestal_reed","id":"reed_23","position":[0.094661,0.335,-0.025364]}
+  ]
+ },
+ "materials": {
+   "walnut": {"baseColor":[0.292,0.152,0.098],"roughness":0.43,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","clearcoat":0.14,"clearcoatRoughness":0.37},
+   "brass": {"baseColor":[0.839,0.647,0.365],"roughness":0.35,"metallic":0.7,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.22},
+   "marble": {"baseColor":[0.922,0.886,0.827],"roughness":0.34,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"mineral","surfacePattern":"quartz"},
+   "metal": {"baseColor":[0.231,0.224,0.212],"roughness":0.35,"metallic":0.7,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.22}
+  },
+ "behaviors": {}
+}

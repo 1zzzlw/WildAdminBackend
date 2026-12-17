@@ -1,0 +1,464 @@
+{
+ "meta": {
+  "version": "1.1",
+  "type": "asset",
+  "name": "阔叶树"
+ },
+ "geometry": {
+  "elements": [
+   {
+    "type": "primitive",
+    "id": "trunk",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "wood",
+    "path": [
+     [0,0.028,0],
+     [-0.083,1.34,0.021],
+     [0.032,2.59,0.061],
+     [-0.11,3.37,0.11]
+    ],
+    "radius": 0.112,
+    "segments": 16,
+    "caps": true,
+    "closedProfile": true
+   },
+   {
+    "type": "primitive",
+    "id": "root",
+    "shape": "cylinder",
+    "position": [0,0.262,0],
+    "material": "wood",
+    "radiusBottom": 0.194,
+    "radiusTop": 0.108,
+    "height": 0.524,
+    "segments": 18
+   },
+   {
+    "type": "primitive",
+    "id": "branch_0",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "wood",
+    "path": [
+     [0,1.73,0.059],
+     [0.3713,2.439,0],
+     [0.79,3.09,0]
+    ],
+    "radius": 0.049,
+    "segments": 8,
+    "caps": true,
+    "closedProfile": true
+   },
+   {
+    "type": "primitive",
+    "id": "cluster_0",
+    "shape": "sphere",
+    "position": [0.79,3.09,0],
+    "material": "bud",
+    "radius": 0.47,
+    "scale": [1.1,0.93,1],
+    "rotation": [0.22,0,0.25],
+    "segments": 14,
+    "heightSegments": 9
+   },
+   {
+    "type": "primitive",
+    "id": "tip_0",
+    "shape": "sphere",
+    "position": [1.0033,3.261,0],
+    "material": "leaf",
+    "radius": 0.324,
+    "scale": [1.07,1,0.87],
+    "segments": 12,
+    "heightSegments": 8
+   },
+   {
+    "type": "primitive",
+    "id": "branch_1",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "wood",
+    "path": [
+     [0,1.893,0.059],
+     [-0.264253,2.627,0.296385],
+     [-0.56224,3.278,0.50838]
+    ],
+    "radius": 0.0464,
+    "segments": 8,
+    "caps": true,
+    "closedProfile": true
+   },
+   {
+    "type": "primitive",
+    "id": "cluster_1",
+    "shape": "sphere",
+    "position": [-0.56224,3.278,0.50838],
+    "material": "leaf",
+    "radius": 0.526,
+    "scale": [1.1,0.93,1],
+    "rotation": [0.22,0.628319,0.25],
+    "segments": 14,
+    "heightSegments": 9
+   },
+   {
+    "type": "primitive",
+    "id": "tip_1",
+    "shape": "sphere",
+    "position": [-0.714045,3.449,0.584637],
+    "material": "bud",
+    "radius": 0.324,
+    "scale": [1.07,1,0.87],
+    "segments": 12,
+    "heightSegments": 8
+   },
+   {
+    "type": "primitive",
+    "id": "branch_2",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "wood",
+    "path": [
+     [0,2.056,0.059],
+     [0.034245,2.815,-0.421121],
+     [0.072863,3.466,-0.722334]
+    ],
+    "radius": 0.0438,
+    "segments": 8,
+    "caps": true,
+    "closedProfile": true
+   },
+   {
+    "type": "primitive",
+    "id": "cluster_2",
+    "shape": "sphere",
+    "position": [0.072863,3.466,-0.722334],
+    "material": "leaf",
+    "radius": 0.582,
+    "scale": [1.1,0.93,1],
+    "rotation": [0.22,1.256637,0.25],
+    "segments": 14,
+    "heightSegments": 9
+   },
+   {
+    "type": "primitive",
+    "id": "tip_2",
+    "shape": "sphere",
+    "position": [0.092536,3.637,-0.830685],
+    "material": "leaf",
+    "radius": 0.324,
+    "scale": [1.07,1,0.87],
+    "segments": 12,
+    "heightSegments": 8
+   },
+   {
+    "type": "primitive",
+    "id": "branch_3",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "wood",
+    "path": [
+     [0,2.219,0.059],
+     [0.193378,3.003,0.325829],
+     [0.411443,3.654,0.558884]
+    ],
+    "radius": 0.0412,
+    "segments": 8,
+    "caps": true,
+    "closedProfile": true
+   },
+   {
+    "type": "primitive",
+    "id": "cluster_3",
+    "shape": "sphere",
+    "position": [0.411443,3.654,0.558884],
+    "material": "bud",
+    "radius": 0.47,
+    "scale": [1.1,0.93,1],
+    "rotation": [0.22,1.884956,0.25],
+    "segments": 14,
+    "heightSegments": 9
+   },
+   {
+    "type": "primitive",
+    "id": "tip_3",
+    "shape": "sphere",
+    "position": [0.522532,3.825,0.642716],
+    "material": "bud",
+    "radius": 0.324,
+    "scale": [1.07,1,0.87],
+    "segments": 12,
+    "heightSegments": 8
+   },
+   {
+    "type": "primitive",
+    "id": "branch_4",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "wood",
+    "path": [
+     [0,2.382,0.059],
+     [-0.304872,3.191,-0.077077],
+     [-0.648664,3.842,-0.132208]
+    ],
+    "radius": 0.0386,
+    "segments": 8,
+    "caps": true,
+    "closedProfile": true
+   },
+   {
+    "type": "primitive",
+    "id": "cluster_4",
+    "shape": "sphere",
+    "position": [-0.648664,3.842,-0.132208],
+    "material": "leaf",
+    "radius": 0.526,
+    "scale": [1.1,0.93,1],
+    "rotation": [0.22,2.513274,0.25],
+    "segments": 14,
+    "heightSegments": 9
+   },
+   {
+    "type": "primitive",
+    "id": "tip_4",
+    "shape": "sphere",
+    "position": [-0.823803,4.013,-0.152039],
+    "material": "leaf",
+    "radius": 0.324,
+    "scale": [1.07,1,0.87],
+    "segments": 12,
+    "heightSegments": 8
+   },
+   {
+    "type": "primitive",
+    "id": "branch_5",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "wood",
+    "path": [
+     [0,2.545,0.059],
+     [0.254866,3.379,-0.186966],
+     [0.542267,4.03,-0.320696]
+    ],
+    "radius": 0.036,
+    "segments": 8,
+    "caps": true,
+    "closedProfile": true
+   },
+   {
+    "type": "primitive",
+    "id": "cluster_5",
+    "shape": "sphere",
+    "position": [0.542267,4.03,-0.320696],
+    "material": "leaf",
+    "radius": 0.582,
+    "scale": [1.1,0.93,1],
+    "rotation": [0.22,3.141593,0.25],
+    "segments": 14,
+    "heightSegments": 9
+   },
+   {
+    "type": "primitive",
+    "id": "tip_5",
+    "shape": "sphere",
+    "position": [0.68868,4.201,-0.368801],
+    "material": "bud",
+    "radius": 0.324,
+    "scale": [1.07,1,0.87],
+    "segments": 12,
+    "heightSegments": 8
+   },
+   {
+    "type": "primitive",
+    "id": "branch_6",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "wood",
+    "path": [
+     [0,2.708,0.059],
+     [-0.083487,3.567,0.332898],
+     [-0.177631,4.218,0.571009]
+    ],
+    "radius": 0.0334,
+    "segments": 8,
+    "caps": true,
+    "closedProfile": true
+   },
+   {
+    "type": "primitive",
+    "id": "cluster_6",
+    "shape": "sphere",
+    "position": [-0.177631,4.218,0.571009],
+    "material": "bud",
+    "radius": 0.47,
+    "scale": [1.1,0.93,1],
+    "rotation": [0.22,3.769911,0.25],
+    "segments": 14,
+    "heightSegments": 9
+   },
+   {
+    "type": "primitive",
+    "id": "tip_6",
+    "shape": "sphere",
+    "position": [-0.225591,4.389,0.65666],
+    "material": "leaf",
+    "radius": 0.324,
+    "scale": [1.07,1,0.87],
+    "segments": 12,
+    "heightSegments": 8
+   },
+   {
+    "type": "primitive",
+    "id": "branch_7",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "wood",
+    "path": [
+     [0,2.871,0.059],
+     [-0.111751,3.755,-0.29945],
+     [-0.237769,4.406,-0.513636]
+    ],
+    "radius": 0.0308,
+    "segments": 8,
+    "caps": true,
+    "closedProfile": true
+   },
+   {
+    "type": "primitive",
+    "id": "cluster_7",
+    "shape": "sphere",
+    "position": [-0.237769,4.406,-0.513636],
+    "material": "leaf",
+    "radius": 0.526,
+    "scale": [1.1,0.93,1],
+    "rotation": [0.22,4.39823,0.25],
+    "segments": 14,
+    "heightSegments": 9
+   },
+   {
+    "type": "primitive",
+    "id": "tip_7",
+    "shape": "sphere",
+    "position": [-0.301966,4.577,-0.590682],
+    "material": "bud",
+    "radius": 0.324,
+    "scale": [1.07,1,0.87],
+    "segments": 12,
+    "heightSegments": 8
+   },
+   {
+    "type": "primitive",
+    "id": "branch_8",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "wood",
+    "path": [
+     [0,3.034,0.059],
+     [0.23096,3.943,0.121843],
+     [0.491404,4.594,0.208994]
+    ],
+    "radius": 0.0282,
+    "segments": 8,
+    "caps": true,
+    "closedProfile": true
+   },
+   {
+    "type": "primitive",
+    "id": "cluster_8",
+    "shape": "sphere",
+    "position": [0.491404,4.594,0.208994],
+    "material": "leaf",
+    "radius": 0.582,
+    "scale": [1.1,0.93,1],
+    "rotation": [0.22,5.026548,0.25],
+    "segments": 14,
+    "heightSegments": 9
+   },
+   {
+    "type": "primitive",
+    "id": "tip_8",
+    "shape": "sphere",
+    "position": [0.624083,4.765,0.240343],
+    "material": "leaf",
+    "radius": 0.324,
+    "scale": [1.07,1,0.87],
+    "segments": 12,
+    "heightSegments": 8
+   },
+   {
+    "type": "primitive",
+    "id": "branch_9",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "wood",
+    "path": [
+     [0,3.197,0.059],
+     [-0.222978,4.131,0.095669],
+     [-0.474422,4.782,0.164098]
+    ],
+    "radius": 0.0256,
+    "segments": 8,
+    "caps": true,
+    "closedProfile": true
+   },
+   {
+    "type": "primitive",
+    "id": "cluster_9",
+    "shape": "sphere",
+    "position": [-0.474422,4.782,0.164098],
+    "material": "bud",
+    "radius": 0.47,
+    "scale": [1.1,0.93,1],
+    "rotation": [0.22,5.654867,0.25],
+    "segments": 14,
+    "heightSegments": 9
+   },
+   {
+    "type": "primitive",
+    "id": "tip_9",
+    "shape": "sphere",
+    "position": [-0.602516,4.953,0.188712],
+    "material": "bud",
+    "radius": 0.324,
+    "scale": [1.07,1,0.87],
+    "segments": 12,
+    "heightSegments": 8
+   }
+  ]
+ },
+ "materials": {
+  "wood": {
+   "baseColor": [0.395,0.234,0.144],
+   "roughness": 0.65,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "wood"
+  },
+  "leaf": {
+   "baseColor": [0.22,0.38,0.143],
+   "roughness": 0.84,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "plantCover": {
+    "kind": "leaf",
+    "size": 0.121,
+    "density": 162
+   }
+  },
+  "bud": {
+   "baseColor": [0.34,0.477,0.158],
+   "roughness": 0.84,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "plantCover": {
+    "kind": "leaf",
+    "size": 0.125,
+    "density": 164
+   }
+  }
+ },
+ "behaviors": {}
+}

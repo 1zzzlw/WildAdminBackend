@@ -1,0 +1,825 @@
+{
+ "meta": {
+  "version": "1.0",
+  "type": "asset",
+  "name": "格子柜 2×4"
+ },
+ "geometry": {
+  "elements": [
+   {
+    "type": "primitive",
+    "id": "side_l",
+    "shape": "box",
+    "dimensions": [
+     0.035,
+     2.06,
+     0.55
+    ],
+    "position": [
+     -0.5275,
+     1.03,
+     -0.00125
+    ],
+    "material": "wood",
+    "bevel": 0.00595
+   },
+   {
+    "type": "primitive",
+    "id": "side_r",
+    "shape": "box",
+    "dimensions": [
+     0.035,
+     2.06,
+     0.55
+    ],
+    "position": [
+     0.5275,
+     1.03,
+     -0.00125
+    ],
+    "material": "wood",
+    "bevel": 0.00595
+   },
+   {
+    "type": "primitive",
+    "id": "top",
+    "shape": "box",
+    "dimensions": [
+     1.02,
+     0.035,
+     0.55
+    ],
+    "position": [
+     0,
+     2.0425,
+     -0.00125
+    ],
+    "material": "wood",
+    "bevel": 0.00595
+   },
+   {
+    "type": "primitive",
+    "id": "bottom",
+    "shape": "box",
+    "dimensions": [
+     1.02,
+     0.035,
+     0.55
+    ],
+    "position": [
+     0,
+     0.0175,
+     -0.00125
+    ],
+    "material": "wood",
+    "bevel": 0.00595
+   },
+   {
+    "type": "primitive",
+    "id": "divider",
+    "shape": "box",
+    "dimensions": [
+     0.035,
+     1.99,
+     0.55
+    ],
+    "position": [
+     0,
+     1.03,
+     -0.00125
+    ],
+    "material": "wood",
+    "bevel": 0.00595
+   },
+   {
+    "type": "primitive",
+    "id": "shelf_1",
+    "shape": "box",
+    "dimensions": [
+     1.02,
+     0.035,
+     0.55
+    ],
+    "position": [
+     0,
+     0.5325,
+     -0.00125
+    ],
+    "material": "wood",
+    "bevel": 0.00595
+   },
+   {
+    "type": "primitive",
+    "id": "shelf_2",
+    "shape": "box",
+    "dimensions": [
+     1.02,
+     0.035,
+     0.55
+    ],
+    "position": [
+     0,
+     1.03,
+     -0.00125
+    ],
+    "material": "wood",
+    "bevel": 0.00595
+   },
+   {
+    "type": "primitive",
+    "id": "shelf_3",
+    "shape": "box",
+    "dimensions": [
+     1.02,
+     0.035,
+     0.55
+    ],
+    "position": [
+     0,
+     1.5275,
+     -0.00125
+    ],
+    "material": "wood",
+    "bevel": 0.00595
+   },
+   {
+    "type": "primitive",
+    "id": "bin_0",
+    "shape": "box",
+    "position": [
+     0.264,
+     0.236,
+     0.00475
+    ],
+    "dimensions": [
+     0.453,
+     0.404,
+     0.498
+    ],
+    "bevel": 0.016,
+    "material": "sage"
+   },
+   {
+    "type": "primitive",
+    "id": "lid_0",
+    "shape": "box",
+    "position": [
+     0.264,
+     0.441,
+     0.00475
+    ],
+    "dimensions": [
+     0.464,
+     0.035,
+     0.509
+    ],
+    "bevel": 0.009,
+    "material": "sage"
+   },
+   {
+    "type": "primitive",
+    "id": "strap_0",
+    "shape": "box",
+    "position": [
+     0.264,
+     0.341,
+     0.26075
+    ],
+    "dimensions": [
+     0.153,
+     0.049,
+     0.016
+    ],
+    "bevel": 0.004,
+    "material": "leather"
+   },
+   {
+    "type": "primitive",
+    "id": "pin_0_-1",
+    "shape": "cylinder",
+    "position": [
+     0.206,
+     0.341,
+     0.26975
+    ],
+    "height": 0.004,
+    "segments": 12,
+    "radius": 0.007,
+    "rotation": [
+     1.570796,
+     0,
+     0
+    ],
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "pin_0_1",
+    "shape": "cylinder",
+    "position": [
+     0.322,
+     0.341,
+     0.26975
+    ],
+    "height": 0.004,
+    "segments": 12,
+    "radius": 0.007,
+    "rotation": [
+     1.570796,
+     0,
+     0
+    ],
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "bin_1",
+    "shape": "box",
+    "position": [
+     -0.264,
+     0.751,
+     0.00475
+    ],
+    "dimensions": [
+     0.453,
+     0.404,
+     0.498
+    ],
+    "bevel": 0.016,
+    "material": "indigo"
+   },
+   {
+    "type": "primitive",
+    "id": "lid_1",
+    "shape": "box",
+    "position": [
+     -0.264,
+     0.956,
+     0.00475
+    ],
+    "dimensions": [
+     0.464,
+     0.035,
+     0.509
+    ],
+    "bevel": 0.009,
+    "material": "indigo"
+   },
+   {
+    "type": "primitive",
+    "id": "strap_1",
+    "shape": "box",
+    "position": [
+     -0.264,
+     0.856,
+     0.26075
+    ],
+    "dimensions": [
+     0.153,
+     0.049,
+     0.016
+    ],
+    "bevel": 0.004,
+    "material": "leather"
+   },
+   {
+    "type": "primitive",
+    "id": "pin_1_-1",
+    "shape": "cylinder",
+    "position": [
+     -0.322,
+     0.856,
+     0.26975
+    ],
+    "height": 0.004,
+    "segments": 12,
+    "radius": 0.007,
+    "rotation": [
+     1.570796,
+     0,
+     0
+    ],
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "pin_1_1",
+    "shape": "cylinder",
+    "position": [
+     -0.206,
+     0.856,
+     0.26975
+    ],
+    "height": 0.004,
+    "segments": 12,
+    "radius": 0.007,
+    "rotation": [
+     1.570796,
+     0,
+     0
+    ],
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "bin_2",
+    "shape": "box",
+    "position": [
+     -0.264,
+     0.236,
+     0.00475
+    ],
+    "dimensions": [
+     0.453,
+     0.404,
+     0.498
+    ],
+    "bevel": 0.016,
+    "material": "sage"
+   },
+   {
+    "type": "primitive",
+    "id": "lid_2",
+    "shape": "box",
+    "position": [
+     -0.264,
+     0.441,
+     0.00475
+    ],
+    "dimensions": [
+     0.464,
+     0.035,
+     0.509
+    ],
+    "bevel": 0.009,
+    "material": "sage"
+   },
+   {
+    "type": "primitive",
+    "id": "strap_2",
+    "shape": "box",
+    "position": [
+     -0.264,
+     0.341,
+     0.26075
+    ],
+    "dimensions": [
+     0.153,
+     0.049,
+     0.016
+    ],
+    "bevel": 0.004,
+    "material": "leather"
+   },
+   {
+    "type": "primitive",
+    "id": "pin_2_-1",
+    "shape": "cylinder",
+    "position": [
+     -0.322,
+     0.341,
+     0.26975
+    ],
+    "height": 0.004,
+    "segments": 12,
+    "radius": 0.007,
+    "rotation": [
+     1.570796,
+     0,
+     0
+    ],
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "pin_2_1",
+    "shape": "cylinder",
+    "position": [
+     -0.206,
+     0.341,
+     0.26975
+    ],
+    "height": 0.004,
+    "segments": 12,
+    "radius": 0.007,
+    "rotation": [
+     1.570796,
+     0,
+     0
+    ],
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "album_book_0",
+    "shape": "box",
+    "position": [
+     -0.458,
+     1.1715,
+     0.12575
+    ],
+    "dimensions": [
+     0.053,
+     0.248,
+     0.21
+    ],
+    "bevel": 0.003,
+    "material": "sage"
+   },
+   {
+    "type": "primitive",
+    "id": "album_band_0",
+    "shape": "box",
+    "position": [
+     -0.458,
+     1.21366,
+     0.23075
+    ],
+    "dimensions": [
+     0.03888,
+     0.007,
+     0.002
+    ],
+    "bevel": 0.0009,
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "album_book_1",
+    "shape": "box",
+    "position": [
+     -0.404,
+     1.14,
+     0.12575
+    ],
+    "dimensions": [
+     0.053,
+     0.185,
+     0.22
+    ],
+    "bevel": 0.003,
+    "material": "darkwood"
+   },
+   {
+    "type": "primitive",
+    "id": "album_band_1",
+    "shape": "box",
+    "position": [
+     -0.404,
+     1.17145,
+     0.23575
+    ],
+    "dimensions": [
+     0.03888,
+     0.007,
+     0.002
+    ],
+    "bevel": 0.0009,
+    "material": "thread"
+   },
+   {
+    "type": "primitive",
+    "id": "album_book_2",
+    "shape": "box",
+    "position": [
+     -0.35,
+     1.161,
+     0.12575
+    ],
+    "dimensions": [
+     0.053,
+     0.227,
+     0.19
+    ],
+    "bevel": 0.003,
+    "material": "ivory"
+   },
+   {
+    "type": "primitive",
+    "id": "album_band_2",
+    "shape": "box",
+    "position": [
+     -0.35,
+     1.19959,
+     0.22075
+    ],
+    "dimensions": [
+     0.03888,
+     0.007,
+     0.002
+    ],
+    "bevel": 0.0009,
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "album_book_3",
+    "shape": "box",
+    "position": [
+     -0.296,
+     1.182,
+     0.12575
+    ],
+    "dimensions": [
+     0.053,
+     0.269,
+     0.2
+    ],
+    "bevel": 0.003,
+    "material": "teak"
+   },
+   {
+    "type": "primitive",
+    "id": "album_band_3",
+    "shape": "box",
+    "position": [
+     -0.296,
+     1.22773,
+     0.22575
+    ],
+    "dimensions": [
+     0.03888,
+     0.007,
+     0.002
+    ],
+    "bevel": 0.0009,
+    "material": "thread"
+   },
+   {
+    "type": "primitive",
+    "id": "album_book_4",
+    "shape": "box",
+    "position": [
+     -0.242,
+     1.1505,
+     0.12575
+    ],
+    "dimensions": [
+     0.053,
+     0.206,
+     0.21
+    ],
+    "bevel": 0.003,
+    "material": "indigo"
+   },
+   {
+    "type": "primitive",
+    "id": "album_band_4",
+    "shape": "box",
+    "position": [
+     -0.242,
+     1.18552,
+     0.23075
+    ],
+    "dimensions": [
+     0.03888,
+     0.007,
+     0.002
+    ],
+    "bevel": 0.0009,
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "album_book_5",
+    "shape": "box",
+    "position": [
+     -0.188,
+     1.1715,
+     0.12575
+    ],
+    "dimensions": [
+     0.053,
+     0.248,
+     0.22
+    ],
+    "bevel": 0.003,
+    "material": "leather"
+   },
+   {
+    "type": "primitive",
+    "id": "album_band_5",
+    "shape": "box",
+    "position": [
+     -0.188,
+     1.21366,
+     0.23575
+    ],
+    "dimensions": [
+     0.03888,
+     0.007,
+     0.002
+    ],
+    "bevel": 0.0009,
+    "material": "thread"
+   },
+   {
+    "type": "primitive",
+    "id": "trim_1",
+    "shape": "box",
+    "position": [
+     0,
+     0.515,
+     0.27275
+    ],
+    "dimensions": [
+     1.023,
+     0.033,
+     0.007
+    ],
+    "bevel": 0.00315,
+    "material": "teak"
+   },
+   {
+    "type": "primitive",
+    "id": "trim_2",
+    "shape": "box",
+    "position": [
+     0,
+     1.0125,
+     0.27275
+    ],
+    "dimensions": [
+     1.023,
+     0.033,
+     0.007
+    ],
+    "bevel": 0.00315,
+    "material": "teak"
+   },
+   {
+    "type": "primitive",
+    "id": "trim_3",
+    "shape": "box",
+    "position": [
+     0,
+     1.51,
+     0.27275
+    ],
+    "dimensions": [
+     1.023,
+     0.033,
+     0.007
+    ],
+    "bevel": 0.00315,
+    "material": "teak"
+   }
+  ]
+ },
+ "materials": {
+  "wood": {
+   "baseColor": [
+    0.835,
+    0.71,
+    0.537
+   ],
+   "roughness": 0.44,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "wood",
+   "surfacePattern": "planks",
+   "uvScale": [
+    0.53,
+    0.37
+   ],
+   "clearcoat": 0.16,
+   "clearcoatRoughness": 0.4
+  },
+  "sage": {
+   "baseColor": [
+    0.38,
+    0.459,
+    0.412
+   ],
+   "roughness": 0.86,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfacePattern": "linen",
+   "materialClass": "fabric",
+   "sheen": 0.26,
+   "sheenColor": [
+    0.824,
+    0.745,
+    0.675
+   ]
+  },
+  "leather": {
+   "baseColor": [
+    0.635,
+    0.361,
+    0.22
+   ],
+   "roughness": 0.54,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "materialClass": "clearcoat",
+   "clearcoat": 0.23,
+   "clearcoatRoughness": 0.42
+  },
+  "brass": {
+   "baseColor": [
+    0.839,
+    0.647,
+    0.365
+   ],
+   "roughness": 0.35,
+   "metallic": 0.7,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "metal",
+   "surfacePattern": "brushed",
+   "anisotropy": 0.22
+  },
+  "indigo": {
+   "baseColor": [
+    0.235,
+    0.341,
+    0.4
+   ],
+   "roughness": 0.86,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfacePattern": "linen",
+   "materialClass": "fabric",
+   "sheen": 0.26,
+   "sheenColor": [
+    0.824,
+    0.745,
+    0.675
+   ]
+  },
+  "darkwood": {
+   "baseColor": [
+    0.31,
+    0.192,
+    0.149
+   ],
+   "roughness": 0.44,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "wood",
+   "surfacePattern": "planks",
+   "uvScale": [
+    0.53,
+    0.37
+   ],
+   "clearcoat": 0.16,
+   "clearcoatRoughness": 0.4
+  },
+  "thread": {
+   "baseColor": [
+    0.827,
+    0.741,
+    0.635
+   ],
+   "roughness": 0.7,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  },
+  "ivory": {
+   "baseColor": [
+    0.937,
+    0.902,
+    0.827
+   ],
+   "roughness": 0.86,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfacePattern": "linen",
+   "materialClass": "fabric",
+   "sheen": 0.26,
+   "sheenColor": [
+    0.824,
+    0.745,
+    0.675
+   ]
+  },
+  "teak": {
+   "baseColor": [
+    0.682,
+    0.435,
+    0.271
+   ],
+   "roughness": 0.44,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "wood",
+   "surfacePattern": "planks",
+   "uvScale": [
+    0.53,
+    0.37
+   ],
+   "clearcoat": 0.16,
+   "clearcoatRoughness": 0.4
+  }
+ },
+ "behaviors": {}
+}

@@ -1,0 +1,52 @@
+{
+ "meta": {"version":"1.0","type":"asset","name":"一摞书"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"book_0","shape":"box","material":"paper","position":[-0.004932,0.018,-0.000998],"dimensions":[0.195,0.031,0.145],"bevel":0.0007,"rotation":[0,-0.068,0]},
+   {"type":"primitive","id":"cover-1_0","shape":"box","material":"terra","position":[-0.005,0.0015,0],"dimensions":[0.202,0.003,0.151],"bevel":0.0007,"rotation":[0,-0.068,0]},
+   {"type":"primitive","id":"cover1_0","shape":"box","material":"terra","position":[-0.005,0.0345,0],"dimensions":[0.202,0.003,0.151],"bevel":0.0007,"rotation":[0,-0.068,0]},
+   {"type":"primitive","id":"spine_0","shape":"box","material":"terra","position":[-0.009926,0.018,0.072332],"dimensions":[0.202,0.036,0.007],"bevel":0.003,"rotation":[0,-0.068,0]},
+   {"type":"primitive","id":"gilt-1_0","shape":"box","material":"brass","position":[-0.090764,0.018,0.070135],"dimensions":[0.003,0.031,0.001],"rotation":[0,-0.068,0]},
+   {"type":"primitive","id":"gilt1_0","shape":"box","material":"brass","position":[0.070463,0.018,0.081115],"dimensions":[0.003,0.031,0.001],"rotation":[0,-0.068,0]},
+   {"type":"primitive","id":"nameplate_0","shape":"box","material":"paper","position":[-0.01015,0.018,0.075625],"dimensions":[0.07676,0.012,0.001],"rotation":[0,-0.068,0]},
+   {"type":"primitive","id":"book_1","shape":"box","material":"paper","position":[0.000034,0.054,-0.000999],"dimensions":[0.187,0.031,0.165],"bevel":0.0007,"rotation":[0,-0.034,0]},
+   {"type":"primitive","id":"cover-1_1","shape":"box","material":"ink","position":[0,0.0375,0],"dimensions":[0.194,0.003,0.171],"bevel":0.0007,"rotation":[0,-0.034,0]},
+   {"type":"primitive","id":"cover1_1","shape":"box","material":"ink","position":[0,0.0705,0],"dimensions":[0.194,0.003,0.171],"bevel":0.0007,"rotation":[0,-0.034,0]},
+   {"type":"primitive","id":"spine_1","shape":"box","material":"ink","position":[-0.002804,0.054,0.082452],"dimensions":[0.194,0.036,0.007],"bevel":0.003,"rotation":[0,-0.034,0]},
+   {"type":"primitive","id":"gilt-1_1","shape":"box","material":"brass","position":[-0.080472,0.054,0.083113],"dimensions":[0.003,0.031,0.001],"rotation":[0,-0.034,0]},
+   {"type":"primitive","id":"gilt1_1","shape":"box","material":"brass","position":[0.074639,0.054,0.088388],"dimensions":[0.003,0.031,0.001],"rotation":[0,-0.034,0]},
+   {"type":"primitive","id":"nameplate_1","shape":"box","material":"paper","position":[-0.002917,0.054,0.08575],"dimensions":[0.07372,0.012,0.001],"rotation":[0,-0.034,0]},
+   {"type":"primitive","id":"book_2","shape":"box","material":"paper","position":[0.005,0.09,-0.001],"dimensions":[0.179,0.031,0.145],"bevel":0.0007,"rotation":[0,0,0]},
+   {"type":"primitive","id":"cover-1_2","shape":"box","material":"leaf","position":[0.005,0.0735,0],"dimensions":[0.186,0.003,0.151],"bevel":0.0007,"rotation":[0,0,0]},
+   {"type":"primitive","id":"cover1_2","shape":"box","material":"leaf","position":[0.005,0.1065,0],"dimensions":[0.186,0.003,0.151],"bevel":0.0007,"rotation":[0,0,0]},
+   {"type":"primitive","id":"spine_2","shape":"box","material":"leaf","position":[0.005,0.09,0.0725],"dimensions":[0.186,0.036,0.007],"bevel":0.003,"rotation":[0,0,0]},
+   {"type":"primitive","id":"gilt-1_2","shape":"box","material":"brass","position":[-0.0694,0.09,0.0758],"dimensions":[0.003,0.031,0.001],"rotation":[0,0,0]},
+   {"type":"primitive","id":"gilt1_2","shape":"box","material":"brass","position":[0.0794,0.09,0.0758],"dimensions":[0.003,0.031,0.001],"rotation":[0,0,0]},
+   {"type":"primitive","id":"nameplate_2","shape":"box","material":"paper","position":[0.005,0.09,0.0758],"dimensions":[0.07068,0.012,0.001],"rotation":[0,0,0]},
+   {"type":"primitive","id":"book_3","shape":"box","material":"paper","position":[-0.005034,0.126,-0.000999],"dimensions":[0.171,0.031,0.165],"bevel":0.0007,"rotation":[0,0.034,0]},
+   {"type":"primitive","id":"cover-1_3","shape":"box","material":"gold","position":[-0.005,0.1095,0],"dimensions":[0.178,0.003,0.171],"bevel":0.0007,"rotation":[0,0.034,0]},
+   {"type":"primitive","id":"cover1_3","shape":"box","material":"gold","position":[-0.005,0.1425,0],"dimensions":[0.178,0.003,0.171],"bevel":0.0007,"rotation":[0,0.034,0]},
+   {"type":"primitive","id":"spine_3","shape":"box","material":"gold","position":[-0.002196,0.126,0.082452],"dimensions":[0.178,0.036,0.007],"bevel":0.003,"rotation":[0,0.034,0]},
+   {"type":"primitive","id":"gilt-1_3","shape":"box","material":"brass","position":[-0.073242,0.126,0.088171],"dimensions":[0.003,0.031,0.001],"rotation":[0,0.034,0]},
+   {"type":"primitive","id":"gilt1_3","shape":"box","material":"brass","position":[0.069075,0.126,0.08333],"dimensions":[0.003,0.031,0.001],"rotation":[0,0.034,0]},
+   {"type":"primitive","id":"nameplate_3","shape":"box","material":"paper","position":[-0.002083,0.126,0.08575],"dimensions":[0.06764,0.012,0.001],"rotation":[0,0.034,0]},
+   {"type":"primitive","id":"book_4","shape":"box","material":"paper","position":[-0.000068,0.162,-0.000998],"dimensions":[0.163,0.031,0.145],"bevel":0.0007,"rotation":[0,0.068,0]},
+   {"type":"primitive","id":"cover-1_4","shape":"box","material":"jade","position":[0,0.1455,0],"dimensions":[0.17,0.003,0.151],"bevel":0.0007,"rotation":[0,0.068,0]},
+   {"type":"primitive","id":"cover1_4","shape":"box","material":"jade","position":[0,0.1785,0],"dimensions":[0.17,0.003,0.151],"bevel":0.0007,"rotation":[0,0.068,0]},
+   {"type":"primitive","id":"spine_4","shape":"box","material":"jade","position":[0.004926,0.162,0.072332],"dimensions":[0.17,0.036,0.007],"bevel":0.003,"rotation":[0,0.068,0]},
+   {"type":"primitive","id":"gilt-1_4","shape":"box","material":"brass","position":[-0.062692,0.162,0.080245],"dimensions":[0.003,0.031,0.001],"rotation":[0,0.068,0]},
+   {"type":"primitive","id":"gilt1_4","shape":"box","material":"brass","position":[0.072993,0.162,0.071004],"dimensions":[0.003,0.031,0.001],"rotation":[0,0.068,0]},
+   {"type":"primitive","id":"nameplate_4","shape":"box","material":"paper","position":[0.00515,0.162,0.075625],"dimensions":[0.0646,0.012,0.001],"rotation":[0,0.068,0]}
+  ]
+ },
+ "materials": {
+  "paper": {"baseColor":[0.819,0.746,0.595],"roughness":0.86,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "terra": {"baseColor":[0.524,0.158,0.076],"roughness":0.78,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "brass": {"baseColor":[0.69,0.415,0.155],"roughness":0.28,"metallic":0.78,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.34,"anisotropyRotation":0},
+  "ink": {"baseColor":[0.032,0.058,0.075],"roughness":0.8,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "leaf": {"baseColor":[0.103,0.302,0.112],"roughness":0.54,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "gold": {"baseColor":[0.83,0.47,0.108],"roughness":0.6,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "jade": {"baseColor":[0.18,0.429,0.329],"roughness":0.22,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","clearcoat":0.35,"clearcoatRoughness":0.16}
+ },
+ "behaviors": {}
+}

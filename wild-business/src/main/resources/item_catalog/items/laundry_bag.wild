@@ -1,0 +1,23 @@
+{
+ "meta": {"version":"1.0","type":"asset","name":"脏衣篮"},
+ "geometry": {
+  "elements": [
+   {"type":"solid","id":"bag","kind":"revolve","position":[0,0,0],"section":{"outer":[[0.001,0],[0.19,0],[0.222,0.014],[0.228,0.089],[0.215,0.426],[0.203,0.612],[0.213,0.666],[0.205,0.682],[0.195,0.65],[0.19,0.061],[0.001,0.04]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"linen"},
+   {"type":"solid","id":"collar","kind":"revolve","position":[0,0.666,0],"section":{"outer":[[0.192,-0.024],[0.215,-0.024],[0.215,0.024],[0.192,0.024]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"walnut"},
+   {"type":"solid","id":"rim","kind":"revolve","position":[0,0.699,0],"section":{"outer":[[0.197,-0.0135],[0.209,-0.0135],[0.209,0.0135],[0.197,0.0135]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"linen"},
+   {"type":"primitive","id":"handle_-1","shape":"profile_sweep","path":[[-0.21,0.659,-0.066],[-0.21,0.721,-0.059],[-0.21,0.742,0],[-0.21,0.721,0.059],[-0.21,0.659,0.066]],"radius":0.011,"segments":12,"caps":true,"material":"terra"},
+   {"type":"primitive","id":"rivet_-1_-1","shape":"cylinder","material":"brass","position":[-0.208,0.661,-0.066],"radius":0.009,"height":0.015,"segments":32,"rotation":[0,0,-1.570796]},
+   {"type":"primitive","id":"rivet_-1_1","shape":"cylinder","material":"brass","position":[-0.208,0.661,0.066],"radius":0.009,"height":0.015,"segments":32,"rotation":[0,0,-1.570796]},
+   {"type":"primitive","id":"handle_1","shape":"profile_sweep","path":[[0.21,0.659,-0.066],[0.21,0.721,-0.059],[0.21,0.742,0],[0.21,0.721,0.059],[0.21,0.659,0.066]],"radius":0.011,"segments":12,"caps":true,"material":"terra"},
+   {"type":"primitive","id":"rivet_1_-1","shape":"cylinder","material":"brass","position":[0.208,0.661,-0.066],"radius":0.009,"height":0.015,"segments":32,"rotation":[0,0,-1.570796]},
+   {"type":"primitive","id":"rivet_1_1","shape":"cylinder","material":"brass","position":[0.208,0.661,0.066],"radius":0.009,"height":0.015,"segments":32,"rotation":[0,0,-1.570796]}
+  ]
+ },
+ "materials": {
+  "linen": {"baseColor":[0.61,0.5,0.341],"roughness":0.93,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"neutral","surfacePattern":"linen","materialClass":"fabric","sheen":0.45,"sheenColor":[0.93,0.87,0.76]},
+  "walnut": {"baseColor":[0.29,0.16,0.085],"roughness":0.5,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks","materialClass":"clearcoat","clearcoat":0.1,"clearcoatRoughness":0.35},
+  "terra": {"baseColor":[0.524,0.158,0.076],"roughness":0.78,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "brass": {"baseColor":[0.69,0.415,0.155],"roughness":0.28,"metallic":0.78,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.34,"anisotropyRotation":0}
+ },
+ "behaviors": {}
+}

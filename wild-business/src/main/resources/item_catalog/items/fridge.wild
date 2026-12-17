@@ -1,0 +1,47 @@
+{
+ "meta": {"version":"1.1","type":"asset","name":"冰箱"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"body","shape":"box","dimensions":[0.7,1.86,0.676],"bevel":0.025,"position":[0,0.97,-0.045],"material":"pearl"},
+   {"type":"primitive","id":"base","shape":"box","dimensions":[0.645,0.068,0.616],"bevel":0.009,"position":[0,0.034,-0.055],"material":"black"},
+   {"type":"primitive","id":"vent_0","shape":"box","dimensions":[0.581,0.004,0.003],"bevel":0.0006,"position":[0,0.018,0.254],"material":"rubber"},
+   {"type":"primitive","id":"vent_1","shape":"box","dimensions":[0.581,0.004,0.003],"bevel":0.0006,"position":[0,0.028,0.254],"material":"rubber"},
+   {"type":"primitive","id":"vent_2","shape":"box","dimensions":[0.581,0.004,0.003],"bevel":0.0006,"position":[0,0.038,0.254],"material":"rubber"},
+   {"type":"primitive","id":"vent_3","shape":"box","dimensions":[0.581,0.004,0.003],"bevel":0.0006,"position":[0,0.048,0.254],"material":"rubber"},
+   {"type":"primitive","id":"seal_lower","shape":"box","dimensions":[0.665,1.152,0.023],"bevel":0.007,"position":[0,0.645,0.291],"material":"slate"},
+   {"type":"primitive","id":"door_lower","shape":"box","dimensions":[0.69,1.166,0.046],"bevel":0.015,"position":[0,0.645,0.322],"material":"steel"},
+   {"type":"primitive","id":"handle_lower","shape":"box","dimensions":[0.022,0.442,0.024],"bevel":0.009,"position":[0.28,0.941,0.376],"material":"slate"},
+   {"type":"primitive","id":"handle_lower_lug_-1","shape":"box","dimensions":[0.018,0.019,0.032],"bevel":0.004,"position":[0.28,0.731,0.3605],"material":"nickel"},
+   {"type":"primitive","id":"handle_lower_lug_1","shape":"box","dimensions":[0.018,0.019,0.032],"bevel":0.004,"position":[0.28,1.151,0.3605],"material":"nickel"},
+   {"type":"primitive","id":"seal_upper","shape":"box","dimensions":[0.665,0.642,0.023],"bevel":0.007,"position":[0,1.563,0.291],"material":"slate"},
+   {"type":"primitive","id":"door_upper","shape":"box","dimensions":[0.69,0.656,0.046],"bevel":0.015,"position":[0,1.563,0.322],"material":"steel"},
+   {"type":"primitive","id":"handle_upper","shape":"box","dimensions":[0.022,0.231,0.024],"bevel":0.009,"position":[0.28,1.458,0.376],"material":"slate"},
+   {"type":"primitive","id":"handle_upper_lug_-1","shape":"box","dimensions":[0.018,0.019,0.032],"bevel":0.004,"position":[0.28,1.3535,0.3605],"material":"nickel"},
+   {"type":"primitive","id":"handle_upper_lug_1","shape":"box","dimensions":[0.018,0.019,0.032],"bevel":0.004,"position":[0.28,1.5625,0.3605],"material":"nickel"},
+   {"type":"primitive","id":"panel","shape":"box","dimensions":[0.139,0.073,0.005],"bevel":0.0015,"position":[-0.167,1.606,0.349],"material":"screen","label":{"text":"−18°","color":[0.43,0.87,0.95]}},
+   {"type":"primitive","id":"badge","shape":"box","dimensions":[0.111,0.023,0.004],"bevel":0.001,"position":[-0.186,1.814,0.345],"material":"nickel"},
+   {"type":"primitive","id":"handle_upper_collar_-1","shape":"cylinder","material":"nickel","position":[0.28,1.3535,0.347],"radius":0.018,"height":0.007,"segments":24,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"handle_upper_collar_1","shape":"cylinder","material":"nickel","position":[0.28,1.5625,0.347],"radius":0.018,"height":0.007,"segments":24,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"handle_lower_collar_-1","shape":"cylinder","material":"nickel","position":[0.28,0.731,0.347],"radius":0.018,"height":0.007,"segments":24,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"handle_lower_collar_1","shape":"cylinder","material":"nickel","position":[0.28,1.151,0.347],"radius":0.018,"height":0.007,"segments":24,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"console","shape":"box","material":"black","position":[-0.167,1.568,0.346],"dimensions":[0.151,0.163,0.007],"bevel":0.003},
+   {"type":"primitive","id":"divider","shape":"box","material":"steel","position":[-0.167,1.553,0.349],"dimensions":[0.122,0.002,0.002]},
+   {"type":"primitive","id":"mode_-1","shape":"cylinder","material":"nickel","position":[-0.207,1.519,0.35],"radius":0.01,"height":0.004,"segments":20,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"mode_0","shape":"cylinder","material":"nickel","position":[-0.167,1.519,0.35],"radius":0.01,"height":0.004,"segments":20,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"mode_1","shape":"cylinder","material":"nickel","position":[-0.127,1.519,0.35],"radius":0.01,"height":0.004,"segments":20,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"door_break","shape":"box","material":"rubber","position":[0,1.2315,0.307],"dimensions":[0.673,0.022,0.033],"bevel":0.005},
+   {"type":"primitive","id":"hinge_124","shape":"box","material":"slate","position":[-0.29,1.241,0.295],"dimensions":[0.052,0.017,0.064],"bevel":0.005},
+   {"type":"primitive","id":"hinge_7","shape":"box","material":"slate","position":[-0.29,0.068,0.295],"dimensions":[0.052,0.017,0.064],"bevel":0.005}
+  ]
+ },
+ "materials": {
+  "pearl": {"baseColor":[0.804,0.82,0.812],"roughness":0.38,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "black": {"baseColor":[0.086,0.098,0.11],"roughness":0.35,"metallic":0.18,"albedo":1,"lightingCondition":"D65_noon"},
+  "rubber": {"baseColor":[0.063,0.075,0.09],"roughness":0.84,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "slate": {"baseColor":[0.188,0.212,0.231],"roughness":0.39,"metallic":0.32,"albedo":1,"lightingCondition":"D65_noon"},
+  "steel": {"baseColor":[0.639,0.651,0.659],"roughness":0.31,"metallic":0.8,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.35},
+  "nickel": {"baseColor":[0.808,0.824,0.816],"roughness":0.21,"metallic":0.85,"albedo":1,"lightingCondition":"D65_noon"},
+  "screen": {"baseColor":[0.031,0.075,0.125],"roughness":0.105,"metallic":0.24,"albedo":1,"lightingCondition":"D65_noon"}
+ },
+ "behaviors": {}
+}

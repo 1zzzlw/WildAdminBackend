@@ -1,0 +1,4320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wild.io/wild-lang/v1.0/schema.json",
+  "title": "原语蓝图 v1.0 Schema（兼容历史 v1.1 文件）",
+  "description": "用于校验 .wild 蓝图文件语法合法性的 JSON Schema",
+  "type": "object",
+  "required": [
+    "meta",
+    "geometry"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "version",
+        "type",
+        "name"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "description": "原语语言版本",
+          "enum": [
+            "1.0",
+            "1.1"
+          ]
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "building",
+            "avatar",
+            "asset",
+            "scene"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "author": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "number"
+        },
+        "style": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "number"
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/geometryElement"
+          }
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/componentSpec"
+          }
+        },
+        "templates": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/geometryElement"
+          }
+        },
+        "instances": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/instanceRef"
+          }
+        },
+        "placements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/placementRef"
+          }
+        }
+      }
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/materialDef"
+      }
+    },
+    "behaviors": {
+      "type": "object",
+      "properties": {
+        "physics": {
+          "$ref": "#/$defs/physicsData"
+        },
+        "scripts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/scriptData"
+          }
+        },
+        "animation": {
+          "$ref": "#/$defs/animationParams"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number"
+      }
+    },
+    "color": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "curveSegment": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type"
+          ],
+          "properties": {
+            "type": {
+              "const": "line"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "center",
+            "sweep"
+          ],
+          "properties": {
+            "type": {
+              "const": "arc"
+            },
+            "center": {
+              "$ref": "#/$defs/vec3"
+            },
+            "sweep": {
+              "type": "number"
+            },
+            "segments": {
+              "type": "integer",
+              "minimum": 3,
+              "default": 24
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "center",
+            "radiusX",
+            "radiusZ"
+          ],
+          "properties": {
+            "type": {
+              "const": "ellipse"
+            },
+            "center": {
+              "$ref": "#/$defs/vec3"
+            },
+            "radiusX": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "radiusZ": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "startAngle": {
+              "type": "number"
+            },
+            "sweep": {
+              "type": "number"
+            },
+            "segments": {
+              "type": "integer",
+              "minimum": 3,
+              "default": 32
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "rise"
+          ],
+          "properties": {
+            "type": {
+              "const": "catenary"
+            },
+            "rise": {
+              "type": "number",
+              "minimum": 0
+            },
+            "segments": {
+              "type": "integer",
+              "minimum": 3,
+              "default": 16
+            }
+          }
+        }
+      ]
+    },
+    "geometryElement": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/wall"
+        },
+        {
+          "$ref": "#/$defs/floor"
+        },
+        {
+          "$ref": "#/$defs/column"
+        },
+        {
+          "$ref": "#/$defs/beam"
+        },
+        {
+          "$ref": "#/$defs/roof"
+        },
+        {
+          "$ref": "#/$defs/opening"
+        },
+        {
+          "$ref": "#/$defs/stair"
+        },
+        {
+          "$ref": "#/$defs/furniture"
+        },
+        {
+          "$ref": "#/$defs/denseBrick"
+        },
+        {
+          "$ref": "#/$defs/body"
+        },
+        {
+          "$ref": "#/$defs/primitive"
+        },
+        {
+          "$ref": "#/$defs/solid"
+        }
+      ]
+    },
+    "recipeComponent": {
+      "description": "数据化构件的通用槽位。已定义专用契约的类型由各自分支校验，其他类型由已注册配方的 params 和 guards 校验。",
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "type",
+        "id"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "not": {
+            "enum": [
+              "door",
+              "window",
+              "railing",
+              "canopy",
+              "balcony",
+              "ramp",
+              "bay_window",
+              "cornice",
+              "chimney",
+              "light",
+              "elevator",
+              "fan",
+              "cabinet"
+            ]
+          }
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "draggable": {
+          "type": "boolean"
+        },
+        "parentWall": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parentRoof": {
+          "type": "string",
+          "minLength": 1
+        },
+        "parentFloor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/vec3"
+        }
+      }
+    },
+    "componentSpec": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/doorComponent"
+        },
+        {
+          "$ref": "#/$defs/windowComponent"
+        },
+        {
+          "$ref": "#/$defs/railingComponent"
+        },
+        {
+          "$ref": "#/$defs/canopyComponent"
+        },
+        {
+          "$ref": "#/$defs/balconyComponent"
+        },
+        {
+          "$ref": "#/$defs/rampComponent"
+        },
+        {
+          "$ref": "#/$defs/bayWindowComponent"
+        },
+        {
+          "$ref": "#/$defs/corniceComponent"
+        },
+        {
+          "$ref": "#/$defs/chimneyComponent"
+        },
+        {
+          "$ref": "#/$defs/lightComponent"
+        },
+        {
+          "$ref": "#/$defs/elevatorComponent"
+        },
+        {
+          "$ref": "#/$defs/fanComponent"
+        },
+        {
+          "$ref": "#/$defs/cabinetComponent"
+        },
+        {
+          "$ref": "#/$defs/recipeComponent"
+        }
+      ]
+    },
+    "openingInteractionSetting": {
+      "oneOf": [
+        {
+          "const": false
+        },
+        {
+          "$ref": "#/$defs/openingInteractionSpec"
+        }
+      ]
+    },
+    "openingInteractionSpec": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "swing",
+            "slide",
+            "lift"
+          ]
+        },
+        "hingeSide": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "openAngle": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 180
+        },
+        "openDistance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "initiallyOpen": {
+          "type": "boolean"
+        }
+      }
+    },
+    "doorLeafPart": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "position",
+        "dimensions",
+        "material"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "dimensions": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "material": {
+          "type": "string",
+          "minLength": 1
+        },
+        "leaf": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "doorComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "parentWall",
+        "from",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "type": {
+          "const": "door"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "parentWall": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "$ref": "#/$defs/vec3"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frameWidth": {
+          "type": "number",
+          "minimum": 0
+        },
+        "frameDepth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "leafDepth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frameMaterial": {
+          "type": "string"
+        },
+        "leafMaterial": {
+          "type": "string"
+        },
+        "leafParts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/doorLeafPart" }
+        },
+        "interaction": {
+          "$ref": "#/$defs/openingInteractionSetting"
+        },
+        "openingStyle": {
+          "enum": [
+            "rectangular",
+            "arched"
+          ]
+        },
+        "doorStyle": {
+          "enum": [
+            "single",
+            "double"
+          ]
+        },
+        "leafRows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "draggable": {
+          "type": "boolean"
+        },
+        "leaves": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/openingLeaf"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "not": {
+            "required": [
+              "leaves",
+              "leafParts"
+            ]
+          }
+        }
+      ]
+    },
+    "windowComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "parentWall",
+        "from",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "type": {
+          "const": "window"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "parentWall": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "$ref": "#/$defs/vec3"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frameWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frameDepth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "glassDepth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "verticalMullions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "horizontalMullions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "mullionWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frameMaterial": {
+          "type": "string"
+        },
+        "glassMaterial": {
+          "type": "string"
+        },
+        "shade": {
+          "$ref": "#/$defs/windowShade",
+          "description": "附着在直墙窗洞上的外百叶。使用默认推拉、固定或升降窗扇，两侧各留至少 0.036 米窗垛。"
+        },
+        "interaction": {
+          "$ref": "#/$defs/openingInteractionSetting"
+        },
+        "draggable": {
+          "type": "boolean"
+        },
+        "leaves": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/openingLeaf"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["shade"] },
+          "then": {
+            "not": {
+              "required": ["interaction"],
+              "properties": {
+                "interaction": {
+                  "type": "object",
+                  "required": ["mode"],
+                  "properties": { "mode": { "const": "swing" } }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "windowShade": {
+      "description": "随直墙窗洞定位的外百叶。带百叶窗支持固定、推拉或升降，省略 interaction 时采用推拉。",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "side": { "enum": [-1, 1], "description": "墙法线一侧，省略时自动选择朝建筑外侧的一面。" },
+        "panels": { "title": "百叶分幅", "type": "integer", "minimum": 1, "maximum": 4, "default": 2 },
+        "slatCount": { "title": "每幅叶片数", "type": "integer", "minimum": 4, "maximum": 32, "default": 12 },
+        "slatAngle": { "title": "叶片倾角（度）", "type": "number", "minimum": 0, "maximum": 65, "default": 28 },
+        "clearance": { "title": "离墙净距（米）", "type": "number", "minimum": 0.03, "maximum": 0.30, "default": 0.075 },
+        "material": { "type": "string", "minLength": 1 },
+        "frameMaterial": { "type": "string", "minLength": 1 }
+      }
+    },
+    "cabinetComponent": {
+      "description": "按米制尺寸和柜格数量展开为台面、柜体、门板、抽屉面和拉手的组件。",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id", "position"],
+      "properties": {
+        "type": { "const": "cabinet" },
+        "id": { "type": "string", "minLength": 1 },
+        "slot_id": { "type": "string" },
+        "draggable": { "type": "boolean" },
+        "position": { "$ref": "#/$defs/vec3" },
+        "rotation": { "$ref": "#/$defs/vec3", "description": "以底面中心为原点的 XYZ 欧拉角（弧度）。" },
+        "width": { "type": "number", "minimum": 0.30, "maximum": 8, "default": 1.24 },
+        "depth": { "type": "number", "minimum": 0.24, "maximum": 1.20, "default": 0.61 },
+        "height": { "type": "number", "minimum": 0.45, "maximum": 1.40, "default": 0.92 },
+        "bays": { "type": "integer", "minimum": 1, "maximum": 12, "default": 2 },
+        "material": { "type": "string", "minLength": 1 },
+        "frontMaterial": { "type": "string", "minLength": 1 },
+        "counterMaterial": { "type": "string", "minLength": 1 },
+        "hardwareMaterial": { "type": "string", "minLength": 1 }
+      }
+    },
+    "railingComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "path",
+        "height"
+      ],
+      "properties": {
+        "type": {
+          "const": "railing"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/vec3"
+          }
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "postSpacing": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "postRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "postSection": {
+          "enum": [
+            "circular",
+            "rect"
+          ],
+          "description": "立柱截面形状，默认 circular；rect 使用 postWidth × postDepth（缺省 2 × postRadius）。"
+        },
+        "postWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "postDepth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railSection": {
+          "enum": [
+            "circular",
+            "rect"
+          ],
+          "description": "横杆截面形状，默认 circular；rect 使用 railWidth（水平横向厚度）× railHeight（竖向高度）。"
+        },
+        "railWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railLevels": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "description": "横杆相对栏杆高度的比例，范围 (0, 1]；空数组表示不生成横杆（仅立柱）。",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          }
+        },
+        "postCap": {
+          "enum": [
+            "disc",
+            "cone",
+            "pyramid",
+            "none"
+          ],
+          "description": "柱顶封盖形状，默认 disc（圆盘）；cone 为圆锥帽，pyramid 为四棱锥帽，none 不生成。"
+        },
+        "postCapHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "postBase": {
+          "enum": [
+            "disc",
+            "plate",
+            "none"
+          ],
+          "description": "柱脚形式，默认 disc（圆盘底板）；plate 为矩形底板，none 不生成。"
+        },
+        "basePlateWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "basePlateDepth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "basePlateThickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "baseBolts": {
+          "type": "integer",
+          "enum": [
+            0,
+            2,
+            4
+          ],
+          "description": "柱脚底板锚栓数量，默认 0。"
+        },
+        "baseBoltRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "baseBoltMaterial": {
+          "type": "string"
+        },
+        "infillType": {
+          "enum": [
+            "glass",
+            "panel",
+            "bars"
+          ],
+          "description": "栏板类型：glass 玻璃 / panel 实心板 / bars 竖条栏杆。"
+        },
+        "infillThickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "infillLayout": {
+          "const": "between_posts",
+          "description": "栏板按立柱间距分块，留出安装缝并沿路径坡度布置。"
+        },
+        "infillTopRatio": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "infillMaterial": {
+          "type": "string"
+        },
+        "barSpacing": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "bars 栏板竖条中心距（米），默认 0.11。"
+        },
+        "barWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "bars 栏板竖条边长（米），默认 0.016。"
+        },
+        "barTopRatio": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "bars 栏板竖条顶相对栏杆高度的比例，默认 0.95；大于顶横杆高度时竖条穿出横杆。"
+        },
+        "material": {
+          "type": "string"
+        },
+        "parentFloor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "draggable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "railingOptions": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "内置栏杆细部选项：复用 railing 的截面、柱脚、柱帽与栏板字段，定位由宿主构件决定。",
+      "properties": {
+        "postSpacing": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "postRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "postSection": {
+          "enum": [
+            "circular",
+            "rect"
+          ]
+        },
+        "postWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "postDepth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railSection": {
+          "enum": [
+            "circular",
+            "rect"
+          ]
+        },
+        "railWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railLevels": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          }
+        },
+        "postCap": {
+          "enum": [
+            "disc",
+            "cone",
+            "pyramid",
+            "none"
+          ]
+        },
+        "postCapHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "postBase": {
+          "enum": [
+            "disc",
+            "plate",
+            "none"
+          ]
+        },
+        "basePlateWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "basePlateDepth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "basePlateThickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "baseBolts": {
+          "type": "integer",
+          "enum": [
+            0,
+            2,
+            4
+          ]
+        },
+        "baseBoltRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "baseBoltMaterial": {
+          "type": "string"
+        },
+        "infillType": {
+          "enum": [
+            "glass",
+            "panel",
+            "bars"
+          ]
+        },
+        "infillThickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "infillLayout": {
+          "const": "between_posts"
+        },
+        "infillTopRatio": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "infillMaterial": {
+          "type": "string"
+        },
+        "barSpacing": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "barWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "barTopRatio": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "material": {
+          "type": "string"
+        }
+      }
+    },
+    "canopyComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "parentWall",
+        "from",
+        "width",
+        "depth",
+        "thickness"
+      ],
+      "properties": {
+        "type": {
+          "const": "canopy"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "parentWall": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "$ref": "#/$defs/vec3"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "depth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "thickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "supportCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "supportSize": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "material": {
+          "type": "string"
+        },
+        "supportMaterial": {
+          "type": "string"
+        },
+        "edge": {
+          "enum": [
+            "drip",
+            "plain"
+          ],
+          "description": "板边收口：drip（默认，前缘下挂滴水边）/ plain（平齐方板）。"
+        },
+        "upstand": {
+          "type": "number",
+          "minimum": 0,
+          "description": "靠墙泛水翻边高度（米），默认 0。"
+        },
+        "bracketCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "description": "板下牛腿数量，默认 0。"
+        },
+        "bracketHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bracketThickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bracketMaterial": {
+          "type": "string"
+        },
+        "draggable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "balconyComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "parentWall",
+        "from",
+        "width",
+        "depth",
+        "slabThickness"
+      ],
+      "properties": {
+        "type": {
+          "const": "balcony"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "parentWall": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "$ref": "#/$defs/vec3"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "depth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "slabThickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railingEnabled": {
+          "type": "boolean"
+        },
+        "railingHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "postSpacing": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railing": {
+          "$ref": "#/$defs/railingOptions"
+        },
+        "material": {
+          "type": "string"
+        },
+        "railingMaterial": {
+          "type": "string"
+        },
+        "draggable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "rampComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "from",
+        "to",
+        "width",
+        "thickness"
+      ],
+      "properties": {
+        "type": {
+          "const": "ramp"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/vec3"
+        },
+        "to": {
+          "$ref": "#/$defs/vec3"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "thickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railingSides": {
+          "enum": [
+            "none",
+            "left",
+            "right",
+            "both"
+          ]
+        },
+        "railingHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "postSpacing": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "postRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "railLevels": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "description": "随坡栏杆的横杆高度比例，缺省 [0.55, 1]。",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          }
+        },
+        "railing": {
+          "$ref": "#/$defs/railingOptions"
+        },
+        "material": {
+          "type": "string"
+        },
+        "railingMaterial": {
+          "type": "string"
+        },
+        "treadMaterial": {
+          "type": "string"
+        },
+        "parentFloor": {
+          "type": "string",
+          "minLength": 1
+        },
+        "draggable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "bayWindowComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "parentWall",
+        "from",
+        "width",
+        "height",
+        "projectionDepth"
+      ],
+      "properties": {
+        "type": {
+          "const": "bay_window"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "parentWall": {
+          "type": "string",
+          "minLength": 1
+        },
+        "from": {
+          "$ref": "#/$defs/vec3"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "projectionDepth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frameWidth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frameDepth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "frameMaterial": {
+          "type": "string"
+        },
+        "glassMaterial": {
+          "type": "string"
+        },
+        "interaction": {
+          "$ref": "#/$defs/openingInteractionSetting"
+        },
+        "draggable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "corniceComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "path",
+        "profile"
+      ],
+      "properties": {
+        "type": {
+          "const": "cornice"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/vec3"
+          }
+        },
+        "profile": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "closedProfile": {
+          "type": "boolean"
+        },
+        "material": {
+          "type": "string"
+        },
+        "parentRoof": {
+          "type": "string",
+          "minLength": 1
+        },
+        "draggable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "chimneyComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "position",
+        "width",
+        "depth",
+        "height"
+      ],
+      "properties": {
+        "type": {
+          "const": "chimney"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "depth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "wallThickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "capHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "material": {
+          "type": "string"
+        },
+        "capMaterial": {
+          "type": "string"
+        },
+        "parentRoof": {
+          "type": "string",
+          "minLength": 1
+        },
+        "draggable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "lightComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "position"
+      ],
+      "properties": {
+        "type": {
+          "const": "light"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "body": {
+          "type": "array",
+          "minItems": 1,
+          "description": "参数化灯体几何。字段与 primitive 原语一致（shape/radius/dimensions/path/profile 等），给了 body 就直接展开成这些几何，fixtureType 不再参与。新增灯型写数据即可，不必扩充 fixtureType 枚举。",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/primitiveBody"
+              }
+            ]
+          }
+        },
+        "fixtureType": {
+          "enum": [
+            "bulb",
+            "table_lamp"
+          ]
+        },
+        "lightType": {
+          "enum": [
+            "point",
+            "spot"
+          ]
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "lowIntensity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "highIntensity": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "distance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "angle": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 90
+        },
+        "initiallyOn": {
+          "type": "boolean"
+        },
+        "bulbRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "baseHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "shadeRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "material": {
+          "type": "string"
+        },
+        "baseMaterial": {
+          "type": "string"
+        },
+        "shadeMaterial": {
+          "type": "string"
+        },
+        "draggable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "elevatorComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "position",
+        "dimensions",
+        "floorHeight",
+        "floorCount"
+      ],
+      "properties": {
+        "type": {
+          "const": "elevator"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "dimensions": {
+          "type": "object",
+          "required": [
+            "width",
+            "depth",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "depth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "floorHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "floorOffsets": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "number", "minimum": 0 }
+        },
+        "shaftStyle": {
+          "enum": ["open", "panoramic"]
+        },
+        "floorCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "initialFloor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "material": {
+          "type": "string"
+        },
+        "frameMaterial": {
+          "type": "string"
+        },
+        "draggable": {
+          "type": "boolean"
+        },
+        "doorMaterial": {
+          "type": "string"
+        },
+        "floorMaterial": {
+          "type": "string"
+        },
+        "landingWalls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "逐层入口墙，沿X轴且位于position.z+depth/2+0.08；编译器自动开洞"
+        }
+      }
+    },
+    "wall": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "from",
+        "to",
+        "thickness"
+      ],
+      "properties": {
+        "type": {
+          "const": "wall"
+        },
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/vec3"
+        },
+        "to": {
+          "$ref": "#/$defs/vec3"
+        },
+        "thickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "material": {
+          "type": "string"
+        },
+        "curve": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/curveSegment"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/curveSegment"
+              },
+              "minItems": 1
+            }
+          ]
+        },
+        "baseboard": {
+          "description": "墙脚勒脚饰带：沿墙路径自墙底向上包一圈略凸出墙面的饰带。",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 2, "default": 0.14 },
+            "protrude": { "type": "number", "minimum": 0, "maximum": 0.3, "default": 0.01 },
+            "material": { "type": "string", "minLength": 1 }
+          }
+        },
+        "coping": {
+          "description": "墙顶压顶饰带：沿墙路径骑在墙顶向上加高并略凸出墙面的饰带（不减少墙高）。",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "height": { "type": "number", "exclusiveMinimum": 0, "maximum": 2, "default": 0.055 },
+            "protrude": { "type": "number", "minimum": 0, "maximum": 0.3, "default": 0.02 },
+            "material": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "floor": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "from",
+        "thickness"
+      ],
+      "properties": {
+        "type": {
+          "const": "floor"
+        },
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/vec3"
+        },
+        "to": {
+          "$ref": "#/$defs/vec3"
+        },
+        "thickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "material": {
+          "type": "string"
+        },
+        "shape": {
+          "enum": [
+            "rect",
+            "circle",
+            "polygon"
+          ],
+          "default": "rect"
+        },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "polygon": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "$ref": "#/$defs/vec2"
+          }
+        },
+        "holes": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "items": {
+              "$ref": "#/$defs/vec2"
+            }
+          }
+        },
+        "segments": {
+          "type": "integer",
+          "minimum": 3,
+          "default": 32
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "to"
+          ],
+          "properties": {
+            "shape": {
+              "enum": [
+                "rect"
+              ]
+            },
+            "polygon": {
+              "maxItems": 0
+            },
+            "holes": {
+              "maxItems": 0
+            }
+          }
+        },
+        {
+          "required": [
+            "radius"
+          ],
+          "properties": {
+            "shape": {
+              "const": "circle"
+            },
+            "polygon": {
+              "maxItems": 0
+            },
+            "holes": {
+              "maxItems": 0
+            }
+          }
+        },
+        {
+          "required": [
+            "shape",
+            "polygon"
+          ],
+          "properties": {
+            "shape": {
+              "const": "polygon"
+            }
+          }
+        }
+      ]
+    },
+    "column": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "base",
+        "height",
+        "bottomRadius",
+        "topRadius",
+        "style"
+      ],
+      "properties": {
+        "type": {
+          "const": "column"
+        },
+        "id": {
+          "type": "string"
+        },
+        "base": {
+          "$ref": "#/$defs/vec3"
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bottomRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "topRadius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "style": {
+          "enum": [
+            "doric",
+            "ionic",
+            "corinthian",
+            "modern",
+            "chinese_wooden"
+          ]
+        },
+        "flutes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "entasis": {
+          "type": "number",
+          "minimum": 0
+        },
+        "inclination": {
+          "type": "number",
+          "minimum": 0
+        },
+        "material": {
+          "type": "string"
+        }
+      }
+    },
+    "beam": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "from",
+        "to",
+        "crossSection",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "type": {
+          "const": "beam"
+        },
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/vec3"
+        },
+        "to": {
+          "$ref": "#/$defs/vec3"
+        },
+        "crossSection": {
+          "enum": [
+            "rect",
+            "circular",
+            "i-beam"
+          ]
+        },
+        "wallThickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "material": {
+          "type": "string"
+        },
+        "curve": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/curveSegment"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/curveSegment"
+              },
+              "minItems": 1
+            }
+          ]
+        }
+      }
+    },
+    "roof": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "roofType",
+        "span",
+        "depth",
+        "height",
+        "thickness"
+      ],
+      "properties": {
+        "type": {
+          "const": "roof"
+        },
+        "id": {
+          "type": "string"
+        },
+        "roofType": {
+          "enum": [
+            "gable",
+            "hip",
+            "dome",
+            "flat",
+            "chinese_curved",
+            "chinese_pagoda"
+          ]
+        },
+        "ridgeAxis": {
+          "enum": [
+            "x",
+            "z"
+          ]
+        },
+        "span": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "depth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "minimum": 0
+        },
+        "thickness": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "eaveCurveHeight": {
+          "type": "number",
+          "minimum": 0
+        },
+        "curveProfile": {
+          "type": "string"
+        },
+        "tiers": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 3
+        },
+        "tierHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "eaveOutset": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0.5
+        },
+        "shrinkFactor": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.7
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "material": {
+          "type": "string"
+        }
+      }
+    },
+    "opening": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "parentWall",
+        "from",
+        "width",
+        "height",
+        "style"
+      ],
+      "properties": {
+        "type": {
+          "const": "opening"
+        },
+        "id": {
+          "type": "string"
+        },
+        "parentWall": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/vec3"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "depth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "cutoutOnly": {
+          "type": "boolean"
+        },
+        "style": {
+          "enum": [
+            "rectangular",
+            "arched",
+            "gothic",
+            "circular"
+          ]
+        },
+        "material": {
+          "type": "string"
+        }
+      }
+    },
+    "stair": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "from",
+        "to",
+        "width"
+      ],
+      "properties": {
+        "type": {
+          "const": "stair"
+        },
+        "id": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/vec3"
+        },
+        "to": {
+          "$ref": "#/$defs/vec3"
+        },
+        "stepCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "stepDepth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "stepHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "handrailHeight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "stringerDepth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "stepBevel": {
+          "type": "number",
+          "minimum": 0,
+          "description": "踏步倒角半径，缺省 0（直角）。"
+        },
+        "handrailMaterial": {
+          "type": "string",
+          "description": "扶手、立柱与立杆材质，缺省与 material 相同。"
+        },
+        "stringerMaterial": {
+          "type": "string",
+          "description": "stringerDepth 生成的侧边斜梁材质，缺省与 material 相同。"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "material": {
+          "type": "string"
+        }
+      }
+    },
+    "furniture": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "subtype",
+        "position",
+        "dimensions"
+      ],
+      "properties": {
+        "type": {
+          "const": "furniture"
+        },
+        "id": {
+          "type": "string"
+        },
+        "subtype": {
+          "enum": [
+            "table",
+            "chair",
+            "sofa",
+            "bookshelf",
+            "bed",
+            "wardrobe",
+            "nightstand",
+            "tv_cabinet",
+            "lamp",
+            "tile"
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/vec3"
+        },
+        "style": {
+          "type": "string"
+        },
+        "dimensions": {
+          "type": "object",
+          "required": [
+            "width",
+            "depth",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "depth": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        },
+        "material": {
+          "type": "string"
+        }
+      }
+    },
+    "denseBrick": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "resolution",
+        "origin",
+        "data"
+      ],
+      "properties": {
+        "type": {
+          "const": "dense_brick"
+        },
+        "id": {
+          "type": "string"
+        },
+        "resolution": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "integer",
+            "minimum": 8
+          }
+        },
+        "origin": {
+          "$ref": "#/$defs/vec3"
+        },
+        "data": {
+          "type": "string"
+        },
+        "material": {
+          "type": "string"
+        },
+        "method": {
+          "enum": [
+            "marching_cubes",
+            "dual_contouring"
+          ]
+        },
+        "attachment": {
+          "type": "object",
+          "properties": {
+            "parent": {
+              "type": "string"
+            },
+            "mapping": {
+              "enum": [
+                "planar",
+                "cylindrical",
+                "spherical"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "body": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "height",
+        "build",
+        "headShape",
+        "armLength",
+        "legLength",
+        "cloakLength",
+        "hoodUp"
+      ],
+      "properties": {
+        "type": {
+          "const": "body"
+        },
+        "id": {
+          "type": "string"
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "build": {
+          "enum": [
+            "lean",
+            "athletic",
+            "stout"
+          ]
+        },
+        "headShape": {
+          "enum": [
+            "round",
+            "oval",
+            "angular"
+          ]
+        },
+        "armLength": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.5
+        },
+        "legLength": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.5
+        },
+        "cloakLength": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 1.5
+        },
+        "hoodUp": {
+          "type": "boolean"
+        },
+        "material": {
+          "type": "string"
+        }
+      }
+    },
+    "textLabel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "\\S"
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "fontFamily": {
+          "enum": [
+            "sans-serif",
+            "serif"
+          ]
+        }
+      }
+    },
+    "lightSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "lightType": {
+          "enum": [
+            "point",
+            "spot"
+          ]
+        },
+        "color": {
+          "$ref": "#/$defs/color"
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0
+        },
+        "distance": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "angle": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 90
+        },
+        "initiallyOn": {
+          "type": "boolean",
+          "default": true
+        },
+        "offset": {
+          "$ref": "#/$defs/vec3"
+        },
+        "direction": {
+          "$ref": "#/$defs/vec3",
+          "not": {
+            "const": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "primitive": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "shape"
+      ],
+      "properties": {
+        "type": {
+          "const": "primitive"
+        },
+        "id": {
+          "type": "string"
+        },
+        "shape": {
+          "enum": [
+            "box",
+            "sphere",
+            "cylinder",
+            "profile_sweep",
+            "surface"
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/vec3"
+        },
+        "scale": {
+          "$ref": "#/$defs/vec3"
+        },
+        "material": {
+          "type": "string"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/vec3"
+        },
+        "bevel": {
+          "type": "number",
+          "minimum": 0
+        },
+        "controlGrid": {
+          "$ref": "#/$defs/surfaceControlGrid"
+        },
+        "roundness": { "type": "number", "minimum": 0.25, "maximum": 1 },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "radiusTop": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "radiusBottom": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "segments": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 128
+        },
+        "heightSegments": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 64
+        },
+        "profile": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/vec3"
+          }
+        },
+        "closedProfile": {
+          "type": "boolean",
+          "default": true
+        },
+        "label": {
+          "$ref": "#/$defs/textLabel"
+        },
+        "lightSource": {
+          "$ref": "#/$defs/lightSource"
+        },
+        "caps": {
+          "type": "boolean",
+          "default": false,
+          "description": "闭合截面扫掠首尾端盖；默认不封端"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "label"
+            ]
+          },
+          "then": {
+            "properties": {
+              "shape": {
+                "const": "box"
+              }
+            }
+          }
+        }
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "dimensions"
+          ],
+          "properties": {
+            "shape": {
+              "const": "box"
+            }
+          }
+        },
+        {
+          "required": [
+            "radius"
+          ],
+          "properties": {
+            "shape": {
+              "const": "sphere"
+            }
+          }
+        },
+        {
+          "required": [
+            "height"
+          ],
+          "properties": {
+            "shape": {
+              "const": "cylinder"
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "radius"
+              ]
+            },
+            {
+              "required": [
+                "radiusTop",
+                "radiusBottom"
+              ]
+            }
+          ]
+        },
+        {
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "shape": {
+              "const": "profile_sweep"
+            }
+          }
+        },
+        {
+          "required": ["controlGrid"],
+          "properties": {
+            "shape": { "const": "surface" }
+          }
+        }
+      ]
+    },
+    "surfaceControlGrid": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 24,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 24,
+        "items": { "$ref": "#/$defs/vec3" }
+      }
+    },
+    "instanceRef": {
+      "type": "object",
+      "required": [
+        "ref",
+        "position"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "ref": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/vec3"
+        },
+        "scale": {
+          "$ref": "#/$defs/vec3"
+        },
+        "materialOverride": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "placementRef": {
+      "type": "object",
+      "required": [
+        "id",
+        "template",
+        "onSurface",
+        "layout"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "template": {
+          "type": "string"
+        },
+        "onSurface": {
+          "type": "object",
+          "required": [
+            "parent",
+            "face"
+          ],
+          "properties": {
+            "parent": {
+              "type": "string"
+            },
+            "face": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "layout": {
+          "type": "object",
+          "required": [
+            "type",
+            "columns",
+            "rows",
+            "colSpacing",
+            "rowSpacing"
+          ],
+          "properties": {
+            "type": {
+              "const": "grid"
+            },
+            "columns": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "colSpacing": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "rowSpacing": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "overlap": {
+              "type": "number",
+              "minimum": 0
+            },
+            "gapWidth": {
+              "type": "number",
+              "minimum": 0
+            },
+            "cellMaterials": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "materialDef": {
+      "type": "object",
+      "required": [
+        "baseColor",
+        "roughness",
+        "metallic",
+        "albedo",
+        "lightingCondition"
+      ],
+      "properties": {
+        "planarReflection": { "enum": ["front", "top"] },
+        "plantCover": {
+          "type": "object",
+          "required": ["kind", "size", "density"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["leaf", "blade"] },
+            "size": { "type": "number", "minimum": 0.008, "maximum": 0.45 },
+            "density": { "type": "number", "minimum": 1, "maximum": 2400 }
+          },
+          "description": "几何植被覆盖。size 为叶片长度（米），density 为每平方米采样数。草叶只生长在向上的表面。"
+        },
+        "surfacePattern": {
+          "type": "string",
+          "enum": [
+            "quartz",
+            "planks",
+            "plaster",
+            "concrete",
+            "travertine",
+            "tiles",
+            "brushed",
+            "linen"
+          ],
+          "description": "米制程序表面图案，包含颜色、粗糙度和微凹凸"
+        },
+        "baseColor": {
+          "$ref": "#/$defs/color"
+        },
+        "roughness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "metallic": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "albedo": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "emissive": {
+          "$ref": "#/$defs/color",
+          "default": [
+            0,
+            0,
+            0
+          ]
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1
+        },
+        "lightingCondition": {
+          "const": "D65_noon"
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/effectLayer"
+          }
+        },
+        "embeddedImage": {
+          "$ref": "#/$defs/embeddedImage"
+        },
+        "textures": {
+          "type": "object",
+          "properties": {
+            "baseColor": {
+              "$ref": "#/$defs/embeddedImage"
+            },
+            "normal": {
+              "$ref": "#/$defs/embeddedImage"
+            },
+            "roughness": {
+              "$ref": "#/$defs/embeddedImage"
+            },
+            "metalness": {
+              "$ref": "#/$defs/embeddedImage"
+            },
+            "ambientOcclusion": {
+              "$ref": "#/$defs/embeddedImage"
+            }
+          }
+        },
+        "normalScale": {
+          "type": "number",
+          "minimum": 0
+        },
+        "uvScale": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "anisotropy": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "anisotropyRotation": {
+          "type": "number"
+        }
+      }
+    },
+    "effectLayer": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "dustColor",
+            "dustOpacity",
+            "crackIntensity",
+            "colorFade"
+          ],
+          "properties": {
+            "type": {
+              "const": "weathering"
+            },
+            "dustColor": {
+              "$ref": "#/$defs/color"
+            },
+            "dustOpacity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "crackIntensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "colorFade": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "mossColor",
+            "coverage",
+            "pattern"
+          ],
+          "properties": {
+            "type": {
+              "const": "moss"
+            },
+            "mossColor": {
+              "$ref": "#/$defs/color"
+            },
+            "coverage": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "pattern": {
+              "enum": [
+                "base_up",
+                "patchy",
+                "edge"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "wearColor",
+            "intensity"
+          ],
+          "properties": {
+            "type": {
+              "const": "edgeWear"
+            },
+            "wearColor": {
+              "$ref": "#/$defs/color"
+            },
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "intensity",
+            "scale"
+          ],
+          "properties": {
+            "type": {
+              "const": "grain"
+            },
+            "intensity": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "scale": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      ]
+    },
+    "embeddedImage": {
+      "type": "object",
+      "required": [
+        "encoding",
+        "mimeType",
+        "data"
+      ],
+      "properties": {
+        "encoding": {
+          "const": "base64"
+        },
+        "mimeType": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        }
+      }
+    },
+    "physicsData": {
+      "type": "object",
+      "required": [
+        "mass",
+        "collisionShape"
+      ],
+      "properties": {
+        "mass": {
+          "type": "number",
+          "minimum": 0
+        },
+        "collisionShape": {
+          "enum": [
+            "box",
+            "sphere",
+            "capsule",
+            "mesh"
+          ]
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "target",
+                  "axis"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "hinge"
+                  },
+                  "target": {
+                    "type": "string"
+                  },
+                  "axis": {
+                    "enum": [
+                      "x",
+                      "y",
+                      "z"
+                    ]
+                  },
+                  "limit": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "type",
+                  "target",
+                  "axis"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "slider"
+                  },
+                  "target": {
+                    "type": "string"
+                  },
+                  "axis": {
+                    "enum": [
+                      "x",
+                      "y",
+                      "z"
+                    ]
+                  },
+                  "limit": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "scriptData": {
+      "type": "object",
+      "properties": {
+        "on_click": {
+          "$ref": "#/$defs/scriptCondition"
+        },
+        "on_enter": {
+          "$ref": "#/$defs/scriptCondition"
+        },
+        "on_leave": {
+          "$ref": "#/$defs/scriptCondition"
+        }
+      }
+    },
+    "scriptCondition": {
+      "type": "object",
+      "properties": {
+        "condition": {
+          "type": "string"
+        },
+        "actions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/actionData"
+          }
+        }
+      }
+    },
+    "actionData": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "toggle_hinge",
+            "play_sound",
+            "set_material",
+            "show_text",
+            "teleport"
+          ]
+        },
+        "target": {
+          "type": "string"
+        },
+        "sound": {
+          "type": "string"
+        },
+        "material": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "destination": {
+          "$ref": "#/$defs/vec3"
+        }
+      }
+    },
+    "animationParams": {
+      "type": "object",
+      "properties": {
+        "walkStyle": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "posture": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "clothStiffness": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "clothDamping": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "windResponse": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "primitiveBody": {
+      "type": "object",
+      "required": [
+        "shape"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "enum": [
+            "box",
+            "sphere",
+            "cylinder",
+            "profile_sweep",
+            "surface"
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/vec3"
+        },
+        "scale": {
+          "$ref": "#/$defs/vec3"
+        },
+        "material": {
+          "type": "string"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/vec3"
+        },
+        "bevel": {
+          "type": "number",
+          "minimum": 0
+        },
+        "controlGrid": {
+          "$ref": "#/$defs/surfaceControlGrid"
+        },
+        "roundness": { "type": "number", "minimum": 0.25, "maximum": 1 },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "radiusTop": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "radiusBottom": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "segments": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 128
+        },
+        "heightSegments": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 64
+        },
+        "profile": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/vec3"
+          }
+        },
+        "closedProfile": {
+          "type": "boolean",
+          "default": true
+        },
+        "interactive": {
+          "type": "boolean",
+          "description": "该段是否承载灯光交互（右键点灯的唯一命中体）。省略时默认最后一段；多段标 true 只认第一段。"
+        },
+        "caps": {
+          "type": "boolean",
+          "default": false,
+          "description": "闭合截面扫掠首尾端盖；默认不封端"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "dimensions"
+          ],
+          "properties": {
+            "shape": {
+              "const": "box"
+            }
+          }
+        },
+        {
+          "required": [
+            "radius"
+          ],
+          "properties": {
+            "shape": {
+              "const": "sphere"
+            }
+          }
+        },
+        {
+          "required": [
+            "height"
+          ],
+          "properties": {
+            "shape": {
+              "const": "cylinder"
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "radius"
+              ]
+            },
+            {
+              "required": [
+                "radiusTop",
+                "radiusBottom"
+              ]
+            }
+          ]
+        },
+        {
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "shape": {
+              "const": "profile_sweep"
+            }
+          }
+        },
+        {
+          "required": ["controlGrid"],
+          "properties": {
+            "shape": { "const": "surface" }
+          }
+        }
+      ]
+    },
+    "vec2": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "fanComponent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "position",
+        "controlPosition"
+      ],
+      "properties": {
+        "type": {
+          "const": "fan"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "slot_id": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "controlPosition": {
+          "$ref": "#/$defs/vec3"
+        },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "bladeCount": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 8
+        },
+        "drop": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "rpm": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 600
+        },
+        "initiallyOn": {
+          "type": "boolean"
+        },
+        "material": {
+          "type": "string"
+        },
+        "frameMaterial": {
+          "type": "string"
+        },
+        "draggable": {
+          "type": "boolean"
+        }
+      }
+    },
+    "openingLeafPart": {
+      "type": "object",
+      "required": [
+        "shape"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "enum": [
+            "box",
+            "sphere",
+            "cylinder",
+            "profile_sweep"
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/vec3"
+        },
+        "rotation": {
+          "$ref": "#/$defs/vec3"
+        },
+        "scale": {
+          "$ref": "#/$defs/vec3"
+        },
+        "material": {
+          "type": "string"
+        },
+        "bevel": {
+          "type": "number",
+          "minimum": 0
+        },
+        "dimensions": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "radiusTop": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "radiusBottom": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "segments": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 128
+        },
+        "heightSegments": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 64
+        },
+        "profile": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/vec3"
+          }
+        },
+        "closedProfile": {
+          "type": "boolean",
+          "default": true
+        },
+        "caps": {
+          "type": "boolean",
+          "default": false,
+          "description": "闭合截面扫掠首尾端盖；默认不封端"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "dimensions"
+          ],
+          "properties": {
+            "shape": {
+              "const": "box"
+            }
+          }
+        },
+        {
+          "required": [
+            "radius"
+          ],
+          "properties": {
+            "shape": {
+              "const": "sphere"
+            }
+          }
+        },
+        {
+          "required": [
+            "height"
+          ],
+          "properties": {
+            "shape": {
+              "const": "cylinder"
+            }
+          },
+          "oneOf": [
+            {
+              "required": [
+                "radius"
+              ]
+            },
+            {
+              "required": [
+                "radiusTop",
+                "radiusBottom"
+              ]
+            }
+          ]
+        },
+        {
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "shape": {
+              "const": "profile_sweep"
+            }
+          }
+        }
+      ]
+    },
+    "openingLeaf": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parts"
+      ],
+      "properties": {
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1024,
+          "items": {
+            "$ref": "#/$defs/openingLeafPart"
+          }
+        }
+      }
+    },
+    "solidProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outer"
+      ],
+      "properties": {
+        "outer": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 4096,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "holes": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 4096,
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    },
+    "solidRing": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 4096,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": {
+          "type": "number"
+        }
+      }
+    },
+    "solidCone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "kind",
+        "radius",
+        "height"
+      ],
+      "properties": {
+        "type": {
+          "const": "solid"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "cone"
+        },
+        "smoothAngle": { "type": "number", "minimum": 0, "maximum": 1.57 },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "material": {
+          "type": "string",
+          "minLength": 1
+        },
+        "radius": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "apexOffset": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        },
+        "segments": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 256
+        }
+      }
+    },
+    "solidPyramid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "kind",
+        "base",
+        "height"
+      ],
+      "properties": {
+        "type": {
+          "const": "solid"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "pyramid"
+        },
+        "smoothAngle": { "type": "number", "minimum": 0, "maximum": 1.57 },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "material": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base": {
+          "$ref": "#/$defs/solidRing"
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "apexOffset": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "solidFrustum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "kind",
+        "bottom",
+        "top",
+        "height"
+      ],
+      "properties": {
+        "type": {
+          "const": "solid"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "frustum"
+        },
+        "smoothAngle": { "type": "number", "minimum": 0, "maximum": 1.57 },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "material": {
+          "type": "string",
+          "minLength": 1
+        },
+        "bottom": {
+          "$ref": "#/$defs/solidProfile"
+        },
+        "top": {
+          "$ref": "#/$defs/solidProfile"
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "topOffset": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "solidWedge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "kind",
+        "width",
+        "depth",
+        "endHeights"
+      ],
+      "properties": {
+        "type": {
+          "const": "solid"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "wedge"
+        },
+        "smoothAngle": { "type": "number", "minimum": 0, "maximum": 1.57 },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "material": {
+          "type": "string",
+          "minLength": 1
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "depth": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "endHeights": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "solidExtrude": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "kind",
+        "profile",
+        "vector"
+      ],
+      "properties": {
+        "type": {
+          "const": "solid"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "extrude"
+        },
+        "smoothAngle": { "type": "number", "minimum": 0, "maximum": 1.57 },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "material": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profile": {
+          "$ref": "#/$defs/solidProfile"
+        },
+        "vector": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "solidRevolve": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "kind",
+        "section",
+        "angle"
+      ],
+      "properties": {
+        "type": {
+          "const": "solid"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "revolve"
+        },
+        "smoothAngle": { "type": "number", "minimum": 0, "maximum": 1.57 },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "material": {
+          "type": "string",
+          "minLength": 1
+        },
+        "section": {
+          "$ref": "#/$defs/solidProfile"
+        },
+        "startAngle": {
+          "type": "number"
+        },
+        "angle": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 6.283185307179586
+        },
+        "segments": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 512
+        }
+      }
+    },
+    "solidLoft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "kind",
+        "sections"
+      ],
+      "properties": {
+        "type": {
+          "const": "solid"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "loft"
+        },
+        "smoothAngle": { "type": "number", "minimum": 0, "maximum": 1.57 },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "material": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "height",
+              "profile"
+            ],
+            "properties": {
+              "height": {
+                "type": "number"
+              },
+              "profile": {
+                "$ref": "#/$defs/solidProfile"
+              },
+              "offset": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number"
+                }
+              },
+              "twist": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "segmentsPerSpan": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      }
+    },
+    "solidSweep": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "kind",
+        "path"
+      ],
+      "properties": {
+        "type": {
+          "const": "solid"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "sweep"
+        },
+        "position": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "rotation": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number"
+          }
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "material": {
+          "type": "string",
+          "minLength": 1
+        },
+        "smoothAngle": { "type": "number", "minimum": 0, "maximum": 1.57 },
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4096,
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "number"
+            }
+          }
+        },
+        "profile": {
+          "$ref": "#/$defs/solidProfile"
+        },
+        "sections": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "t",
+              "profile"
+            ],
+            "properties": {
+              "t": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "profile": {
+                "$ref": "#/$defs/solidProfile"
+              },
+              "twist": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "closedPath": {
+          "type": "boolean"
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "profile"
+          ],
+          "not": {
+            "required": [
+              "sections"
+            ]
+          }
+        },
+        {
+          "required": [
+            "sections"
+          ],
+          "not": {
+            "required": [
+              "profile"
+            ]
+          }
+        }
+      ]
+    },
+    "solidBoolean": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "id",
+        "kind",
+        "operation",
+        "operands"
+      ],
+      "properties": {
+        "type": {
+          "const": "solid"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "const": "boolean"
+        },
+        "material": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operation": {
+          "enum": [
+            "union",
+            "difference",
+            "intersection"
+          ]
+        },
+        "operands": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "keepOperands": {
+          "type": "boolean"
+        },
+        "cutMaterial": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 1e-09,
+          "maximum": 0.001
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "operation": {
+                "enum": [
+                  "union",
+                  "intersection"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "cutMaterial"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "solid": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/solidCone"
+        },
+        {
+          "$ref": "#/$defs/solidPyramid"
+        },
+        {
+          "$ref": "#/$defs/solidFrustum"
+        },
+        {
+          "$ref": "#/$defs/solidWedge"
+        },
+        {
+          "$ref": "#/$defs/solidExtrude"
+        },
+        {
+          "$ref": "#/$defs/solidRevolve"
+        },
+        {
+          "$ref": "#/$defs/solidLoft"
+        },
+        {
+          "$ref": "#/$defs/solidSweep"
+        },
+        {
+          "$ref": "#/$defs/solidBoolean"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+ "meta": {"version":"1.0","type":"asset","name":"斗柜"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"leg_0","shape":"cylinder","position":[-0.542,0.072,-0.257999],"height":0.112,"segments":20,"radiusBottom":0.023,"radiusTop":0.036,"material":"walnut"},
+   {"type":"primitive","id":"leg_1","shape":"cylinder","position":[0.542,0.072,-0.257999],"height":0.112,"segments":20,"radiusBottom":0.023,"radiusTop":0.036,"material":"walnut"},
+   {"type":"primitive","id":"body","shape":"box","dimensions":[1.226,0.578,0.61],"position":[0,0.409,-0.024999],"material":"darkwood","bevel":0.017},
+   {"type":"primitive","id":"drawer_0","shape":"box","dimensions":[1.17,0.175,0.02],"position":[0,0.235,0.290001],"material":"wood","bevel":0.0034},
+   {"type":"primitive","id":"drawer_1","shape":"box","dimensions":[1.17,0.175,0.02],"position":[0,0.425,0.290001],"material":"wood","bevel":0.0034},
+   {"type":"primitive","id":"drawer_2","shape":"box","dimensions":[1.17,0.175,0.02],"position":[0,0.615,0.290001],"material":"wood","bevel":0.0034},
+   {"type":"primitive","shape":"box","id":"drawer_0_inset","dimensions":[1.1385,0.1435,0.00394],"position":[0,0.235,0.301421],"material":"wood_inset","bevel":0.00173},
+   {"type":"primitive","shape":"box","id":"drawer_1_inset","dimensions":[1.1385,0.1435,0.00394],"position":[0,0.425,0.301421],"material":"wood_inset","bevel":0.00173},
+   {"type":"primitive","shape":"box","id":"drawer_2_inset","dimensions":[1.1385,0.1435,0.00394],"position":[0,0.615,0.301421],"material":"wood_inset","bevel":0.00173},
+   {"type":"primitive","id":"ferrule_0","shape":"cylinder","position":[-0.542,0.012,-0.257999],"height":0.024,"segments":24,"radius":0.024,"material":"brass"},
+   {"type":"primitive","id":"ferrule_1","shape":"cylinder","position":[0.542,0.012,-0.257999],"height":0.024,"segments":24,"radius":0.024,"material":"brass"},
+   {"type":"primitive","id":"leg_2","shape":"cylinder","position":[-0.542,0.072,0.208001],"height":0.112,"segments":20,"radiusBottom":0.023,"radiusTop":0.036,"material":"walnut"},
+   {"type":"primitive","id":"ferrule_2","shape":"cylinder","position":[-0.542,0.012,0.208001],"height":0.024,"segments":24,"radius":0.024,"material":"brass"},
+   {"type":"primitive","id":"leg_3","shape":"cylinder","position":[0.542,0.072,0.208001],"height":0.112,"segments":20,"radiusBottom":0.023,"radiusTop":0.036,"material":"walnut"},
+   {"type":"primitive","id":"ferrule_3","shape":"cylinder","position":[0.542,0.012,0.208001],"height":0.024,"segments":24,"radius":0.024,"material":"brass"},
+   {"type":"primitive","id":"stone_cap","shape":"box","position":[0,0.712,-0.024999],"dimensions":[1.23,0.036,0.618],"bevel":0.009,"material":"marble"},
+   {"type":"primitive","id":"pull_0_left","shape":"profile_sweep","path":[[-0.369,0.235,0.304],[-0.369,0.235,0.317],[-0.363,0.235,0.325],[-0.205,0.235,0.325],[-0.199,0.235,0.317],[-0.199,0.235,0.304]],"radius":0.008,"segments":12,"caps":true,"material":"brass"},
+   {"type":"primitive","id":"pull_0","shape":"profile_sweep","path":[[0.199,0.235,0.304],[0.199,0.235,0.317],[0.205,0.235,0.325],[0.363,0.235,0.325],[0.369,0.235,0.317],[0.369,0.235,0.304]],"radius":0.008,"segments":12,"caps":true,"material":"brass"},
+   {"type":"primitive","id":"pull_1_left","shape":"profile_sweep","path":[[-0.369,0.425,0.304],[-0.369,0.425,0.317],[-0.363,0.425,0.325],[-0.205,0.425,0.325],[-0.199,0.425,0.317],[-0.199,0.425,0.304]],"radius":0.008,"segments":12,"caps":true,"material":"brass"},
+   {"type":"primitive","id":"pull_1","shape":"profile_sweep","path":[[0.199,0.425,0.304],[0.199,0.425,0.317],[0.205,0.425,0.325],[0.363,0.425,0.325],[0.369,0.425,0.317],[0.369,0.425,0.304]],"radius":0.008,"segments":12,"caps":true,"material":"brass"},
+   {"type":"primitive","id":"pull_2_left","shape":"profile_sweep","path":[[-0.369,0.615,0.304],[-0.369,0.615,0.317],[-0.363,0.615,0.325],[-0.205,0.615,0.325],[-0.199,0.615,0.317],[-0.199,0.615,0.304]],"radius":0.008,"segments":12,"caps":true,"material":"brass"},
+   {"type":"primitive","id":"pull_2","shape":"profile_sweep","path":[[0.199,0.615,0.304],[0.199,0.615,0.317],[0.205,0.615,0.325],[0.363,0.615,0.325],[0.369,0.615,0.317],[0.369,0.615,0.304]],"radius":0.008,"segments":12,"caps":true,"material":"brass"},
+   {"type":"primitive","id":"leg_0_ring","shape":"cylinder","material":"brass","position":[-0.542,0.106,-0.257999],"radius":0.036,"height":0.012,"segments":20},
+   {"type":"primitive","id":"leg_1_ring","shape":"cylinder","material":"brass","position":[0.542,0.106,-0.257999],"radius":0.036,"height":0.012,"segments":20},
+   {"type":"primitive","id":"leg_2_ring","shape":"cylinder","material":"brass","position":[-0.542,0.106,0.208001],"radius":0.036,"height":0.012,"segments":20},
+   {"type":"primitive","id":"leg_3_ring","shape":"cylinder","material":"brass","position":[0.542,0.106,0.208001],"radius":0.036,"height":0.012,"segments":20}
+  ],
+  "templates": {
+   "drawer_inlay": {"id":"drawer_inlay_model","type":"primitive","shape":"box","dimensions":[0.003,0.141,0.004],"bevel":0.00135,"material":"walnut"},
+   "handle_plate": {"id":"handle_plate_model","type":"primitive","shape":"cylinder","material":"darkwood","radius":0.017,"height":0.007,"segments":20}
+  },
+  "instances": [
+   {"ref":"drawer_inlay","id":"inlay_0_-1","position":[-0.46,0.235,0.302001]},
+   {"ref":"drawer_inlay","id":"inlay_0_1","position":[0.46,0.235,0.302001]},
+   {"ref":"drawer_inlay","id":"inlay_1_-1","position":[-0.46,0.425,0.302001]},
+   {"ref":"drawer_inlay","id":"inlay_1_1","position":[0.46,0.425,0.302001]},
+   {"ref":"drawer_inlay","id":"inlay_2_-1","position":[-0.46,0.615,0.302001]},
+   {"ref":"drawer_inlay","id":"inlay_2_1","position":[0.46,0.615,0.302001]},
+   {"ref":"handle_plate","id":"pull_plate_0_-1_-1","position":[-0.369,0.235,0.305],"rotation":[1.570796,0,0]},
+   {"ref":"handle_plate","id":"pull_plate_0_-1_1","position":[-0.199,0.235,0.305],"rotation":[1.570796,0,0]},
+   {"ref":"handle_plate","id":"pull_plate_0_1_-1","position":[0.199,0.235,0.305],"rotation":[1.570796,0,0]},
+   {"ref":"handle_plate","id":"pull_plate_0_1_1","position":[0.369,0.235,0.305],"rotation":[1.570796,0,0]},
+   {"ref":"handle_plate","id":"pull_plate_1_-1_-1","position":[-0.369,0.425,0.305],"rotation":[1.570796,0,0]},
+   {"ref":"handle_plate","id":"pull_plate_1_-1_1","position":[-0.199,0.425,0.305],"rotation":[1.570796,0,0]},
+   {"ref":"handle_plate","id":"pull_plate_1_1_-1","position":[0.199,0.425,0.305],"rotation":[1.570796,0,0]},
+   {"ref":"handle_plate","id":"pull_plate_1_1_1","position":[0.369,0.425,0.305],"rotation":[1.570796,0,0]},
+   {"ref":"handle_plate","id":"pull_plate_2_-1_-1","position":[-0.369,0.615,0.305],"rotation":[1.570796,0,0]},
+   {"ref":"handle_plate","id":"pull_plate_2_-1_1","position":[-0.199,0.615,0.305],"rotation":[1.570796,0,0]},
+   {"ref":"handle_plate","id":"pull_plate_2_1_-1","position":[0.199,0.615,0.305],"rotation":[1.570796,0,0]},
+   {"ref":"handle_plate","id":"pull_plate_2_1_1","position":[0.369,0.615,0.305],"rotation":[1.570796,0,0]}
+  ]
+ },
+ "materials": {
+   "walnut": {"baseColor":[0.439,0.263,0.173],"roughness":0.44,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks","uvScale":[0.53,0.37],"clearcoat":0.16,"clearcoatRoughness":0.4},
+   "darkwood": {"baseColor":[0.31,0.192,0.149],"roughness":0.44,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks","uvScale":[0.53,0.37],"clearcoat":0.16,"clearcoatRoughness":0.4},
+   "wood": {"baseColor":[0.529,0.345,0.235],"roughness":0.44,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks","uvScale":[0.53,0.37],"clearcoat":0.16,"clearcoatRoughness":0.4},
+   "wood_inset": {"baseColor":[0.605,0.405,0.251],"roughness":0.43,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","clearcoat":0.14,"clearcoatRoughness":0.37},
+   "brass": {"baseColor":[0.839,0.647,0.365],"roughness":0.35,"metallic":0.7,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.22},
+   "marble": {"baseColor":[0.922,0.886,0.827],"roughness":0.34,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"mineral","surfacePattern":"quartz"}
+  },
+ "behaviors": {}
+}

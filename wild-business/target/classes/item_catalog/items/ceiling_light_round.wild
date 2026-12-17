@@ -1,0 +1,20 @@
+{
+ "meta": {"version":"1.0","type":"asset","name":"吸顶灯"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"plate","shape":"cylinder","height":0.03,"segments":72,"position":[0,0.075,0],"material":"dark","radius":0.26},
+   {"type":"primitive","id":"diffuser","shape":"cylinder","height":0.06,"segments":72,"position":[0,0.03,0],"material":"opal","radius":0.24,"lightSource":{"lightType":"spot","direction":[0,-1,0],"offset":[0,-0.04,0],"color":[1,0.91,0.8],"intensity":22,"distance":5.8,"angle":77}},
+   {"type":"solid","id":"housing","kind":"revolve","position":[0,0.052,0],"section":{"outer":[[0.237,-0.0155],[0.257,-0.0155],[0.257,0.0155],[0.237,0.0155]]},"angle":6.283185307179586,"segments":72,"smoothAngle":0.57,"material":"brass"},
+   {"type":"solid","id":"gasket","kind":"revolve","position":[0,0.034,0],"section":{"outer":[[0.237,-0.004],[0.246,-0.004],[0.246,0.004],[0.237,0.004]]},"angle":6.283185307179586,"segments":72,"smoothAngle":0.57,"material":"rubber"},
+   {"type":"solid","id":"lens_frost","kind":"revolve","position":[0,0.004,0],"section":{"outer":[[0.232,-0.0045],[0.241,-0.0045],[0.241,0.0045],[0.232,0.0045]]},"angle":6.283185307179586,"segments":72,"smoothAngle":0.57,"material":"ivory"}
+  ]
+ },
+ "materials": {
+  "dark": {"baseColor":[0.037,0.041,0.043],"roughness":0.44,"metallic":0.46,"albedo":1,"lightingCondition":"D65_noon"},
+  "opal": {"baseColor":[0.97,0.95,0.9],"roughness":0.44,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","emissive":[1,0.87,0.73],"emissiveIntensity":0.9},
+  "brass": {"baseColor":[0.69,0.415,0.155],"roughness":0.28,"metallic":0.78,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.34,"anisotropyRotation":0},
+  "rubber": {"baseColor":[0.027,0.029,0.033],"roughness":0.81,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "ivory": {"baseColor":[0.894,0.86,0.778],"roughness":0.22,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","clearcoat":0.35,"clearcoatRoughness":0.16}
+ },
+ "behaviors": {}
+}

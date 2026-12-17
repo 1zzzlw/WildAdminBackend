@@ -1,0 +1,51 @@
+{
+ "meta": {"version":"1.1","type":"asset","name":"竹座调味罐组"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"base","shape":"box","material":"bamboo","position":[0,0.012,0],"dimensions":[0.378,0.024,0.157],"bevel":0.009},
+   {"type":"primitive","id":"end_-1","shape":"box","material":"bamboo","position":[-0.182,0.026,0],"dimensions":[0.014,0.04,0.148],"bevel":0.005},
+   {"type":"primitive","id":"guard_-1","shape":"box","material":"bamboo","position":[0,0.025,-0.071],"dimensions":[0.356,0.033,0.014],"bevel":0.005},
+   {"type":"primitive","id":"handle_-1","shape":"profile_sweep","path":[[-0.179,0.036,-0.049],[-0.197,0.064,-0.049],[-0.197,0.071,-0.04],[-0.197,0.071,0.04],[-0.197,0.064,0.049],[-0.179,0.036,0.049]],"radius":0.0045,"segments":12,"caps":true,"material":"brass"},
+   {"type":"primitive","id":"end_1","shape":"box","material":"bamboo","position":[0.182,0.026,0],"dimensions":[0.014,0.04,0.148],"bevel":0.005},
+   {"type":"primitive","id":"guard_1","shape":"box","material":"bamboo","position":[0,0.025,0.071],"dimensions":[0.356,0.033,0.014],"bevel":0.005},
+   {"type":"primitive","id":"handle_1","shape":"profile_sweep","path":[[0.179,0.036,-0.049],[0.197,0.064,-0.049],[0.197,0.071,-0.04],[0.197,0.071,0.04],[0.197,0.064,0.049],[0.179,0.036,0.049]],"radius":0.0045,"segments":12,"caps":true,"material":"brass"},
+   {"type":"solid","id":"jar_0","kind":"revolve","position":[-0.115,0.023,0],"section":{"outer":[[0.001,0],[0.036,0],[0.047,0.007],[0.05,0.021],[0.05,0.094],[0.048,0.104],[0.045,0.109],[0.041,0.108],[0.043,0.097],[0.043,0.022],[0.037,0.011],[0.001,0.011]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"ivory"},
+   {"type":"solid","id":"stripe_0","kind":"revolve","position":[-0.115,0.055,0],"section":{"outer":[[0.0484,-0.0015],[0.0504,-0.0015],[0.0504,0.0015],[0.0484,0.0015]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"brass"},
+   {"type":"primitive","id":"seal_0","shape":"cylinder","material":"dark","position":[-0.115,0.132,0],"radius":0.045,"height":0.004,"segments":32},
+   {"type":"solid","id":"lid_0","kind":"revolve","position":[-0.115,0.132,0],"section":{"outer":[[0.001,0],[0.048,0],[0.05,0.002],[0.05,0.009],[0.047,0.012],[0.001,0.012]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"bamboo"},
+   {"type":"primitive","id":"neck_0","shape":"cylinder","material":"brass","position":[-0.115,0.149,0],"radius":0.007,"height":0.011,"segments":32},
+   {"type":"primitive","id":"knob_0","shape":"sphere","material":"smoked","position":[-0.115,0.156,0],"radius":0.015,"scale":[1,0.533333,1],"segments":18,"heightSegments":11},
+   {"type":"primitive","id":"tag_0","shape":"cylinder","material":"brass","position":[-0.115,0.092,0.049],"radius":0.016,"height":0.003,"segments":32,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"mark_0_0","shape":"cylinder","material":"ink","position":[-0.115,0.092,0.051],"radius":0.003,"height":0.002,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"solid","id":"jar_1","kind":"revolve","position":[0,0.023,0],"section":{"outer":[[0.001,0],[0.036,0],[0.047,0.007],[0.05,0.021],[0.05,0.094],[0.048,0.104],[0.045,0.109],[0.041,0.108],[0.043,0.097],[0.043,0.022],[0.037,0.011],[0.001,0.011]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"jade"},
+   {"type":"solid","id":"stripe_1","kind":"revolve","position":[0,0.055,0],"section":{"outer":[[0.0484,-0.0015],[0.0504,-0.0015],[0.0504,0.0015],[0.0484,0.0015]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"brass"},
+   {"type":"primitive","id":"seal_1","shape":"cylinder","material":"dark","position":[0,0.132,0],"radius":0.045,"height":0.004,"segments":32},
+   {"type":"solid","id":"lid_1","kind":"revolve","position":[0,0.132,0],"section":{"outer":[[0.001,0],[0.048,0],[0.05,0.002],[0.05,0.009],[0.047,0.012],[0.001,0.012]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"bamboo"},
+   {"type":"primitive","id":"neck_1","shape":"cylinder","material":"brass","position":[0,0.149,0],"radius":0.007,"height":0.011,"segments":32},
+   {"type":"primitive","id":"knob_1","shape":"sphere","material":"smoked","position":[0,0.156,0],"radius":0.015,"scale":[1,0.533333,1],"segments":18,"heightSegments":11},
+   {"type":"primitive","id":"tag_1","shape":"cylinder","material":"brass","position":[0,0.092,0.049],"radius":0.016,"height":0.003,"segments":32,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"mark_1_0","shape":"cylinder","material":"ink","position":[0.007,0.092,0.051],"radius":0.003,"height":0.002,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"mark_1_1","shape":"cylinder","material":"ink","position":[-0.007,0.092,0.051],"radius":0.003,"height":0.002,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"solid","id":"jar_2","kind":"revolve","position":[0.115,0.023,0],"section":{"outer":[[0.001,0],[0.036,0],[0.047,0.007],[0.05,0.021],[0.05,0.094],[0.048,0.104],[0.045,0.109],[0.041,0.108],[0.043,0.097],[0.043,0.022],[0.037,0.011],[0.001,0.011]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"enamel"},
+   {"type":"solid","id":"stripe_2","kind":"revolve","position":[0.115,0.055,0],"section":{"outer":[[0.0484,-0.0015],[0.0504,-0.0015],[0.0504,0.0015],[0.0484,0.0015]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"brass"},
+   {"type":"primitive","id":"seal_2","shape":"cylinder","material":"dark","position":[0.115,0.132,0],"radius":0.045,"height":0.004,"segments":32},
+   {"type":"solid","id":"lid_2","kind":"revolve","position":[0.115,0.132,0],"section":{"outer":[[0.001,0],[0.048,0],[0.05,0.002],[0.05,0.009],[0.047,0.012],[0.001,0.012]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"bamboo"},
+   {"type":"primitive","id":"neck_2","shape":"cylinder","material":"brass","position":[0.115,0.149,0],"radius":0.007,"height":0.011,"segments":32},
+   {"type":"primitive","id":"knob_2","shape":"sphere","material":"smoked","position":[0.115,0.156,0],"radius":0.015,"scale":[1,0.533333,1],"segments":18,"heightSegments":11},
+   {"type":"primitive","id":"tag_2","shape":"cylinder","material":"brass","position":[0.115,0.092,0.049],"radius":0.016,"height":0.003,"segments":32,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"mark_2_0","shape":"cylinder","material":"ink","position":[0.122,0.092,0.051],"radius":0.003,"height":0.002,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"mark_2_1","shape":"cylinder","material":"ink","position":[0.1115,0.098062,0.051],"radius":0.003,"height":0.002,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"mark_2_2","shape":"cylinder","material":"ink","position":[0.1115,0.085938,0.051],"radius":0.003,"height":0.002,"segments":12,"rotation":[1.570796,0,0]}
+  ]
+ },
+ "materials": {
+  "bamboo": {"baseColor":[0.621,0.424,0.221],"roughness":0.48,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","clearcoat":0.1},
+  "brass": {"baseColor":[0.69,0.415,0.155],"roughness":0.28,"metallic":0.78,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.34,"anisotropyRotation":0},
+  "ivory": {"baseColor":[0.894,0.86,0.778],"roughness":0.22,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","clearcoat":0.35,"clearcoatRoughness":0.16},
+  "dark": {"baseColor":[0.037,0.041,0.043],"roughness":0.44,"metallic":0.46,"albedo":1,"lightingCondition":"D65_noon"},
+  "smoked": {"baseColor":[0.218,0.107,0.054],"roughness":0.41,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","clearcoat":0.14,"clearcoatRoughness":0.32},
+  "ink": {"baseColor":[0.032,0.058,0.075],"roughness":0.8,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "jade": {"baseColor":[0.18,0.429,0.329],"roughness":0.22,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","clearcoat":0.35,"clearcoatRoughness":0.16},
+  "enamel": {"baseColor":[0.072,0.221,0.241],"roughness":0.23,"metallic":0.16,"albedo":1,"lightingCondition":"D65_noon","clearcoat":0.31,"clearcoatRoughness":0.17}
+ }
+}

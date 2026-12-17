@@ -1,0 +1,5 @@
+2026-12-17 10:47:59.005 [INFO ] [main] com.zzzlew.WildBusinessApplication - Starting WildBusinessApplication using Java 21.0.8 with PID 9560 (E:\JavaProject\WildAdminBackend\wild-business\target\classes started by CodexSandboxOffline in E:\JavaProject\WildAdminBackend\wild-business\target\logback-xml-smoke)
+2026-12-17 10:47:59.010 [DEBUG] [main] com.zzzlew.WildBusinessApplication - Running with Spring Boot v3.2.10, Spring v6.1.13
+2026-12-17 10:47:59.010 [INFO ] [main] com.zzzlew.WildBusinessApplication - The following 1 profile is active: "dev"
+2026-12-17 10:47:59.237 [INFO ] [main] o.s.cloud.context.scope.GenericScope - BeanFactory id=e4f64c15-7f66-3128-acc1-54adfbb7e2f5
+2026-12-17 10:47:59.340 [INFO ] [main] com.zzzlew.WildBusinessApplication - Started WildBusinessApplication in 0.519 seconds (process running for 0.782)

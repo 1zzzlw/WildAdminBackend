@@ -1,0 +1,28 @@
+{
+ "meta": {"version":"1.1","type":"asset","name":"果盘"},
+ "geometry": {
+  "elements": [
+   {"type":"solid","id":"bowl","kind":"revolve","section":{"outer":[[0.001,0],[0.071,0],[0.077,0.01],[0.104,0.017],[0.152,0.037],[0.187,0.067],[0.2,0.084],[0.199,0.091],[0.194,0.092],[0.179,0.073],[0.145,0.046],[0.103,0.027],[0.069,0.017],[0.001,0.017]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":56,"position":[0,0,0],"material":"porcelain"},
+   {"type":"solid","id":"lip","kind":"revolve","section":{"outer":[[0.195,-0.0025],[0.2,-0.0025],[0.2,0.0025],[0.195,0.0025]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.089,0],"material":"brass"},
+   {"type":"primitive","id":"fruit_0","shape":"sphere","radius":0.047,"scale":[1,0.96,1],"segments":24,"heightSegments":14,"position":[0,0.065,0],"material":"red"},
+   {"type":"primitive","id":"stem_0","shape":"profile_sweep","path":[[0,0.104,0],[0.005,0.124,0.003]],"radius":0.002,"segments":12,"caps":true,"material":"walnut"},
+   {"type":"primitive","id":"fruit_1","shape":"sphere","radius":0.047,"scale":[1,0.96,1],"segments":24,"heightSegments":14,"position":[0.091,0.084,0.036],"material":"orange"},
+   {"type":"primitive","id":"fruit_2","shape":"sphere","radius":0.047,"scale":[1,0.96,1],"segments":24,"heightSegments":14,"position":[-0.076,0.086,0.067],"material":"pear"},
+   {"type":"primitive","id":"stem_2","shape":"profile_sweep","path":[[-0.076,0.125,0.067],[-0.071,0.145,0.07]],"radius":0.002,"segments":12,"caps":true,"material":"walnut"},
+   {"type":"primitive","id":"fruit_3","shape":"sphere","radius":0.047,"scale":[1,0.96,1],"segments":24,"heightSegments":14,"position":[0.028,0.087,-0.094],"material":"red"},
+   {"type":"primitive","id":"stem_3","shape":"profile_sweep","path":[[0.028,0.126,-0.094],[0.033,0.146,-0.091]],"radius":0.002,"segments":12,"caps":true,"material":"walnut"},
+   {"type":"primitive","id":"fruit_4","shape":"sphere","radius":0.047,"scale":[1,0.96,1],"segments":24,"heightSegments":14,"position":[-0.073,0.087,-0.053],"material":"orange"},
+   {"type":"primitive","id":"fruit_5","shape":"sphere","radius":0.047,"scale":[1,0.96,1],"segments":24,"heightSegments":14,"position":[0.008,0.147,0.048],"material":"pear"},
+   {"type":"primitive","id":"stem_5","shape":"profile_sweep","path":[[0.008,0.186,0.048],[0.013,0.206,0.051]],"radius":0.002,"segments":12,"caps":true,"material":"walnut"}
+  ]
+ },
+ "materials": {
+  "porcelain": {"baseColor":[0.949,0.925,0.886],"roughness":0.16,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "brass": {"baseColor":[0.733,0.533,0.325],"roughness":0.29,"metallic":0.78,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.35},
+  "red": {"baseColor":[0.769,0.165,0.129],"roughness":0.28,"metallic":0.12,"albedo":1,"lightingCondition":"D65_noon"},
+  "walnut": {"baseColor":[0.4,0.247,0.157],"roughness":0.48,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks"},
+  "orange": {"baseColor":[0.933,0.522,0.133],"roughness":0.66,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "pear": {"baseColor":[0.722,0.714,0.298],"roughness":0.32,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"}
+ },
+ "behaviors": {}
+}

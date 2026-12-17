@@ -1,0 +1,32 @@
+{
+ "meta": {"version":"1.1","type":"asset","name":"充电桩"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"post","shape":"box","dimensions":[0.093,0.264,0.086],"bevel":0.01,"position":[0,0.14,-0.062],"material":"slate"},
+   {"type":"primitive","id":"shoe","shape":"box","dimensions":[0.224,0.02,0.176],"bevel":0.007,"position":[0,0.01,-0.062],"material":"steel"},
+   {"type":"primitive","id":"bolt_-1_-1","shape":"cylinder","radius":0.009,"height":0.008,"segments":6,"position":[-0.084,0.023,-0.12],"material":"nickel"},
+   {"type":"primitive","id":"bolt_-1_1","shape":"cylinder","radius":0.009,"height":0.008,"segments":6,"position":[-0.084,0.023,-0.004],"material":"nickel"},
+   {"type":"primitive","id":"bolt_1_-1","shape":"cylinder","radius":0.009,"height":0.008,"segments":6,"position":[0.084,0.023,-0.12],"material":"nickel"},
+   {"type":"primitive","id":"bolt_1_1","shape":"cylinder","radius":0.009,"height":0.008,"segments":6,"position":[0.084,0.023,-0.004],"material":"nickel"},
+   {"type":"primitive","id":"body","shape":"box","dimensions":[0.261,0.42,0.171],"bevel":0.039,"position":[0,0.44,-0.062],"material":"white"},
+   {"type":"primitive","id":"face","shape":"box","dimensions":[0.202,0.302,0.032],"bevel":0.013,"position":[0,0.468,0.019],"material":"slate"},
+   {"type":"primitive","id":"screen","shape":"box","dimensions":[0.149,0.079,0.004],"bevel":0.0015,"position":[0,0.539,0.036],"material":"screen","label":{"text":"84 %","color":[0.43,0.87,0.95]}},
+   {"type":"primitive","id":"power","shape":"box","dimensions":[0.13,0.007,0.004],"bevel":0.001,"position":[0,0.477,0.036],"material":"green"},
+   {"type":"primitive","id":"port","shape":"cylinder","radius":0.045,"height":0.026,"segments":32,"position":[0,0.386,0.037],"rotation":[1.5707963,0,0],"material":"nickel"},
+   {"type":"primitive","id":"plug","shape":"cylinder","radius":0.036,"height":0.066,"segments":32,"position":[0,0.386,0.069],"rotation":[1.5707963,0,0],"material":"black"},
+   {"type":"primitive","id":"grip","shape":"profile_sweep","path":[[0,0.386,0.09],[0,0.368,0.118],[0,0.292,0.117],[0,0.271,0.101]],"radius":0.018,"segments":12,"caps":true,"material":"slate"},
+   {"type":"primitive","id":"cable","shape":"profile_sweep","path":[[0,0.272,0.102],[0.028,0.169,0.091],[0.062,0.102,0.069],[0.096,0.089,0.04],[0.129,0.118,0.008],[0.135,0.201,0],[0.134,0.367,-0.004],[0.107,0.439,-0.038]],"radius":0.009,"segments":12,"caps":true,"material":"rubber"}
+  ]
+ },
+ "materials": {
+  "slate": {"baseColor":[0.188,0.212,0.231],"roughness":0.39,"metallic":0.32,"albedo":1,"lightingCondition":"D65_noon"},
+  "steel": {"baseColor":[0.639,0.651,0.659],"roughness":0.31,"metallic":0.8,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.35},
+  "nickel": {"baseColor":[0.808,0.824,0.816],"roughness":0.21,"metallic":0.85,"albedo":1,"lightingCondition":"D65_noon"},
+  "white": {"baseColor":[0.937,0.933,0.918],"roughness":0.29,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "screen": {"baseColor":[0.031,0.075,0.125],"roughness":0.105,"metallic":0.24,"albedo":1,"lightingCondition":"D65_noon"},
+  "green": {"baseColor":[0.122,0.525,0.325],"roughness":0.28,"metallic":0.03,"albedo":1,"lightingCondition":"D65_noon","emissive":[0.012,0.2,0.035],"emissiveIntensity":0.34},
+  "black": {"baseColor":[0.086,0.098,0.11],"roughness":0.35,"metallic":0.18,"albedo":1,"lightingCondition":"D65_noon"},
+  "rubber": {"baseColor":[0.063,0.075,0.09],"roughness":0.84,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"}
+ },
+ "behaviors": {}
+}

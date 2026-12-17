@@ -1,0 +1,36 @@
+{
+ "meta": {"version":"1.0","type":"asset","name":"画架"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"front_leg_-1","shape":"profile_sweep","path":[[-0.446,0.011,0.293],[-0.122,2.29,0.195]],"radius":0.027,"segments":12,"caps":true,"material":"oak"},
+   {"type":"primitive","id":"shoe_-1","shape":"cylinder","material":"dark","position":[-0.446,0.016,0.293],"radius":0.03,"height":0.032,"segments":32},
+   {"type":"primitive","id":"peg_-1","shape":"cylinder","material":"brass","position":[-0.298,1.044,0.307],"radius":0.014,"height":0.091,"segments":32,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"front_leg_1","shape":"profile_sweep","path":[[0.446,0.011,0.293],[0.122,2.29,0.195]],"radius":0.027,"segments":12,"caps":true,"material":"oak"},
+   {"type":"primitive","id":"shoe_1","shape":"cylinder","material":"dark","position":[0.446,0.016,0.293],"radius":0.03,"height":0.032,"segments":32},
+   {"type":"primitive","id":"peg_1","shape":"cylinder","material":"brass","position":[0.298,1.044,0.307],"radius":0.014,"height":0.091,"segments":32,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"leg_back","shape":"profile_sweep","path":[[0,0.018,-0.364],[0,2.158,0.184]],"radius":0.031,"segments":12,"caps":true,"material":"walnut"},
+   {"type":"primitive","id":"rear_foot","shape":"cylinder","material":"rubber","position":[0,0.016,-0.364],"radius":0.036,"height":0.032,"segments":32},
+   {"type":"primitive","id":"mast","shape":"box","material":"oak","position":[0,1.427,0.212],"dimensions":[0.092,1.777,0.048],"bevel":0.006},
+   {"type":"primitive","id":"tray","shape":"box","material":"walnut","position":[0,1.044,0.287],"dimensions":[0.932,0.058,0.138],"bevel":0.007},
+   {"type":"primitive","id":"bar","shape":"box","material":"walnut","position":[0,0.731,0.251],"dimensions":[0.762,0.061,0.04],"bevel":0.005},
+   {"type":"primitive","id":"crosspiece","shape":"box","material":"walnut","position":[0,2.158,0.177],"dimensions":[0.431,0.069,0.052],"bevel":0.005},
+   {"type":"primitive","id":"canvas","shape":"box","material":"linen","position":[0,1.595,0.288],"dimensions":[0.835,1.058,0.053],"bevel":0.005},
+   {"type":"primitive","id":"top_clamp","shape":"box","material":"walnut","position":[0,2.149,0.265],"dimensions":[0.207,0.054,0.186],"bevel":0.006},
+   {"type":"primitive","id":"clamp_nut","shape":"cylinder","material":"brass","position":[0,2.151,0.366],"radius":0.026,"height":0.029,"segments":32,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"paint","shape":"box","material":"jade","position":[-0.27,1.095,0.334],"dimensions":[0.123,0.045,0.034],"bevel":0.006},
+   {"type":"primitive","id":"brush","shape":"cylinder","material":"oak","position":[0.169,1.082,0.337],"radius":0.009,"height":0.271,"segments":32,"rotation":[0,0,-1.570796]},
+   {"type":"primitive","id":"tip","shape":"cylinder","material":"terra","position":[0.321,1.082,0.337],"radius":0.012,"height":0.055,"segments":32,"rotation":[0,0,-1.570796]}
+  ]
+ },
+ "materials": {
+  "oak": {"baseColor":[0.65,0.46,0.27],"roughness":0.48,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks","materialClass":"clearcoat","clearcoat":0.12,"clearcoatRoughness":0.32},
+  "dark": {"baseColor":[0.037,0.041,0.043],"roughness":0.44,"metallic":0.46,"albedo":1,"lightingCondition":"D65_noon"},
+  "brass": {"baseColor":[0.69,0.415,0.155],"roughness":0.28,"metallic":0.78,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.34,"anisotropyRotation":0},
+  "walnut": {"baseColor":[0.29,0.16,0.085],"roughness":0.5,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks","materialClass":"clearcoat","clearcoat":0.1,"clearcoatRoughness":0.35},
+  "rubber": {"baseColor":[0.027,0.029,0.033],"roughness":0.81,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "linen": {"baseColor":[0.7,0.65,0.55],"roughness":0.93,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"neutral","surfacePattern":"linen","materialClass":"fabric","sheen":0.45,"sheenColor":[0.93,0.87,0.76]},
+  "jade": {"baseColor":[0.18,0.429,0.329],"roughness":0.22,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","clearcoat":0.35,"clearcoatRoughness":0.16},
+  "terra": {"baseColor":[0.524,0.158,0.076],"roughness":0.78,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"}
+ },
+ "behaviors": {}
+}

@@ -1,0 +1,37 @@
+{
+ "meta": {"version":"1.1","type":"asset","name":"酒瓶架"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"tray","shape":"box","dimensions":[0.358,0.022,0.113],"bevel":0.005,"position":[0,0.011,0],"material":"walnut"},
+   {"type":"primitive","id":"rail_-1","shape":"box","dimensions":[0.348,0.02,0.008],"bevel":0.003,"position":[0,0.024,-0.051],"material":"brass"},
+   {"type":"primitive","id":"rail_1","shape":"box","dimensions":[0.348,0.02,0.008],"bevel":0.003,"position":[0,0.024,0.051],"material":"brass"},
+   {"type":"solid","id":"body_0","kind":"revolve","section":{"outer":[[0.001,0],[0.036,0],[0.042,0.005],[0.042,0.193],[0.04,0.205],[0.031,0.217],[0.016,0.231],[0.001,0.231]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[-0.117,0.02,0],"material":"olive"},
+   {"type":"primitive","id":"neck_0","shape":"cylinder","radius":0.015,"height":0.06,"segments":32,"position":[-0.117,0.273,0],"material":"olive"},
+   {"type":"primitive","id":"cap_0","shape":"cylinder","radius":0.017,"height":0.037,"segments":32,"position":[-0.117,0.31,0],"material":"wine"},
+   {"type":"primitive","id":"label_0","shape":"cylinder","radius":0.043,"height":0.094,"segments":32,"position":[-0.117,0.121,0],"material":"paper"},
+   {"type":"solid","id":"border_0","kind":"revolve","section":{"outer":[[0.042,-0.002],[0.044,-0.002],[0.044,0.002],[0.042,0.002]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[-0.117,0.162,0],"material":"brass"},
+   {"type":"primitive","id":"seal_0","shape":"cylinder","radius":0.012,"height":0.004,"segments":32,"position":[-0.117,0.126,0.043],"rotation":[1.5707963,0,0],"material":"brass"},
+   {"type":"solid","id":"body_1","kind":"revolve","section":{"outer":[[0.001,0],[0.036,0],[0.042,0.005],[0.042,0.193],[0.04,0.205],[0.031,0.217],[0.016,0.231],[0.001,0.231]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.02,0],"material":"wine"},
+   {"type":"primitive","id":"neck_1","shape":"cylinder","radius":0.015,"height":0.06,"segments":32,"position":[0,0.273,0],"material":"wine"},
+   {"type":"primitive","id":"cap_1","shape":"cylinder","radius":0.017,"height":0.037,"segments":32,"position":[0,0.31,0],"material":"brass"},
+   {"type":"primitive","id":"label_1","shape":"cylinder","radius":0.043,"height":0.094,"segments":32,"position":[0,0.121,0],"material":"ebony"},
+   {"type":"solid","id":"border_1","kind":"revolve","section":{"outer":[[0.042,-0.002],[0.044,-0.002],[0.044,0.002],[0.042,0.002]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.162,0],"material":"brass"},
+   {"type":"primitive","id":"seal_1","shape":"cylinder","radius":0.012,"height":0.004,"segments":32,"position":[0,0.126,0.043],"rotation":[1.5707963,0,0],"material":"brass"},
+   {"type":"solid","id":"body_2","kind":"revolve","section":{"outer":[[0.001,0],[0.036,0],[0.042,0.005],[0.042,0.193],[0.04,0.205],[0.031,0.217],[0.016,0.231],[0.001,0.231]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0.117,0.02,0],"material":"olive"},
+   {"type":"primitive","id":"neck_2","shape":"cylinder","radius":0.015,"height":0.06,"segments":32,"position":[0.117,0.273,0],"material":"olive"},
+   {"type":"primitive","id":"cap_2","shape":"cylinder","radius":0.017,"height":0.037,"segments":32,"position":[0.117,0.31,0],"material":"wine"},
+   {"type":"primitive","id":"label_2","shape":"cylinder","radius":0.043,"height":0.094,"segments":32,"position":[0.117,0.121,0],"material":"paper"},
+   {"type":"solid","id":"border_2","kind":"revolve","section":{"outer":[[0.042,-0.002],[0.044,-0.002],[0.044,0.002],[0.042,0.002]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0.117,0.162,0],"material":"brass"},
+   {"type":"primitive","id":"seal_2","shape":"cylinder","radius":0.012,"height":0.004,"segments":32,"position":[0.117,0.126,0.043],"rotation":[1.5707963,0,0],"material":"brass"}
+  ]
+ },
+ "materials": {
+  "walnut": {"baseColor":[0.4,0.247,0.157],"roughness":0.48,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks"},
+  "brass": {"baseColor":[0.733,0.533,0.325],"roughness":0.29,"metallic":0.78,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.35},
+  "olive": {"baseColor":[0.161,0.227,0.11],"roughness":0.12,"metallic":0.11,"albedo":1,"lightingCondition":"D65_noon"},
+  "wine": {"baseColor":[0.502,0.133,0.176],"roughness":0.22,"metallic":0.14,"albedo":1,"lightingCondition":"D65_noon"},
+  "paper": {"baseColor":[0.937,0.875,0.776],"roughness":0.8,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "ebony": {"baseColor":[0.224,0.153,0.122],"roughness":0.54,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks"}
+ },
+ "behaviors": {}
+}

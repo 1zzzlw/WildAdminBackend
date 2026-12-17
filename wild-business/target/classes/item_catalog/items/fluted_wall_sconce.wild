@@ -1,0 +1,39 @@
+{
+ "meta": {"version":"1.1","type":"asset","name":"黄铜竖纹壁灯"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"wall_plate","shape":"box","position":[0,0.265,0.014],"dimensions":[0.107,0.381,0.028],"material":"brass","bevel":0.014},
+   {"type":"primitive","id":"support_metal","shape":"box","position":[0,0.266,0.066],"dimensions":[0.069,0.048,0.091],"material":"bronze","bevel":0.011},
+   {"type":"primitive","id":"fluted_diffuser","shape":"cylinder","position":[0,0.268,0.138],"radius":0.062,"height":0.363,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"opal_flute_0","shape":"cylinder","position":[0.062,0.268,0.138],"radius":0.0075,"height":0.319,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"opal_flute_1","shape":"cylinder","position":[0.05586,0.268,0.164901],"radius":0.0075,"height":0.319,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"opal_flute_2","shape":"cylinder","position":[0.038656,0.268,0.186474],"radius":0.0075,"height":0.319,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"opal_flute_3","shape":"cylinder","position":[0.013796,0.268,0.198446],"radius":0.0075,"height":0.319,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"opal_flute_4","shape":"cylinder","position":[-0.013796,0.268,0.198446],"radius":0.0075,"height":0.319,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"opal_flute_5","shape":"cylinder","position":[-0.038656,0.268,0.186474],"radius":0.0075,"height":0.319,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"opal_flute_6","shape":"cylinder","position":[-0.05586,0.268,0.164901],"radius":0.0075,"height":0.319,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"opal_flute_7","shape":"cylinder","position":[-0.062,0.268,0.138],"radius":0.0075,"height":0.319,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"opal_flute_8","shape":"cylinder","position":[-0.05586,0.268,0.111099],"radius":0.0075,"height":0.319,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"opal_flute_9","shape":"cylinder","position":[-0.038656,0.268,0.089526],"radius":0.0075,"height":0.319,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"opal_flute_10","shape":"cylinder","position":[-0.013796,0.268,0.077554],"radius":0.0075,"height":0.319,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"opal_flute_11","shape":"cylinder","position":[0.013796,0.268,0.077554],"radius":0.0075,"height":0.319,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"opal_flute_12","shape":"cylinder","position":[0.038656,0.268,0.089526],"radius":0.0075,"height":0.319,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"opal_flute_13","shape":"cylinder","position":[0.05586,0.268,0.111099],"radius":0.0075,"height":0.319,"segments":32,"material":"opal"},
+   {"type":"primitive","id":"bronze_cap_0.074","shape":"cylinder","position":[0,0.074,0.138],"radius":0.071,"height":0.028,"segments":32,"material":"brass"},
+   {"type":"primitive","id":"bronze_cap_0.462","shape":"cylinder","position":[0,0.462,0.138],"radius":0.071,"height":0.028,"segments":32,"material":"brass"},
+   {"type":"primitive","id":"lower_wall_washer","shape":"cylinder","position":[0,0.058,0.138],"radius":0.039,"height":0.01,"segments":32,"material":"glow","lightSource":{"lightType":"spot","angle":54,"direction":[0,-0.96,-0.27],"color":[1,0.74,0.47],"intensity":19,"distance":3.5,"offset":[0,-0.016,0]}},
+   {"type":"solid","id":"seal_0.087","kind":"revolve","position":[0,0.087,0.138],"section":{"outer":[[0.059,-0.003],[0.065,-0.003],[0.065,0.003],[0.059,0.003]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"dark"},
+   {"type":"primitive","id":"fix_0.087","shape":"cylinder","material":"bronze","position":[0,0.087,0.03],"radius":0.009,"height":0.009,"segments":32,"rotation":[1.570796,0,0]},
+   {"type":"solid","id":"seal_0.449","kind":"revolve","position":[0,0.449,0.138],"section":{"outer":[[0.059,-0.003],[0.065,-0.003],[0.065,0.003],[0.059,0.003]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"dark"},
+   {"type":"primitive","id":"fix_0.449","shape":"cylinder","material":"bronze","position":[0,0.449,0.03],"radius":0.009,"height":0.009,"segments":32,"rotation":[1.570796,0,0]},
+   {"type":"solid","id":"aperture","kind":"revolve","position":[0,0.058,0.138],"section":{"outer":[[0.038,-0.005],[0.046,-0.005],[0.046,0.005],[0.038,0.005]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"brass"}
+  ]
+ },
+ "materials": {
+  "brass": {"baseColor":[0.68,0.435,0.204],"roughness":0.31,"metallic":0.7,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed"},
+  "bronze": {"baseColor":[0.491,0.29,0.137],"roughness":0.32,"metallic":0.67,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed"},
+  "opal": {"baseColor":[0.953,0.925,0.862],"roughness":0.26,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","emissive":[1,0.832,0.604],"emissiveIntensity":0.32,"clearcoat":0.21},
+  "glow": {"baseColor":[1,0.889,0.717],"roughness":0.45,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","emissive":[1,0.748,0.471],"emissiveIntensity":1},
+  "dark": {"baseColor":[0.037,0.041,0.043],"roughness":0.44,"metallic":0.46,"albedo":1,"lightingCondition":"D65_noon"}
+ }
+}

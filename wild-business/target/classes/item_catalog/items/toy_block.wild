@@ -1,0 +1,37 @@
+{
+ "meta": {"version":"1.0","type":"asset","name":"玩具"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"block_0","shape":"box","material":"jade","position":[0.052,0.047,-0.032],"dimensions":[0.151,0.094,0.151],"bevel":0.009},
+   {"type":"primitive","id":"stamp_0","shape":"cylinder","material":"ivory","position":[0.052,0.047,0.0435],"radius":0.031,"height":0.004,"segments":24,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"pip_0_0","shape":"cylinder","material":"ink","position":[0.052,0.047,0.0475],"radius":0.006,"height":0.005,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"block_1","shape":"box","material":"oak","position":[0.052,0.141,-0.032],"dimensions":[0.13,0.094,0.13],"bevel":0.009},
+   {"type":"primitive","id":"stamp_1","shape":"cylinder","material":"ivory","position":[0.052,0.141,0.033],"radius":0.031,"height":0.004,"segments":24,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"pip_1_0","shape":"cylinder","material":"ink","position":[0.067,0.141,0.037],"radius":0.006,"height":0.005,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"pip_1_1","shape":"cylinder","material":"ink","position":[0.037,0.141,0.037],"radius":0.006,"height":0.005,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"block_2","shape":"box","material":"terra","position":[0.052,0.235,-0.032],"dimensions":[0.109,0.094,0.109],"bevel":0.009},
+   {"type":"primitive","id":"stamp_2","shape":"cylinder","material":"ivory","position":[0.052,0.235,0.0225],"radius":0.031,"height":0.004,"segments":24,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"pip_2_0","shape":"cylinder","material":"ink","position":[0.067,0.235,0.0265],"radius":0.006,"height":0.005,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"pip_2_1","shape":"cylinder","material":"ink","position":[0.0445,0.24799,0.0265],"radius":0.006,"height":0.005,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"pip_2_2","shape":"cylinder","material":"ink","position":[0.0445,0.22201,0.0265],"radius":0.006,"height":0.005,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"block_3","shape":"box","material":"gold","position":[0.052,0.329,-0.032],"dimensions":[0.088,0.094,0.088],"bevel":0.009},
+   {"type":"primitive","id":"stamp_3","shape":"cylinder","material":"ivory","position":[0.052,0.329,0.012],"radius":0.031,"height":0.004,"segments":24,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"pip_3_0","shape":"cylinder","material":"ink","position":[0.067,0.329,0.016],"radius":0.006,"height":0.005,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"pip_3_1","shape":"cylinder","material":"ink","position":[0.052,0.344,0.016],"radius":0.006,"height":0.005,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"pip_3_2","shape":"cylinder","material":"ink","position":[0.037,0.329,0.016],"radius":0.006,"height":0.005,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"pip_3_3","shape":"cylinder","material":"ink","position":[0.052,0.314,0.016],"radius":0.006,"height":0.005,"segments":12,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"ball","shape":"sphere","material":"terra","position":[-0.081,0.062,0.049],"radius":0.062,"scale":[1,1,1],"segments":32,"heightSegments":20},
+   {"type":"solid","id":"stripe","kind":"revolve","position":[-0.081,0.062,0.049],"section":{"outer":[[0.0575,-0.0065],[0.0625,-0.0065],[0.0625,0.0065],[0.0575,0.0065]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"paper"}
+  ]
+ },
+ "materials": {
+  "jade": {"baseColor":[0.18,0.429,0.329],"roughness":0.22,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","clearcoat":0.35,"clearcoatRoughness":0.16},
+  "ivory": {"baseColor":[0.894,0.86,0.778],"roughness":0.22,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","clearcoat":0.35,"clearcoatRoughness":0.16},
+  "ink": {"baseColor":[0.032,0.058,0.075],"roughness":0.8,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "oak": {"baseColor":[0.65,0.46,0.27],"roughness":0.48,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks","materialClass":"clearcoat","clearcoat":0.12,"clearcoatRoughness":0.32},
+  "terra": {"baseColor":[0.524,0.158,0.076],"roughness":0.78,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "gold": {"baseColor":[0.83,0.47,0.108],"roughness":0.6,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "paper": {"baseColor":[0.819,0.746,0.595],"roughness":0.86,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"}
+ },
+ "behaviors": {}
+}

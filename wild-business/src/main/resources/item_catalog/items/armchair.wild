@@ -1,0 +1,820 @@
+{
+ "meta": {
+  "version": "1.0",
+  "type": "asset",
+  "name": "单人扶手椅"
+ },
+ "geometry": {
+  "elements": [
+   {
+    "type": "primitive",
+    "id": "leg_0",
+    "shape": "cylinder",
+    "position": [
+     -0.334,
+     0.0625,
+     -0.348298
+    ],
+    "height": 0.093,
+    "segments": 20,
+    "radiusBottom": 0.023,
+    "radiusTop": 0.037,
+    "material": "walnut"
+   },
+   {
+    "type": "primitive",
+    "id": "leg_1",
+    "shape": "cylinder",
+    "position": [
+     0.334,
+     0.0625,
+     -0.348298
+    ],
+    "height": 0.093,
+    "segments": 20,
+    "radiusBottom": 0.023,
+    "radiusTop": 0.037,
+    "material": "walnut"
+   },
+   {
+    "type": "primitive",
+    "id": "leg_2",
+    "shape": "cylinder",
+    "position": [
+     -0.334,
+     0.0625,
+     0.351702
+    ],
+    "height": 0.093,
+    "segments": 20,
+    "radiusBottom": 0.023,
+    "radiusTop": 0.037,
+    "material": "walnut"
+   },
+   {
+    "type": "primitive",
+    "id": "leg_3",
+    "shape": "cylinder",
+    "position": [
+     0.334,
+     0.0625,
+     0.351702
+    ],
+    "height": 0.093,
+    "segments": 20,
+    "radiusBottom": 0.023,
+    "radiusTop": 0.037,
+    "material": "walnut"
+   },
+   {
+    "type": "primitive",
+    "id": "base",
+    "shape": "box",
+    "position": [
+     0,
+     0.2085,
+     0.001702
+    ],
+    "dimensions": [
+     0.86,
+     0.183,
+     0.88
+    ],
+    "bevel": 0.041,
+    "material": "fabric"
+   },
+   {
+    "type": "primitive",
+    "id": "back",
+    "shape": "box",
+    "position": [
+     0,
+     0.545,
+     -0.358298
+    ],
+    "dimensions": [
+     0.844,
+     0.55,
+     0.145
+    ],
+    "bevel": 0.055,
+    "rotation": [
+     -0.05,
+     0,
+     0
+    ],
+    "material": "fabric"
+   },
+   {
+    "type": "primitive",
+    "id": "arm_0",
+    "shape": "box",
+    "position": [
+     -0.363,
+     0.43,
+     0.040702
+    ],
+    "dimensions": [
+     0.134,
+     0.326,
+     0.802
+    ],
+    "bevel": 0.046,
+    "material": "fabric"
+   },
+   {
+    "type": "primitive",
+    "id": "arm_1",
+    "shape": "box",
+    "position": [
+     0.363,
+     0.43,
+     0.040702
+    ],
+    "dimensions": [
+     0.134,
+     0.326,
+     0.802
+    ],
+    "bevel": 0.046,
+    "material": "fabric"
+   },
+   {
+    "type": "primitive",
+    "id": "cushion",
+    "shape": "box",
+    "position": [
+     0,
+     0.366,
+     0.071702
+    ],
+    "dimensions": [
+     0.583,
+     0.146,
+     0.679
+    ],
+    "bevel": 0.044,
+    "material": "soft"
+   },
+   {
+    "type": "primitive",
+    "id": "pillow",
+    "shape": "sphere",
+    "radius": 0.5,
+    "segments": 32,
+    "heightSegments": 16,
+    "position": [
+     0,
+     0.578,
+     -0.222298
+    ],
+    "scale": [
+     0.583,
+     0.413,
+     0.19
+    ],
+    "roundness": 0.33,
+    "rotation": [
+     -0.22,
+     0,
+     -0.015
+    ],
+    "material": "soft"
+   },
+   {
+    "type": "primitive",
+    "id": "ferrule_0",
+    "shape": "cylinder",
+    "position": [
+     -0.334,
+     0.012,
+     -0.348298
+    ],
+    "height": 0.024,
+    "segments": 24,
+    "radius": 0.024,
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "ferrule_1",
+    "shape": "cylinder",
+    "position": [
+     0.334,
+     0.012,
+     -0.348298
+    ],
+    "height": 0.024,
+    "segments": 24,
+    "radius": 0.024,
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "ferrule_2",
+    "shape": "cylinder",
+    "position": [
+     -0.334,
+     0.012,
+     0.351702
+    ],
+    "height": 0.024,
+    "segments": 24,
+    "radius": 0.024,
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "ferrule_3",
+    "shape": "cylinder",
+    "position": [
+     0.334,
+     0.012,
+     0.351702
+    ],
+    "height": 0.024,
+    "segments": 24,
+    "radius": 0.024,
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "apron",
+    "shape": "box",
+    "position": [
+     0,
+     0.106,
+     0.001702
+    ],
+    "dimensions": [
+     0.768,
+     0.042,
+     0.788
+    ],
+    "bevel": 0.008,
+    "material": "walnut"
+   },
+   {
+    "type": "primitive",
+    "id": "arm_pad_0",
+    "shape": "box",
+    "position": [
+     -0.363,
+     0.603,
+     0.049702
+    ],
+    "dimensions": [
+     0.136,
+     0.058,
+     0.766
+    ],
+    "bevel": 0.026,
+    "material": "soft"
+   },
+   {
+    "type": "primitive",
+    "id": "arm_cord_0",
+    "shape": "profile_sweep",
+    "path": [
+     [
+      0.064,
+      0,
+      0.3455
+     ],
+     [
+      0.061412,
+      0,
+      0.358511
+     ],
+     [
+      0.054042,
+      0,
+      0.369542
+     ],
+     [
+      0.043011,
+      0,
+      0.376912
+     ],
+     [
+      0.03,
+      0,
+      0.3795
+     ],
+     [
+      -0.03,
+      0,
+      0.3795
+     ],
+     [
+      -0.043011,
+      0,
+      0.376912
+     ],
+     [
+      -0.054042,
+      0,
+      0.369542
+     ],
+     [
+      -0.061412,
+      0,
+      0.358511
+     ],
+     [
+      -0.064,
+      0,
+      0.3455
+     ],
+     [
+      -0.064,
+      0,
+      -0.3455
+     ],
+     [
+      -0.061412,
+      0,
+      -0.358511
+     ],
+     [
+      -0.054042,
+      0,
+      -0.369542
+     ],
+     [
+      -0.043011,
+      0,
+      -0.376912
+     ],
+     [
+      -0.03,
+      0,
+      -0.3795
+     ],
+     [
+      0.03,
+      0,
+      -0.3795
+     ],
+     [
+      0.043011,
+      0,
+      -0.376912
+     ],
+     [
+      0.054042,
+      0,
+      -0.369542
+     ],
+     [
+      0.061412,
+      0,
+      -0.358511
+     ],
+     [
+      0.064,
+      0,
+      -0.3455
+     ],
+     [
+      0.064,
+      0,
+      0.3455
+     ]
+    ],
+    "radius": 0.003,
+    "segments": 6,
+    "position": [
+     -0.363,
+     0.583,
+     0.049702
+    ],
+    "material": "welt"
+   },
+   {
+    "type": "primitive",
+    "id": "arm_pad_1",
+    "shape": "box",
+    "position": [
+     0.363,
+     0.603,
+     0.049702
+    ],
+    "dimensions": [
+     0.136,
+     0.058,
+     0.766
+    ],
+    "bevel": 0.026,
+    "material": "soft"
+   },
+   {
+    "type": "primitive",
+    "id": "arm_cord_1",
+    "shape": "profile_sweep",
+    "path": [
+     [
+      0.064,
+      0,
+      0.3455
+     ],
+     [
+      0.061412,
+      0,
+      0.358511
+     ],
+     [
+      0.054042,
+      0,
+      0.369542
+     ],
+     [
+      0.043011,
+      0,
+      0.376912
+     ],
+     [
+      0.03,
+      0,
+      0.3795
+     ],
+     [
+      -0.03,
+      0,
+      0.3795
+     ],
+     [
+      -0.043011,
+      0,
+      0.376912
+     ],
+     [
+      -0.054042,
+      0,
+      0.369542
+     ],
+     [
+      -0.061412,
+      0,
+      0.358511
+     ],
+     [
+      -0.064,
+      0,
+      0.3455
+     ],
+     [
+      -0.064,
+      0,
+      -0.3455
+     ],
+     [
+      -0.061412,
+      0,
+      -0.358511
+     ],
+     [
+      -0.054042,
+      0,
+      -0.369542
+     ],
+     [
+      -0.043011,
+      0,
+      -0.376912
+     ],
+     [
+      -0.03,
+      0,
+      -0.3795
+     ],
+     [
+      0.03,
+      0,
+      -0.3795
+     ],
+     [
+      0.043011,
+      0,
+      -0.376912
+     ],
+     [
+      0.054042,
+      0,
+      -0.369542
+     ],
+     [
+      0.061412,
+      0,
+      -0.358511
+     ],
+     [
+      0.064,
+      0,
+      -0.3455
+     ],
+     [
+      0.064,
+      0,
+      0.3455
+     ]
+    ],
+    "radius": 0.003,
+    "segments": 6,
+    "position": [
+     0.363,
+     0.583,
+     0.049702
+    ],
+    "material": "welt"
+   },
+   {
+    "type": "primitive",
+    "id": "seat_cord_0",
+    "shape": "profile_sweep",
+    "path": [
+     [
+      0.2905,
+      0,
+      0.2955
+     ],
+     [
+      0.287227,
+      0,
+      0.311955
+     ],
+     [
+      0.277906,
+      0,
+      0.325906
+     ],
+     [
+      0.263955,
+      0,
+      0.335227
+     ],
+     [
+      0.2475,
+      0,
+      0.3385
+     ],
+     [
+      -0.2475,
+      0,
+      0.3385
+     ],
+     [
+      -0.263955,
+      0,
+      0.335227
+     ],
+     [
+      -0.277906,
+      0,
+      0.325906
+     ],
+     [
+      -0.287227,
+      0,
+      0.311955
+     ],
+     [
+      -0.2905,
+      0,
+      0.2955
+     ],
+     [
+      -0.2905,
+      0,
+      -0.2955
+     ],
+     [
+      -0.287227,
+      0,
+      -0.311955
+     ],
+     [
+      -0.277906,
+      0,
+      -0.325906
+     ],
+     [
+      -0.263955,
+      0,
+      -0.335227
+     ],
+     [
+      -0.2475,
+      0,
+      -0.3385
+     ],
+     [
+      0.2475,
+      0,
+      -0.3385
+     ],
+     [
+      0.263955,
+      0,
+      -0.335227
+     ],
+     [
+      0.277906,
+      0,
+      -0.325906
+     ],
+     [
+      0.287227,
+      0,
+      -0.311955
+     ],
+     [
+      0.2905,
+      0,
+      -0.2955
+     ],
+     [
+      0.2905,
+      0,
+      0.2955
+     ]
+    ],
+    "radius": 0.003,
+    "segments": 6,
+    "position": [
+     0,
+     0.395,
+     0.071702
+    ],
+    "material": "welt"
+   },
+   {
+    "type": "primitive",
+    "id": "tuft_0_-1",
+    "shape": "cylinder",
+    "position": [
+     -0.12826,
+     0.594,
+     -0.131298
+    ],
+    "height": 0.012,
+    "segments": 16,
+    "radius": 0.012,
+    "rotation": [
+     1.360796,
+     0,
+     0
+    ],
+    "material": "fabric"
+   },
+   {
+    "type": "primitive",
+    "id": "tuft_0_1",
+    "shape": "cylinder",
+    "position": [
+     0.12826,
+     0.594,
+     -0.131298
+    ],
+    "height": 0.012,
+    "segments": 16,
+    "radius": 0.012,
+    "rotation": [
+     1.360796,
+     0,
+     0
+    ],
+    "material": "fabric"
+   },
+   {
+    "type": "primitive",
+    "id": "throw_-1",
+    "shape": "sphere",
+    "radius": 0.5,
+    "segments": 24,
+    "heightSegments": 16,
+    "position": [
+     -0.076,
+     0.58,
+     -0.060298
+    ],
+    "scale": [
+     0.318,
+     0.24,
+     0.159
+    ],
+    "roundness": 0.44,
+    "rotation": [
+     -0.25,
+     0.23,
+     -0.23
+    ],
+    "material": "accent"
+   }
+  ]
+ },
+ "materials": {
+  "walnut": {
+   "baseColor": [
+    0.439,
+    0.263,
+    0.173
+   ],
+   "roughness": 0.44,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "wood",
+   "surfacePattern": "planks",
+   "uvScale": [
+    0.53,
+    0.37
+   ],
+   "clearcoat": 0.16,
+   "clearcoatRoughness": 0.4
+  },
+  "fabric": {
+   "baseColor": [
+    0.608,
+    0.345,
+    0.243
+   ],
+   "roughness": 0.86,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfacePattern": "linen",
+   "materialClass": "fabric",
+   "sheen": 0.26,
+   "sheenColor": [
+    0.824,
+    0.745,
+    0.675
+   ]
+  },
+  "soft": {
+   "baseColor": [
+    0.741,
+    0.471,
+    0.329
+   ],
+   "roughness": 0.86,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfacePattern": "linen",
+   "materialClass": "fabric",
+   "sheen": 0.26,
+   "sheenColor": [
+    0.824,
+    0.745,
+    0.675
+   ]
+  },
+  "brass": {
+   "baseColor": [
+    0.839,
+    0.647,
+    0.365
+   ],
+   "roughness": 0.35,
+   "metallic": 0.7,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "metal",
+   "surfacePattern": "brushed",
+   "anisotropy": 0.22
+  },
+  "welt": {
+   "baseColor": [
+    0.439,
+    0.341,
+    0.263
+   ],
+   "roughness": 0.7,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  },
+  "accent": {
+   "baseColor": [
+    0.89,
+    0.808,
+    0.631
+   ],
+   "roughness": 0.86,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfacePattern": "linen",
+   "materialClass": "fabric",
+   "sheen": 0.26,
+   "sheenColor": [
+    0.824,
+    0.745,
+    0.675
+   ]
+  }
+ },
+ "behaviors": {}
+}

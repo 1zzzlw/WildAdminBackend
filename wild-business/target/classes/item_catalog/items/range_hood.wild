@@ -1,0 +1,53 @@
+{
+ "meta": {"version":"1.1","type":"asset","name":"抽油烟机"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"canopy","shape":"box","dimensions":[1.21,0.075,0.51],"bevel":0.011,"position":[0,0.05,0],"material":"steel"},
+   {"type":"solid","id":"slope","kind":"extrude","vector":[0,0.415,0],"profile":{"outer":[[-0.562,-0.084],[0.562,-0.084],[0.197,-0.265],[-0.197,-0.265]]},"position":[0,0,-0.249],"rotation":[1.5707963,0,0],"material":"steel"},
+   {"type":"primitive","id":"duct","shape":"box","dimensions":[0.348,0.376,0.308],"bevel":0.011,"position":[0,0.437,-0.092],"material":"steel"},
+   {"type":"primitive","id":"filter","shape":"box","dimensions":[1.088,0.015,0.386],"bevel":0.005,"position":[0,0.011,-0.013],"material":"slate"},
+   {"type":"primitive","id":"fin_-1_0","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[-0.266,0.004,-0.173],"material":"steel"},
+   {"type":"primitive","id":"fin_-1_1","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[-0.266,0.004,-0.147],"material":"steel"},
+   {"type":"primitive","id":"fin_-1_2","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[-0.266,0.004,-0.121],"material":"steel"},
+   {"type":"primitive","id":"fin_-1_3","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[-0.266,0.004,-0.095],"material":"steel"},
+   {"type":"primitive","id":"fin_-1_4","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[-0.266,0.004,-0.069],"material":"steel"},
+   {"type":"primitive","id":"fin_-1_5","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[-0.266,0.004,-0.043],"material":"steel"},
+   {"type":"primitive","id":"fin_-1_6","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[-0.266,0.004,-0.017],"material":"steel"},
+   {"type":"primitive","id":"fin_-1_7","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[-0.266,0.004,0.009],"material":"steel"},
+   {"type":"primitive","id":"fin_-1_8","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[-0.266,0.004,0.035],"material":"steel"},
+   {"type":"primitive","id":"fin_-1_9","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[-0.266,0.004,0.061],"material":"steel"},
+   {"type":"primitive","id":"fin_-1_10","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[-0.266,0.004,0.087],"material":"steel"},
+   {"type":"primitive","id":"fin_-1_11","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[-0.266,0.004,0.113],"material":"steel"},
+   {"type":"primitive","id":"fin_-1_12","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[-0.266,0.004,0.139],"material":"steel"},
+   {"type":"primitive","id":"spot_-1","shape":"cylinder","radius":0.022,"height":0.013,"segments":32,"position":[-0.428,0.007,0.204],"material":"glow"},
+   {"type":"primitive","id":"fin_1_0","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[0.266,0.004,-0.173],"material":"steel"},
+   {"type":"primitive","id":"fin_1_1","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[0.266,0.004,-0.147],"material":"steel"},
+   {"type":"primitive","id":"fin_1_2","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[0.266,0.004,-0.121],"material":"steel"},
+   {"type":"primitive","id":"fin_1_3","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[0.266,0.004,-0.095],"material":"steel"},
+   {"type":"primitive","id":"fin_1_4","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[0.266,0.004,-0.069],"material":"steel"},
+   {"type":"primitive","id":"fin_1_5","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[0.266,0.004,-0.043],"material":"steel"},
+   {"type":"primitive","id":"fin_1_6","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[0.266,0.004,-0.017],"material":"steel"},
+   {"type":"primitive","id":"fin_1_7","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[0.266,0.004,0.009],"material":"steel"},
+   {"type":"primitive","id":"fin_1_8","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[0.266,0.004,0.035],"material":"steel"},
+   {"type":"primitive","id":"fin_1_9","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[0.266,0.004,0.061],"material":"steel"},
+   {"type":"primitive","id":"fin_1_10","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[0.266,0.004,0.087],"material":"steel"},
+   {"type":"primitive","id":"fin_1_11","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[0.266,0.004,0.113],"material":"steel"},
+   {"type":"primitive","id":"fin_1_12","shape":"box","dimensions":[0.489,0.008,0.013],"bevel":0.002,"position":[0.266,0.004,0.139],"material":"steel"},
+   {"type":"primitive","id":"spot_1","shape":"cylinder","radius":0.022,"height":0.013,"segments":32,"position":[0.428,0.007,0.204],"material":"glow"},
+   {"type":"primitive","id":"panel","shape":"box","dimensions":[0.19,0.044,0.004],"bevel":0.0015,"position":[0,0.053,0.255],"material":"screen","label":{"text":"−   2   +","color":[0.43,0.87,0.95]}},
+   {"type":"primitive","id":"slot_0","shape":"box","dimensions":[0.242,0.006,0.004],"bevel":0.0006,"position":[0,0.524,0.063],"material":"rubber"},
+   {"type":"primitive","id":"slot_1","shape":"box","dimensions":[0.242,0.006,0.004],"bevel":0.0006,"position":[0,0.541,0.063],"material":"rubber"},
+   {"type":"primitive","id":"slot_2","shape":"box","dimensions":[0.242,0.006,0.004],"bevel":0.0006,"position":[0,0.558,0.063],"material":"rubber"},
+   {"type":"primitive","id":"slot_3","shape":"box","dimensions":[0.242,0.006,0.004],"bevel":0.0006,"position":[0,0.575,0.063],"material":"rubber"},
+   {"type":"primitive","id":"slot_4","shape":"box","dimensions":[0.242,0.006,0.004],"bevel":0.0006,"position":[0,0.592,0.063],"material":"rubber"}
+  ]
+ },
+ "materials": {
+  "steel": {"baseColor":[0.639,0.651,0.659],"roughness":0.31,"metallic":0.8,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.35},
+  "slate": {"baseColor":[0.188,0.212,0.231],"roughness":0.39,"metallic":0.32,"albedo":1,"lightingCondition":"D65_noon"},
+  "glow": {"baseColor":[1,0.902,0.71],"roughness":0.31,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","emissive":[1,0.82,0.53],"emissiveIntensity":0.25},
+  "screen": {"baseColor":[0.031,0.075,0.125],"roughness":0.105,"metallic":0.24,"albedo":1,"lightingCondition":"D65_noon"},
+  "rubber": {"baseColor":[0.063,0.075,0.09],"roughness":0.84,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"}
+ },
+ "behaviors": {}
+}

@@ -1,0 +1,48 @@
+{
+ "meta": {"version":"1.0","type":"asset","name":"洗手台"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"plinth","shape":"box","material":"walnut","position":[0,0.045,-0.04],"dimensions":[1.77,0.09,0.55],"bevel":0.009},
+   {"type":"primitive","id":"body","shape":"box","material":"oak","position":[0,0.42,-0.031],"dimensions":[1.83,0.66,0.608],"bevel":0.012},
+   {"type":"primitive","id":"counter","shape":"box","material":"quartz","position":[0,0.77,-0.01],"dimensions":[1.85,0.04,0.65],"bevel":0.008},
+   {"type":"primitive","id":"door_0","shape":"box","material":"walnut","position":[-0.597,0.42,0.283],"dimensions":[0.588,0.64,0.024],"bevel":0.005},
+   {"type":"primitive","id":"bracket_0_-1","shape":"cylinder","material":"brass","position":[-0.702,0.651,0.31],"radius":0.008,"height":0.038,"segments":32,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"bracket_0_1","shape":"cylinder","material":"brass","position":[-0.492,0.651,0.31],"radius":0.008,"height":0.038,"segments":32,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"knob_0","shape":"cylinder","material":"brass","position":[-0.597,0.651,0.326],"radius":0.009,"height":0.268,"segments":32,"rotation":[0,0,-1.570796]},
+   {"type":"primitive","id":"door_1","shape":"box","material":"walnut","position":[0,0.42,0.283],"dimensions":[0.588,0.64,0.024],"bevel":0.005},
+   {"type":"primitive","id":"bracket_1_-1","shape":"cylinder","material":"brass","position":[-0.105,0.651,0.31],"radius":0.008,"height":0.038,"segments":32,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"bracket_1_1","shape":"cylinder","material":"brass","position":[0.105,0.651,0.31],"radius":0.008,"height":0.038,"segments":32,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"knob_1","shape":"cylinder","material":"brass","position":[0,0.651,0.326],"radius":0.009,"height":0.268,"segments":32,"rotation":[0,0,-1.570796]},
+   {"type":"primitive","id":"door_2","shape":"box","material":"walnut","position":[0.597,0.42,0.283],"dimensions":[0.588,0.64,0.024],"bevel":0.005},
+   {"type":"primitive","id":"bracket_2_-1","shape":"cylinder","material":"brass","position":[0.492,0.651,0.31],"radius":0.008,"height":0.038,"segments":32,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"bracket_2_1","shape":"cylinder","material":"brass","position":[0.702,0.651,0.31],"radius":0.008,"height":0.038,"segments":32,"rotation":[1.570796,0,0]},
+   {"type":"primitive","id":"knob_2","shape":"cylinder","material":"brass","position":[0.597,0.651,0.326],"radius":0.009,"height":0.268,"segments":32,"rotation":[0,0,-1.570796]},
+   {"type":"solid","id":"basin_0","kind":"revolve","position":[-0.44,0.79,0.033],"section":{"outer":[[0.022,0],[0.118,0],[0.162,0.024],[0.184,0.058],[0.203,0.118],[0.199,0.125],[0.189,0.125],[0.172,0.066],[0.148,0.043],[0.111,0.024],[0.022,0.016]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"ivory"},
+   {"type":"primitive","id":"drain_0","shape":"cylinder","material":"chrome","position":[-0.44,0.803,0.033],"radius":0.026,"height":0.026,"segments":32},
+   {"type":"primitive","id":"faucet_0","shape":"cylinder","material":"chrome","position":[-0.44,0.888,-0.219],"radius":0.021,"height":0.196,"segments":32},
+   {"type":"primitive","id":"flange_0","shape":"cylinder","material":"chrome","position":[-0.44,0.795,-0.219],"radius":0.032,"height":0.013,"segments":32},
+   {"type":"primitive","id":"spout_0","shape":"profile_sweep","path":[[-0.44,0.971,-0.219],[-0.44,0.991,-0.197],[-0.44,0.991,-0.084],[-0.44,0.973,-0.06],[-0.44,0.948,-0.06]],"radius":0.015,"segments":12,"caps":true,"material":"chrome"},
+   {"type":"primitive","id":"aerator_0","shape":"cylinder","material":"dark","position":[-0.44,0.948,-0.06],"radius":0.013,"height":0.007,"segments":32},
+   {"type":"primitive","id":"valve_0","shape":"cylinder","material":"chrome","position":[-0.373,0.826,-0.212],"radius":0.018,"height":0.072,"segments":32},
+   {"type":"primitive","id":"lever_0","shape":"box","material":"brass","position":[-0.373,0.863,-0.187],"dimensions":[0.019,0.012,0.076],"bevel":0.005},
+   {"type":"solid","id":"basin_1","kind":"revolve","position":[0.44,0.79,0.033],"section":{"outer":[[0.022,0],[0.118,0],[0.162,0.024],[0.184,0.058],[0.203,0.118],[0.199,0.125],[0.189,0.125],[0.172,0.066],[0.148,0.043],[0.111,0.024],[0.022,0.016]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"ivory"},
+   {"type":"primitive","id":"drain_1","shape":"cylinder","material":"chrome","position":[0.44,0.803,0.033],"radius":0.026,"height":0.026,"segments":32},
+   {"type":"primitive","id":"faucet_1","shape":"cylinder","material":"chrome","position":[0.44,0.888,-0.219],"radius":0.021,"height":0.196,"segments":32},
+   {"type":"primitive","id":"flange_1","shape":"cylinder","material":"chrome","position":[0.44,0.795,-0.219],"radius":0.032,"height":0.013,"segments":32},
+   {"type":"primitive","id":"spout_1","shape":"profile_sweep","path":[[0.44,0.971,-0.219],[0.44,0.991,-0.197],[0.44,0.991,-0.084],[0.44,0.973,-0.06],[0.44,0.948,-0.06]],"radius":0.015,"segments":12,"caps":true,"material":"chrome"},
+   {"type":"primitive","id":"aerator_1","shape":"cylinder","material":"dark","position":[0.44,0.948,-0.06],"radius":0.013,"height":0.007,"segments":32},
+   {"type":"primitive","id":"valve_1","shape":"cylinder","material":"chrome","position":[0.507,0.826,-0.212],"radius":0.018,"height":0.072,"segments":32},
+   {"type":"primitive","id":"lever_1","shape":"box","material":"brass","position":[0.507,0.863,-0.187],"dimensions":[0.019,0.012,0.076],"bevel":0.005}
+  ]
+ },
+ "materials": {
+  "walnut": {"baseColor":[0.29,0.16,0.085],"roughness":0.5,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks","materialClass":"clearcoat","clearcoat":0.1,"clearcoatRoughness":0.35},
+  "oak": {"baseColor":[0.65,0.46,0.27],"roughness":0.48,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks","materialClass":"clearcoat","clearcoat":0.12,"clearcoatRoughness":0.32},
+  "quartz": {"baseColor":[0.88,0.86,0.8],"roughness":0.22,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"mineral","surfacePattern":"quartz","materialClass":"clearcoat","clearcoat":0.22,"clearcoatRoughness":0.18},
+  "brass": {"baseColor":[0.69,0.415,0.155],"roughness":0.28,"metallic":0.78,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.34,"anisotropyRotation":0},
+  "ivory": {"baseColor":[0.894,0.86,0.778],"roughness":0.22,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","clearcoat":0.35,"clearcoatRoughness":0.16},
+  "chrome": {"baseColor":[0.68,0.71,0.72],"roughness":0.19,"metallic":0.91,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal"},
+  "dark": {"baseColor":[0.037,0.041,0.043],"roughness":0.44,"metallic":0.46,"albedo":1,"lightingCondition":"D65_noon"}
+ },
+ "behaviors": {}
+}

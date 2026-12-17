@@ -1,0 +1,31 @@
+{
+ "meta": {"version":"1.1","type":"asset","name":"洞石洗漱托盘"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"tray","shape":"box","material":"travertine","position":[0,0.012,0],"dimensions":[0.32,0.024,0.16],"bevel":0.01},
+   {"type":"primitive","id":"lip_-1","shape":"box","material":"travertine","position":[0,0.024,-0.074],"dimensions":[0.3,0.012,0.012],"bevel":0.005},
+   {"type":"primitive","id":"end_-1","shape":"box","material":"travertine","position":[-0.153,0.024,0],"dimensions":[0.013,0.012,0.147],"bevel":0.005},
+   {"type":"primitive","id":"lip_1","shape":"box","material":"travertine","position":[0,0.024,0.074],"dimensions":[0.3,0.012,0.012],"bevel":0.005},
+   {"type":"primitive","id":"end_1","shape":"box","material":"travertine","position":[0.153,0.024,0],"dimensions":[0.013,0.012,0.147],"bevel":0.005},
+   {"type":"solid","id":"dispenser","kind":"revolve","position":[-0.094,0.024,0],"section":{"outer":[[0.002,0],[0.033,0],[0.041,0.008],[0.041,0.114],[0.038,0.128],[0.022,0.137],[0.018,0.143],[0.002,0.143]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"ivory"},
+   {"type":"primitive","id":"pump_base","shape":"cylinder","material":"brass","position":[-0.094,0.172,0],"radius":0.022,"height":0.022,"segments":32},
+   {"type":"primitive","id":"pump_post","shape":"cylinder","material":"chrome","position":[-0.094,0.193,0],"radius":0.008,"height":0.024,"segments":32},
+   {"type":"primitive","id":"spout","shape":"profile_sweep","path":[[-0.098,0.204,0],[-0.05,0.207,0],[-0.041,0.199,0]],"radius":0.006,"segments":12,"caps":true,"material":"brass"},
+   {"type":"primitive","id":"lever","shape":"box","material":"brass","position":[-0.097,0.209,0],"dimensions":[0.043,0.012,0.028],"bevel":0.005},
+   {"type":"solid","id":"label","kind":"revolve","position":[-0.094,0.101,0],"section":{"outer":[[0.0401,-0.023],[0.0416,-0.023],[0.0416,0.023],[0.0401,0.023]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"jade"},
+   {"type":"primitive","id":"emblem","shape":"box","material":"brass","position":[-0.094,0.101,0.041],"dimensions":[0.011,0.011,0.003],"bevel":0.001,"rotation":[0,0,0.785398]},
+   {"type":"solid","id":"tumbler","kind":"revolve","position":[0.092,0.024,0],"section":{"outer":[[0.001,0],[0.032,0],[0.037,0.008],[0.043,0.102],[0.042,0.107],[0.037,0.107],[0.031,0.011],[0.001,0.011]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"jade"},
+   {"type":"solid","id":"tumbler_edge","kind":"revolve","position":[0.092,0.127,0],"section":{"outer":[[0.0395,-0.0015],[0.0435,-0.0015],[0.0435,0.0015],[0.0395,0.0015]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"brass"},
+   {"type":"primitive","id":"soap_dish","shape":"box","material":"ivory","position":[0,0.031,0.004],"dimensions":[0.087,0.014,0.107],"bevel":0.006},
+   {"type":"primitive","id":"bar","shape":"box","material":"gold","position":[0,0.05,0.003],"dimensions":[0.059,0.025,0.091],"bevel":0.011}
+  ]
+ },
+ "materials": {
+  "travertine": {"baseColor":[0.73,0.65,0.5],"roughness":0.56,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"mineral","surfacePattern":"travertine"},
+  "ivory": {"baseColor":[0.894,0.86,0.778],"roughness":0.22,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","clearcoat":0.35,"clearcoatRoughness":0.16},
+  "brass": {"baseColor":[0.69,0.415,0.155],"roughness":0.28,"metallic":0.78,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.34,"anisotropyRotation":0},
+  "chrome": {"baseColor":[0.68,0.71,0.72],"roughness":0.19,"metallic":0.91,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal"},
+  "jade": {"baseColor":[0.18,0.429,0.329],"roughness":0.22,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","clearcoat":0.35,"clearcoatRoughness":0.16},
+  "gold": {"baseColor":[0.83,0.47,0.108],"roughness":0.6,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"}
+ }
+}

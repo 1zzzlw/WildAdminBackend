@@ -1,0 +1,196 @@
+{
+ "meta": {
+  "name": "格栅庭院矮灯",
+  "type": "asset",
+  "version": "1.1"
+ },
+ "geometry": {
+  "elements": [
+   {
+    "type": "primitive",
+    "id": "foot",
+    "shape": "cylinder",
+    "position": [0,0.023,0],
+    "material": "black",
+    "radius": 0.117,
+    "height": 0.046,
+    "segments": 36
+   },
+   {
+    "type": "primitive",
+    "id": "post",
+    "shape": "cylinder",
+    "position": [0,0.268,0],
+    "material": "iron",
+    "radius": 0.071,
+    "height": 0.47,
+    "segments": 40
+   },
+   {
+    "type": "primitive",
+    "id": "glass",
+    "shape": "cylinder",
+    "position": [0,0.557,0],
+    "material": "ivory",
+    "radius": 0.066,
+    "height": 0.126,
+    "segments": 48,
+    "lightSource": {
+     "lightType": "point",
+     "intensity": 2.7,
+     "distance": 3.6,
+     "color": [1,0.79,0.506],
+     "initiallyOn": true
+    }
+   },
+   {
+    "type": "primitive",
+    "id": "slat_0",
+    "shape": "cylinder",
+    "position": [0,0.488,0],
+    "material": "black",
+    "radiusBottom": 0.082,
+    "radiusTop": 0.074,
+    "height": 0.016,
+    "segments": 36
+   },
+   {
+    "type": "primitive",
+    "id": "slat_1",
+    "shape": "cylinder",
+    "position": [0,0.523,0],
+    "material": "black",
+    "radiusBottom": 0.082,
+    "radiusTop": 0.074,
+    "height": 0.016,
+    "segments": 36
+   },
+   {
+    "type": "primitive",
+    "id": "slat_2",
+    "shape": "cylinder",
+    "position": [0,0.558,0],
+    "material": "black",
+    "radiusBottom": 0.082,
+    "radiusTop": 0.074,
+    "height": 0.016,
+    "segments": 36
+   },
+   {
+    "type": "primitive",
+    "id": "slat_3",
+    "shape": "cylinder",
+    "position": [0,0.593,0],
+    "material": "black",
+    "radiusBottom": 0.082,
+    "radiusTop": 0.074,
+    "height": 0.016,
+    "segments": 36
+   },
+   {
+    "type": "primitive",
+    "id": "slat_4",
+    "shape": "cylinder",
+    "position": [0,0.628,0],
+    "material": "black",
+    "radiusBottom": 0.082,
+    "radiusTop": 0.074,
+    "height": 0.016,
+    "segments": 36
+   },
+   {
+    "type": "primitive",
+    "id": "rib_0",
+    "shape": "cylinder",
+    "position": [0.07,0.558,0],
+    "material": "iron",
+    "radius": 0.004,
+    "height": 0.137,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "rib_1",
+    "shape": "cylinder",
+    "position": [0,0.558,0.07],
+    "material": "iron",
+    "radius": 0.004,
+    "height": 0.137,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "rib_2",
+    "shape": "cylinder",
+    "position": [-0.07,0.558,0],
+    "material": "iron",
+    "radius": 0.004,
+    "height": 0.137,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "rib_3",
+    "shape": "cylinder",
+    "position": [0,0.558,-0.07],
+    "material": "iron",
+    "radius": 0.004,
+    "height": 0.137,
+    "segments": 10
+   },
+   {
+    "type": "primitive",
+    "id": "hood",
+    "shape": "cylinder",
+    "position": [0,0.638,0],
+    "material": "iron",
+    "radiusBottom": 0.083,
+    "radiusTop": 0.074,
+    "height": 0.019,
+    "segments": 40
+   },
+   {
+    "type": "primitive",
+    "id": "collar",
+    "shape": "cylinder",
+    "position": [0,0.47,0],
+    "material": "brass",
+    "radius": 0.072,
+    "height": 0.009,
+    "segments": 36
+   }
+  ]
+ },
+ "materials": {
+  "black": {
+   "baseColor": [0.12,0.14,0.145],
+   "roughness": 0.43,
+   "metallic": 0.46,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  },
+  "ivory": {
+   "baseColor": [0.874,0.861,0.811],
+   "roughness": 0.4,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "emissive": [1,0.772,0.414],
+   "emissiveIntensity": 0.75
+  },
+  "iron": {
+   "baseColor": [0.226,0.261,0.245],
+   "roughness": 0.34,
+   "metallic": 0.43,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  },
+  "brass": {
+   "baseColor": [0.783,0.604,0.331],
+   "roughness": 0.29,
+   "metallic": 0.81,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  }
+ }
+}

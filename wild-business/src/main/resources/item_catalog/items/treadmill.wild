@@ -1,0 +1,39 @@
+{
+ "meta": {"version":"1.1","type":"asset","name":"跑步机"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"deck","shape":"box","dimensions":[0.9,0.111,2.1],"bevel":0.028,"position":[0,0.072,0],"material":"slate"},
+   {"type":"primitive","id":"belt","shape":"box","dimensions":[0.73,0.018,1.841],"bevel":0.008,"position":[0,0.131,0.03],"material":"rubber"},
+   {"type":"primitive","id":"motor","shape":"box","dimensions":[0.759,0.108,0.283],"bevel":0.031,"position":[0,0.166,-0.904],"material":"black"},
+   {"type":"primitive","id":"roller","shape":"cylinder","radius":0.052,"height":0.824,"segments":32,"position":[0,0.084,0.963],"rotation":[0,0,1.5707963],"material":"steel"},
+   {"type":"primitive","id":"rail_0","shape":"box","dimensions":[0.072,0.052,2.086],"bevel":0.011,"position":[-0.41,0.148,0],"material":"steel"},
+   {"type":"primitive","id":"post_0","shape":"box","dimensions":[0.066,1.126,0.091],"bevel":0.021,"position":[-0.393,0.707,-0.789],"rotation":[0.131,0,0],"material":"slate"},
+   {"type":"primitive","id":"grip_0","shape":"box","dimensions":[0.067,0.063,0.588],"bevel":0.022,"position":[-0.393,1.068,-0.466],"material":"rubber"},
+   {"type":"primitive","id":"grip_inset_0","shape":"box","dimensions":[0.04,0.006,0.143],"bevel":0.002,"position":[-0.393,1.101,-0.339],"material":"steel"},
+   {"type":"primitive","id":"foot_0_-1","shape":"box","dimensions":[0.091,0.038,0.165],"bevel":0.011,"position":[-0.381,0.019,-0.844],"material":"black"},
+   {"type":"primitive","id":"foot_0_1","shape":"box","dimensions":[0.091,0.038,0.165],"bevel":0.011,"position":[-0.381,0.019,0.844],"material":"black"},
+   {"type":"primitive","id":"rail_1","shape":"box","dimensions":[0.072,0.052,2.086],"bevel":0.011,"position":[0.41,0.148,0],"material":"steel"},
+   {"type":"primitive","id":"post_1","shape":"box","dimensions":[0.066,1.126,0.091],"bevel":0.021,"position":[0.393,0.707,-0.789],"rotation":[0.131,0,0],"material":"slate"},
+   {"type":"primitive","id":"grip_1","shape":"box","dimensions":[0.067,0.063,0.588],"bevel":0.022,"position":[0.393,1.068,-0.466],"material":"rubber"},
+   {"type":"primitive","id":"grip_inset_1","shape":"box","dimensions":[0.04,0.006,0.143],"bevel":0.002,"position":[0.393,1.101,-0.339],"material":"steel"},
+   {"type":"primitive","id":"foot_1_-1","shape":"box","dimensions":[0.091,0.038,0.165],"bevel":0.011,"position":[0.381,0.019,-0.844],"material":"black"},
+   {"type":"primitive","id":"foot_1_1","shape":"box","dimensions":[0.091,0.038,0.165],"bevel":0.011,"position":[0.381,0.019,0.844],"material":"black"},
+   {"type":"primitive","id":"brace","shape":"box","dimensions":[0.794,0.074,0.106],"bevel":0.024,"position":[0,1.177,-0.725],"material":"slate"},
+   {"type":"primitive","id":"console","shape":"box","dimensions":[0.722,0.26,0.091],"bevel":0.028,"position":[0,1.279,-0.715],"rotation":[-0.27,0,0],"material":"black"},
+   {"type":"primitive","id":"screen","shape":"box","dimensions":[0.433,0.145,0.009],"bevel":0.003,"position":[0,1.297,-0.67],"rotation":[-0.27,0,0],"material":"screen","label":{"text":"08:30    6.5    128","color":[0.21,0.8,0.94]}},
+   {"type":"primitive","id":"control_-1","shape":"cylinder","radius":0.033,"height":0.024,"segments":32,"position":[-0.281,1.231,-0.649],"rotation":[1.3,0,0],"material":"red"},
+   {"type":"primitive","id":"control_1","shape":"cylinder","radius":0.033,"height":0.024,"segments":32,"position":[0.281,1.231,-0.649],"rotation":[1.3,0,0],"material":"green"},
+   {"type":"primitive","id":"stop","shape":"box","dimensions":[0.079,0.039,0.034],"bevel":0.007,"position":[0,1.176,-0.647],"material":"red"}
+  ]
+ },
+ "materials": {
+  "slate": {"baseColor":[0.188,0.212,0.231],"roughness":0.39,"metallic":0.32,"albedo":1,"lightingCondition":"D65_noon"},
+  "rubber": {"baseColor":[0.063,0.075,0.09],"roughness":0.84,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "black": {"baseColor":[0.086,0.098,0.11],"roughness":0.35,"metallic":0.18,"albedo":1,"lightingCondition":"D65_noon"},
+  "steel": {"baseColor":[0.639,0.651,0.659],"roughness":0.31,"metallic":0.8,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.35},
+  "screen": {"baseColor":[0.031,0.075,0.125],"roughness":0.105,"metallic":0.24,"albedo":1,"lightingCondition":"D65_noon"},
+  "red": {"baseColor":[0.769,0.165,0.129],"roughness":0.28,"metallic":0.12,"albedo":1,"lightingCondition":"D65_noon"},
+  "green": {"baseColor":[0.122,0.525,0.325],"roughness":0.28,"metallic":0.03,"albedo":1,"lightingCondition":"D65_noon","emissive":[0.012,0.2,0.035],"emissiveIntensity":0.34}
+ },
+ "behaviors": {}
+}

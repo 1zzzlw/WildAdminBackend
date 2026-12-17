@@ -1,0 +1,654 @@
+{
+ "meta": {
+  "version": "1.1",
+  "type": "asset",
+  "name": "户外躺床"
+ },
+ "geometry": {
+  "elements": [
+   {
+    "type": "primitive",
+    "id": "rail_-1",
+    "shape": "box",
+    "position": [-0.319,0.264,0],
+    "material": "teak",
+    "dimensions": [0.049,0.081,1.926],
+    "bevel": 0.006
+   },
+   {
+    "type": "primitive",
+    "id": "seat_trim_-1",
+    "shape": "box",
+    "position": [-0.319,0.32,0.349],
+    "material": "teak",
+    "dimensions": [0.049,0.036,1.226],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "foot_-1",
+    "shape": "box",
+    "position": [-0.319,0.124,0.919],
+    "material": "teak",
+    "dimensions": [0.048,0.236,0.057],
+    "bevel": 0.003
+   },
+   {
+    "type": "primitive",
+    "id": "pad_-1",
+    "shape": "box",
+    "position": [-0.319,0.006,0.919],
+    "material": "rubber",
+    "dimensions": [0.049,0.012,0.057],
+    "bevel": 0.003
+   },
+   {
+    "type": "primitive",
+    "id": "rear_-1",
+    "shape": "box",
+    "position": [-0.319,0.145,-0.919],
+    "material": "teak",
+    "dimensions": [0.048,0.188,0.052],
+    "bevel": 0.003
+   },
+   {
+    "type": "primitive",
+    "id": "wheel_-1",
+    "shape": "cylinder",
+    "position": [-0.36,0.061,-0.919],
+    "material": "rubber",
+    "radius": 0.061,
+    "height": 0.032,
+    "rotation": [0,0,1.570796],
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "wheel_hub_-1",
+    "shape": "cylinder",
+    "position": [-0.366,0.061,-0.919],
+    "material": "teak",
+    "radius": 0.042,
+    "height": 0.024,
+    "rotation": [0,0,1.570796],
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "axle_-1",
+    "shape": "cylinder",
+    "position": [-0.352,0.061,-0.919],
+    "material": "metal",
+    "radius": 0.013,
+    "height": 0.065,
+    "rotation": [0,0,1.570796],
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "pivot_-1",
+    "shape": "cylinder",
+    "position": [-0.328,0.304,-0.268],
+    "material": "metal",
+    "radius": 0.017,
+    "height": 0.043,
+    "rotation": [0,0,1.570796],
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "track_-1",
+    "shape": "box",
+    "position": [-0.294,0.265,-0.727],
+    "material": "metal",
+    "dimensions": [0.009,0.039,0.342],
+    "bevel": 0.003
+   },
+   {
+    "type": "primitive",
+    "id": "support_-1",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "metal",
+    "path": [
+     [-0.286,0.264,-0.784],
+     [-0.286,0.553,-0.565]
+    ],
+    "radius": 0.009,
+    "segments": 12,
+    "caps": true,
+    "closedProfile": true
+   },
+   {
+    "type": "primitive",
+    "id": "rail_1",
+    "shape": "box",
+    "position": [0.319,0.264,0],
+    "material": "teak",
+    "dimensions": [0.049,0.081,1.926],
+    "bevel": 0.006
+   },
+   {
+    "type": "primitive",
+    "id": "seat_trim_1",
+    "shape": "box",
+    "position": [0.319,0.32,0.349],
+    "material": "teak",
+    "dimensions": [0.049,0.036,1.226],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "foot_1",
+    "shape": "box",
+    "position": [0.319,0.124,0.919],
+    "material": "teak",
+    "dimensions": [0.048,0.236,0.057],
+    "bevel": 0.003
+   },
+   {
+    "type": "primitive",
+    "id": "pad_1",
+    "shape": "box",
+    "position": [0.319,0.006,0.919],
+    "material": "rubber",
+    "dimensions": [0.049,0.012,0.057],
+    "bevel": 0.003
+   },
+   {
+    "type": "primitive",
+    "id": "rear_1",
+    "shape": "box",
+    "position": [0.319,0.145,-0.919],
+    "material": "teak",
+    "dimensions": [0.048,0.188,0.052],
+    "bevel": 0.003
+   },
+   {
+    "type": "primitive",
+    "id": "wheel_1",
+    "shape": "cylinder",
+    "position": [0.36,0.061,-0.919],
+    "material": "rubber",
+    "radius": 0.061,
+    "height": 0.032,
+    "rotation": [0,0,1.570796],
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "wheel_hub_1",
+    "shape": "cylinder",
+    "position": [0.366,0.061,-0.919],
+    "material": "teak",
+    "radius": 0.042,
+    "height": 0.024,
+    "rotation": [0,0,1.570796],
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "axle_1",
+    "shape": "cylinder",
+    "position": [0.352,0.061,-0.919],
+    "material": "metal",
+    "radius": 0.013,
+    "height": 0.065,
+    "rotation": [0,0,1.570796],
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "pivot_1",
+    "shape": "cylinder",
+    "position": [0.328,0.304,-0.268],
+    "material": "metal",
+    "radius": 0.017,
+    "height": 0.043,
+    "rotation": [0,0,1.570796],
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "track_1",
+    "shape": "box",
+    "position": [0.294,0.265,-0.727],
+    "material": "metal",
+    "dimensions": [0.009,0.039,0.342],
+    "bevel": 0.003
+   },
+   {
+    "type": "primitive",
+    "id": "support_1",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "metal",
+    "path": [
+     [0.286,0.264,-0.784],
+     [0.286,0.553,-0.565]
+    ],
+    "radius": 0.009,
+    "segments": 12,
+    "caps": true,
+    "closedProfile": true
+   },
+   {
+    "type": "primitive",
+    "id": "stretcher_-0.919",
+    "shape": "box",
+    "position": [0,0.061,-0.919],
+    "material": "teak",
+    "dimensions": [0.62,0.046,0.049],
+    "bevel": 0.003
+   },
+   {
+    "type": "primitive",
+    "id": "stretcher_0.919",
+    "shape": "box",
+    "position": [0,0.061,0.919],
+    "material": "teak",
+    "dimensions": [0.62,0.046,0.049],
+    "bevel": 0.003
+   },
+   {
+    "type": "primitive",
+    "id": "end",
+    "shape": "box",
+    "position": [0,0.264,0.931],
+    "material": "teak",
+    "dimensions": [0.61,0.081,0.061],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_0",
+    "shape": "box",
+    "position": [0,0.32,-0.226],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_1",
+    "shape": "box",
+    "position": [0,0.32,-0.158],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_2",
+    "shape": "box",
+    "position": [0,0.32,-0.09],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_3",
+    "shape": "box",
+    "position": [0,0.32,-0.022],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_4",
+    "shape": "box",
+    "position": [0,0.32,0.046],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_5",
+    "shape": "box",
+    "position": [0,0.32,0.114],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_6",
+    "shape": "box",
+    "position": [0,0.32,0.182],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_7",
+    "shape": "box",
+    "position": [0,0.32,0.25],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_8",
+    "shape": "box",
+    "position": [0,0.32,0.318],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_9",
+    "shape": "box",
+    "position": [0,0.32,0.386],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_10",
+    "shape": "box",
+    "position": [0,0.32,0.454],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_11",
+    "shape": "box",
+    "position": [0,0.32,0.522],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_12",
+    "shape": "box",
+    "position": [0,0.32,0.59],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_13",
+    "shape": "box",
+    "position": [0,0.32,0.658],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_14",
+    "shape": "box",
+    "position": [0,0.32,0.726],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_15",
+    "shape": "box",
+    "position": [0,0.32,0.794],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_16",
+    "shape": "box",
+    "position": [0,0.32,0.862],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "slat_17",
+    "shape": "box",
+    "position": [0,0.32,0.93],
+    "material": "teak",
+    "dimensions": [0.599,0.031,0.06],
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "side_-1",
+    "shape": "box",
+    "position": [-0.319,0.533258,-0.545787],
+    "material": "teak",
+    "dimensions": [0.049,0.035,0.701],
+    "bevel": 0.004,
+    "rotation": [0.653,0,0]
+   },
+   {
+    "type": "primitive",
+    "id": "side_1",
+    "shape": "box",
+    "position": [0.319,0.533258,-0.545787],
+    "material": "teak",
+    "dimensions": [0.049,0.035,0.701],
+    "bevel": 0.004,
+    "rotation": [0.653,0,0]
+   },
+   {
+    "type": "primitive",
+    "id": "back_0",
+    "shape": "box",
+    "position": [0,0.34248,-0.296388],
+    "material": "teak",
+    "dimensions": [0.599,0.03,0.062],
+    "bevel": 0.004,
+    "rotation": [0.653,0,0]
+   },
+   {
+    "type": "primitive",
+    "id": "back_1",
+    "shape": "box",
+    "position": [0,0.38501,-0.351986],
+    "material": "teak",
+    "dimensions": [0.599,0.03,0.062],
+    "bevel": 0.004,
+    "rotation": [0.653,0,0]
+   },
+   {
+    "type": "primitive",
+    "id": "back_2",
+    "shape": "box",
+    "position": [0,0.42754,-0.407585],
+    "material": "teak",
+    "dimensions": [0.599,0.03,0.062],
+    "bevel": 0.004,
+    "rotation": [0.653,0,0]
+   },
+   {
+    "type": "primitive",
+    "id": "back_3",
+    "shape": "box",
+    "position": [0,0.47007,-0.463183],
+    "material": "teak",
+    "dimensions": [0.599,0.03,0.062],
+    "bevel": 0.004,
+    "rotation": [0.653,0,0]
+   },
+   {
+    "type": "primitive",
+    "id": "back_4",
+    "shape": "box",
+    "position": [0,0.5126,-0.518782],
+    "material": "teak",
+    "dimensions": [0.599,0.03,0.062],
+    "bevel": 0.004,
+    "rotation": [0.653,0,0]
+   },
+   {
+    "type": "primitive",
+    "id": "back_5",
+    "shape": "box",
+    "position": [0,0.55513,-0.57438],
+    "material": "teak",
+    "dimensions": [0.599,0.03,0.062],
+    "bevel": 0.004,
+    "rotation": [0.653,0,0]
+   },
+   {
+    "type": "primitive",
+    "id": "back_6",
+    "shape": "box",
+    "position": [0,0.59766,-0.629979],
+    "material": "teak",
+    "dimensions": [0.599,0.03,0.062],
+    "bevel": 0.004,
+    "rotation": [0.653,0,0]
+   },
+   {
+    "type": "primitive",
+    "id": "back_7",
+    "shape": "box",
+    "position": [0,0.64019,-0.685577],
+    "material": "teak",
+    "dimensions": [0.599,0.03,0.062],
+    "bevel": 0.004,
+    "rotation": [0.653,0,0]
+   },
+   {
+    "type": "primitive",
+    "id": "back_8",
+    "shape": "box",
+    "position": [0,0.68272,-0.741176],
+    "material": "teak",
+    "dimensions": [0.599,0.03,0.062],
+    "bevel": 0.004,
+    "rotation": [0.653,0,0]
+   },
+   {
+    "type": "primitive",
+    "id": "back_9",
+    "shape": "box",
+    "position": [0,0.72525,-0.796775],
+    "material": "teak",
+    "dimensions": [0.599,0.03,0.062],
+    "bevel": 0.004,
+    "rotation": [0.653,0,0]
+   },
+   {
+    "type": "primitive",
+    "id": "mattress",
+    "shape": "box",
+    "position": [0,0.384,0.361],
+    "material": "canvas",
+    "dimensions": [0.651,0.099,1.193],
+    "bevel": 0.045
+   },
+   {
+    "type": "primitive",
+    "id": "backrest",
+    "shape": "box",
+    "position": [0,0.597457,-0.524376],
+    "material": "canvas",
+    "dimensions": [0.65,0.099,0.662],
+    "bevel": 0.046,
+    "rotation": [0.653,0,0]
+   },
+   {
+    "type": "primitive",
+    "id": "pillow",
+    "shape": "box",
+    "position": [0,0.785222,-0.624997],
+    "material": "canvas",
+    "dimensions": [0.494,0.115,0.235],
+    "bevel": 0.052,
+    "rotation": [0.653,0,0]
+   },
+   {
+    "type": "primitive",
+    "id": "piping_-1",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "ivory",
+    "path": [
+     [-0.326,0.773653,-0.754713],
+     [-0.326,0.396959,-0.262269],
+     [-0.326,0.383,-0.208],
+     [-0.326,0.383,0.915]
+    ],
+    "radius": 0.0036,
+    "segments": 8,
+    "caps": true,
+    "closedProfile": true
+   },
+   {
+    "type": "primitive",
+    "id": "piping_1",
+    "shape": "profile_sweep",
+    "position": [0,0,0],
+    "material": "ivory",
+    "path": [
+     [0.326,0.773653,-0.754713],
+     [0.326,0.396959,-0.262269],
+     [0.326,0.383,-0.208],
+     [0.326,0.383,0.915]
+    ],
+    "radius": 0.0036,
+    "segments": 8,
+    "caps": true,
+    "closedProfile": true
+   }
+  ]
+ },
+ "materials": {
+  "metal": {
+   "baseColor": [0.625,0.632,0.64],
+   "roughness": 0.31,
+   "metallic": 0.82,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfacePattern": "brushed",
+   "surfaceFamily": "metal"
+  },
+  "rubber": {
+   "baseColor": [0.082,0.089,0.096],
+   "roughness": 0.87,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  },
+  "teak": {
+   "baseColor": [0.6,0.401,0.246],
+   "roughness": 0.49,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "wood"
+  },
+  "canvas": {
+   "baseColor": [0.9,0.865,0.778],
+   "roughness": 0.84,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "materialClass": "fabric",
+   "sheen": 0.23,
+   "surfacePattern": "linen",
+   "side": "double"
+  },
+  "ivory": {
+   "baseColor": [0.874,0.861,0.811],
+   "roughness": 0.4,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  }
+ },
+ "behaviors": {}
+}

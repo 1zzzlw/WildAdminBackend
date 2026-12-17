@@ -1,0 +1,294 @@
+{
+ "meta": {
+  "version": "1.1",
+  "type": "asset",
+  "name": "滑板"
+ },
+ "geometry": {
+  "elements": [
+   {
+    "type": "primitive",
+    "id": "deck",
+    "shape": "surface",
+    "position": [0,0,0],
+    "material": "teak",
+    "controlGrid": [
+     [
+      [-0.358,0.126,-0.06596],
+      [-0.34748,0.099305,-0.088355],
+      [-0.275088,0.089782,-0.096344],
+      [0,0.089,-0.097],
+      [0.275088,0.089782,-0.096344],
+      [0.34748,0.099305,-0.088355],
+      [0.358,0.126,-0.06596]
+     ],
+     [
+      [-0.405,0.121,0],
+      [-0.3564,0.094305,0],
+      [-0.2754,0.084782,0],
+      [0,0.084,0],
+      [0.2754,0.084782,0],
+      [0.3564,0.094305,0],
+      [0.405,0.121,0]
+     ],
+     [
+      [-0.358,0.126,0.06596],
+      [-0.34748,0.099305,0.088355],
+      [-0.275088,0.089782,0.096344],
+      [0,0.089,0.097],
+      [0.275088,0.089782,0.096344],
+      [0.34748,0.099305,0.088355],
+      [0.358,0.126,0.06596]
+     ]
+    ],
+    "segments": 20
+   },
+   {
+    "type": "primitive",
+    "id": "grip",
+    "shape": "surface",
+    "position": [0,0,0],
+    "material": "rubber",
+    "controlGrid": [
+     [
+      [-0.358,0.135,-0.06596],
+      [-0.34748,0.108305,-0.088355],
+      [-0.275088,0.098782,-0.096344],
+      [0,0.098,-0.097],
+      [0.275088,0.098782,-0.096344],
+      [0.34748,0.108305,-0.088355],
+      [0.358,0.135,-0.06596]
+     ],
+     [
+      [-0.405,0.13,0],
+      [-0.3564,0.103305,0],
+      [-0.2754,0.093782,0],
+      [0,0.093,0],
+      [0.2754,0.093782,0],
+      [0.3564,0.103305,0],
+      [0.405,0.13,0]
+     ],
+     [
+      [-0.358,0.135,0.06596],
+      [-0.34748,0.108305,0.088355],
+      [-0.275088,0.098782,0.096344],
+      [0,0.098,0.097],
+      [0.275088,0.098782,0.096344],
+      [0.34748,0.108305,0.088355],
+      [0.358,0.135,0.06596]
+     ]
+    ],
+    "segments": 20
+   },
+   {
+    "type": "primitive",
+    "id": "truck_-1",
+    "shape": "box",
+    "position": [-0.27,0.066,0],
+    "material": "metal",
+    "dimensions": [0.069,0.036,0.062],
+    "bevel": 0.009
+   },
+   {
+    "type": "primitive",
+    "id": "axle_-1",
+    "shape": "cylinder",
+    "position": [-0.27,0.029,0],
+    "material": "metal",
+    "radius": 0.011,
+    "height": 0.19,
+    "rotation": [1.570796,0,0],
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "wheel_-1_-1",
+    "shape": "cylinder",
+    "position": [-0.27,0.029,-0.071],
+    "material": "ivory",
+    "radius": 0.029,
+    "height": 0.035,
+    "rotation": [1.570796,0,0],
+    "segments": 32
+   },
+   {
+    "type": "primitive",
+    "id": "bearing_-1_-1",
+    "shape": "cylinder",
+    "position": [-0.27,0.029,-0.089],
+    "material": "iron",
+    "radius": 0.015,
+    "height": 0.004,
+    "rotation": [1.570796,0,0],
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "bolt_-1_-1",
+    "shape": "cylinder",
+    "position": [-0.27,0.094,-0.026],
+    "material": "metal",
+    "radius": 0.004,
+    "height": 0.006,
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "wheel_-1_1",
+    "shape": "cylinder",
+    "position": [-0.27,0.029,0.071],
+    "material": "ivory",
+    "radius": 0.029,
+    "height": 0.035,
+    "rotation": [1.570796,0,0],
+    "segments": 32
+   },
+   {
+    "type": "primitive",
+    "id": "bearing_-1_1",
+    "shape": "cylinder",
+    "position": [-0.27,0.029,0.089],
+    "material": "iron",
+    "radius": 0.015,
+    "height": 0.004,
+    "rotation": [1.570796,0,0],
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "bolt_-1_1",
+    "shape": "cylinder",
+    "position": [-0.27,0.094,0.026],
+    "material": "metal",
+    "radius": 0.004,
+    "height": 0.006,
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "truck_1",
+    "shape": "box",
+    "position": [0.27,0.066,0],
+    "material": "metal",
+    "dimensions": [0.069,0.036,0.062],
+    "bevel": 0.009
+   },
+   {
+    "type": "primitive",
+    "id": "axle_1",
+    "shape": "cylinder",
+    "position": [0.27,0.029,0],
+    "material": "metal",
+    "radius": 0.011,
+    "height": 0.19,
+    "rotation": [1.570796,0,0],
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "wheel_1_-1",
+    "shape": "cylinder",
+    "position": [0.27,0.029,-0.071],
+    "material": "ivory",
+    "radius": 0.029,
+    "height": 0.035,
+    "rotation": [1.570796,0,0],
+    "segments": 32
+   },
+   {
+    "type": "primitive",
+    "id": "bearing_1_-1",
+    "shape": "cylinder",
+    "position": [0.27,0.029,-0.089],
+    "material": "iron",
+    "radius": 0.015,
+    "height": 0.004,
+    "rotation": [1.570796,0,0],
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "bolt_1_-1",
+    "shape": "cylinder",
+    "position": [0.27,0.094,-0.026],
+    "material": "metal",
+    "radius": 0.004,
+    "height": 0.006,
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "wheel_1_1",
+    "shape": "cylinder",
+    "position": [0.27,0.029,0.071],
+    "material": "ivory",
+    "radius": 0.029,
+    "height": 0.035,
+    "rotation": [1.570796,0,0],
+    "segments": 32
+   },
+   {
+    "type": "primitive",
+    "id": "bearing_1_1",
+    "shape": "cylinder",
+    "position": [0.27,0.029,0.089],
+    "material": "iron",
+    "radius": 0.015,
+    "height": 0.004,
+    "rotation": [1.570796,0,0],
+    "segments": 24
+   },
+   {
+    "type": "primitive",
+    "id": "bolt_1_1",
+    "shape": "cylinder",
+    "position": [0.27,0.094,0.026],
+    "material": "metal",
+    "radius": 0.004,
+    "height": 0.006,
+    "segments": 24
+   }
+  ]
+ },
+ "materials": {
+  "metal": {
+   "baseColor": [0.625,0.632,0.64],
+   "roughness": 0.31,
+   "metallic": 0.82,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfacePattern": "brushed",
+   "surfaceFamily": "metal"
+  },
+  "rubber": {
+   "baseColor": [0.082,0.089,0.096],
+   "roughness": 0.87,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  },
+  "teak": {
+   "baseColor": [0.6,0.401,0.246],
+   "roughness": 0.49,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "wood"
+  },
+  "ivory": {
+   "baseColor": [0.874,0.861,0.811],
+   "roughness": 0.4,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  },
+  "iron": {
+   "baseColor": [0.226,0.261,0.245],
+   "roughness": 0.34,
+   "metallic": 0.43,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  }
+ },
+ "behaviors": {}
+}

@@ -1,0 +1,25 @@
+{
+ "meta": {"version":"1.0","type":"asset","name":"乳白球罩台灯"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"stone_base","shape":"cylinder","height":0.039,"segments":48,"position":[0,0.0195,0],"material":"black_stone","radiusBottom":0.112,"radiusTop":0.106},
+   {"type":"primitive","id":"foot_ring","shape":"cylinder","height":0.015,"segments":48,"position":[0,0.043,0],"material":"brass","radiusBottom":0.087,"radiusTop":0.077},
+   {"type":"primitive","id":"stem","shape":"cylinder","height":0.228,"segments":32,"position":[0,0.16,0],"material":"brass","radiusBottom":0.015,"radiusTop":0.012},
+   {"type":"primitive","id":"socket","shape":"cylinder","height":0.049,"segments":48,"position":[0,0.292,0],"material":"brass","radiusBottom":0.052,"radiusTop":0.061},
+   {"type":"primitive","id":"opal_globe","shape":"sphere","radius":0.124,"segments":40,"position":[0,0.423,0],"material":"opal","lightSource":{"lightType":"point","color":[1,0.81,0.6],"intensity":8,"distance":2.8,"offset":[0,-0.142,0]}},
+   {"type":"primitive","id":"switch","shape":"cylinder","height":0.011,"segments":20,"position":[0.069,0.044,0.035],"material":"brass","radius":0.011},
+   {"type":"solid","id":"skirt","kind":"revolve","position":[0,0.011,0],"section":{"outer":[[0.107,-0.003],[0.111,-0.003],[0.111,0.003],[0.107,0.003]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"brass"},
+   {"type":"primitive","id":"neck","shape":"cylinder","material":"dark","position":[0,0.27,0],"radius":0.018,"height":0.018,"segments":32},
+   {"type":"primitive","id":"dimmer","shape":"cylinder","material":"dark","position":[0.069,0.053,0.035],"radius":0.011,"height":0.012,"segments":32},
+   {"type":"primitive","id":"dimmer_index","shape":"box","material":"brass","position":[0.069,0.059,0.04],"dimensions":[0.002,0.0015,0.008]},
+   {"type":"solid","id":"collar","kind":"revolve","position":[0,0.078,0],"section":{"outer":[[0.013,-0.0255],[0.019,-0.0255],[0.019,0.0255],[0.013,0.0255]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"brass"}
+  ]
+ },
+ "materials": {
+  "black_stone": {"baseColor":[0.118,0.125,0.12],"surfaceFamily":"mineral","surfacePattern":"quartz","roughness":0.41,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "brass": {"baseColor":[0.58,0.33,0.1],"surfaceFamily":"metal","surfacePattern":"brushed","roughness":0.31,"metallic":0.81,"albedo":1,"lightingCondition":"D65_noon"},
+  "opal": {"baseColor":[0.93,0.84,0.66],"roughness":0.34,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","emissive":[0.48,0.29,0.13],"emissiveIntensity":0.34},
+  "dark": {"baseColor":[0.037,0.041,0.043],"roughness":0.44,"metallic":0.46,"albedo":1,"lightingCondition":"D65_noon"}
+ },
+ "behaviors": {}
+}

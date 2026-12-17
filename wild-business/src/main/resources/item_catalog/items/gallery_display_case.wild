@@ -1,0 +1,737 @@
+{
+ "meta": {
+  "version": "1.1",
+  "type": "asset",
+  "name": "青铜玻璃展柜"
+ },
+ "geometry": {
+  "elements": [
+   {
+    "type": "primitive",
+    "id": "plinth",
+    "shape": "box",
+    "position": [
+     0,
+     0.043,
+     0
+    ],
+    "dimensions": [
+     0.717,
+     0.086,
+     0.592
+    ],
+    "material": "dark",
+    "bevel": 0.018
+   },
+   {
+    "type": "primitive",
+    "id": "limestone_base",
+    "shape": "box",
+    "position": [
+     0,
+     0.416,
+     0
+    ],
+    "dimensions": [
+     0.785,
+     0.66,
+     0.652
+    ],
+    "material": "limestone",
+    "bevel": 0.022
+   },
+   {
+    "type": "primitive",
+    "id": "bronze_glass_bed",
+    "shape": "box",
+    "position": [
+     0,
+     0.763,
+     0
+    ],
+    "dimensions": [
+     0.796,
+     0.039,
+     0.661
+    ],
+    "material": "bronze",
+    "bevel": 0.008
+   },
+   {
+    "type": "primitive",
+    "id": "display_deck",
+    "shape": "box",
+    "position": [
+     0,
+     0.789,
+     0
+    ],
+    "dimensions": [
+     0.704,
+     0.023,
+     0.566
+    ],
+    "material": "linen",
+    "bevel": 0.009
+   },
+   {
+    "type": "primitive",
+    "id": "jamb_-0.375_-0.302",
+    "shape": "box",
+    "position": [
+     -0.375,
+     1.087,
+     -0.302
+    ],
+    "dimensions": [
+     0.029,
+     0.61,
+     0.029
+    ],
+    "material": "bronze",
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "jamb_-0.375_0.302",
+    "shape": "box",
+    "position": [
+     -0.375,
+     1.087,
+     0.302
+    ],
+    "dimensions": [
+     0.029,
+     0.61,
+     0.029
+    ],
+    "material": "bronze",
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "jamb_0.375_-0.302",
+    "shape": "box",
+    "position": [
+     0.375,
+     1.087,
+     -0.302
+    ],
+    "dimensions": [
+     0.029,
+     0.61,
+     0.029
+    ],
+    "material": "bronze",
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "jamb_0.375_0.302",
+    "shape": "box",
+    "position": [
+     0.375,
+     1.087,
+     0.302
+    ],
+    "dimensions": [
+     0.029,
+     0.61,
+     0.029
+    ],
+    "material": "bronze",
+    "bevel": 0.004
+   },
+   {
+    "type": "primitive",
+    "id": "glazed_front_-1",
+    "shape": "box",
+    "position": [
+     0,
+     1.089,
+     -0.302
+    ],
+    "dimensions": [
+     0.721,
+     0.59,
+     0.011
+    ],
+    "material": "glass",
+    "bevel": 0.002
+   },
+   {
+    "type": "primitive",
+    "id": "glazed_side_-1",
+    "shape": "box",
+    "position": [
+     -0.375,
+     1.089,
+     0
+    ],
+    "dimensions": [
+     0.011,
+     0.59,
+     0.573
+    ],
+    "material": "glass",
+    "bevel": 0.002
+   },
+   {
+    "type": "primitive",
+    "id": "cap_long_-1",
+    "shape": "box",
+    "position": [
+     0,
+     1.396,
+     -0.302
+    ],
+    "dimensions": [
+     0.78,
+     0.03,
+     0.031
+    ],
+    "material": "bronze",
+    "bevel": 0.005
+   },
+   {
+    "type": "primitive",
+    "id": "cap_short_-1",
+    "shape": "box",
+    "position": [
+     -0.375,
+     1.396,
+     0
+    ],
+    "dimensions": [
+     0.031,
+     0.03,
+     0.575
+    ],
+    "material": "bronze",
+    "bevel": 0.005
+   },
+   {
+    "type": "primitive",
+    "id": "glazed_front_1",
+    "shape": "box",
+    "position": [
+     0,
+     1.089,
+     0.302
+    ],
+    "dimensions": [
+     0.721,
+     0.59,
+     0.011
+    ],
+    "material": "glass",
+    "bevel": 0.002
+   },
+   {
+    "type": "primitive",
+    "id": "glazed_side_1",
+    "shape": "box",
+    "position": [
+     0.375,
+     1.089,
+     0
+    ],
+    "dimensions": [
+     0.011,
+     0.59,
+     0.573
+    ],
+    "material": "glass",
+    "bevel": 0.002
+   },
+   {
+    "type": "primitive",
+    "id": "cap_long_1",
+    "shape": "box",
+    "position": [
+     0,
+     1.396,
+     0.302
+    ],
+    "dimensions": [
+     0.78,
+     0.03,
+     0.031
+    ],
+    "material": "bronze",
+    "bevel": 0.005
+   },
+   {
+    "type": "primitive",
+    "id": "cap_short_1",
+    "shape": "box",
+    "position": [
+     0.375,
+     1.396,
+     0
+    ],
+    "dimensions": [
+     0.031,
+     0.03,
+     0.575
+    ],
+    "material": "bronze",
+    "bevel": 0.005
+   },
+   {
+    "type": "primitive",
+    "id": "glazed_top",
+    "shape": "box",
+    "position": [
+     0,
+     1.394,
+     0
+    ],
+    "dimensions": [
+     0.721,
+     0.012,
+     0.574
+    ],
+    "material": "glass",
+    "bevel": 0.002
+   },
+   {
+    "type": "primitive",
+    "id": "specimen_stand",
+    "shape": "cylinder",
+    "position": [
+     0.092,
+     0.827,
+     0.037
+    ],
+    "radius": 0.137,
+    "height": 0.057,
+    "segments": 32,
+    "material": "dark"
+   },
+   {
+    "type": "solid",
+    "id": "ceramic_vase",
+    "kind": "revolve",
+    "position": [
+     0.092,
+     0.856,
+     0.037
+    ],
+    "section": {
+     "outer": [
+      [
+       0.009,
+       0
+      ],
+      [
+       0.083,
+       0
+      ],
+      [
+       0.126,
+       0.062
+      ],
+      [
+       0.113,
+       0.143
+      ],
+      [
+       0.071,
+       0.204
+      ],
+      [
+       0.074,
+       0.239
+      ],
+      [
+       0.052,
+       0.239
+      ],
+      [
+       0.048,
+       0.205
+      ],
+      [
+       0.086,
+       0.135
+      ],
+      [
+       0.103,
+       0.065
+      ],
+      [
+       0.067,
+       0.024
+      ],
+      [
+       0.009,
+       0.023
+      ]
+     ]
+    },
+    "angle": 6.283185307179586,
+    "segments": 56,
+    "smoothAngle": 0.5,
+    "material": "jade"
+   },
+   {
+    "type": "primitive",
+    "id": "caption_card",
+    "shape": "box",
+    "position": [
+     -0.187,
+     0.84,
+     0.139
+    ],
+    "dimensions": [
+     0.14,
+     0.08,
+     0.018
+    ],
+    "material": "paper",
+    "bevel": 0.004,
+    "rotation": [
+     -0.29,
+     0,
+     0
+    ],
+    "label": {
+     "text": "青瓷",
+     "fontFamily": "serif",
+     "color": [
+      0.15,
+      0.18,
+      0.16
+     ]
+    }
+   },
+   {
+    "type": "primitive",
+    "id": "toe_inlay",
+    "shape": "box",
+    "position": [
+     0,
+     0.076,
+     0
+    ],
+    "dimensions": [
+     0.741,
+     0.023,
+     0.61
+    ],
+    "bevel": 0.004,
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "card_stand",
+    "shape": "box",
+    "position": [
+     -0.187,
+     0.805,
+     0.14
+    ],
+    "dimensions": [
+     0.143,
+     0.017,
+     0.064
+    ],
+    "bevel": 0.004,
+    "material": "bronze"
+   },
+   {
+    "type": "primitive",
+    "id": "plinth_cap",
+    "shape": "cylinder",
+    "position": [
+     0.092,
+     0.853,
+     0.037
+    ],
+    "height": 0.008,
+    "segments": 40,
+    "radius": 0.14,
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "hinge_-1",
+    "shape": "box",
+    "position": [
+     -0.353,
+     0.874,
+     0.307
+    ],
+    "dimensions": [
+     0.044,
+     0.052,
+     0.019
+    ],
+    "bevel": 0.004,
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "rail_-1",
+    "shape": "box",
+    "position": [
+     -0.351,
+     1.362,
+     0
+    ],
+    "dimensions": [
+     0.024,
+     0.041,
+     0.561
+    ],
+    "bevel": 0.004,
+    "material": "bronze"
+   },
+   {
+    "type": "primitive",
+    "id": "hinge_1",
+    "shape": "box",
+    "position": [
+     -0.353,
+     1.294,
+     0.307
+    ],
+    "dimensions": [
+     0.044,
+     0.052,
+     0.019
+    ],
+    "bevel": 0.004,
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "rail_1",
+    "shape": "box",
+    "position": [
+     0.351,
+     1.362,
+     0
+    ],
+    "dimensions": [
+     0.024,
+     0.041,
+     0.561
+    ],
+    "bevel": 0.004,
+    "material": "bronze"
+   },
+   {
+    "type": "primitive",
+    "id": "lock",
+    "shape": "cylinder",
+    "position": [
+     0.317,
+     1.07,
+     0.311
+    ],
+    "height": 0.014,
+    "segments": 24,
+    "radius": 0.017,
+    "rotation": [
+     1.570796,
+     0,
+     0
+    ],
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "slot",
+    "shape": "box",
+    "position": [
+     0.317,
+     1.07,
+     0.318
+    ],
+    "dimensions": [
+     0.004,
+     0.017,
+     0.002
+    ],
+    "bevel": 0.0009,
+    "material": "black"
+   },
+   {
+    "type": "solid",
+    "id": "vase_lip",
+    "kind": "revolve",
+    "section": {
+     "outer": [
+      [
+       0.071,
+       0
+      ],
+      [
+       0.069828,
+       0.002828
+      ],
+      [
+       0.067,
+       0.004
+      ],
+      [
+       0.064172,
+       0.002828
+      ],
+      [
+       0.063,
+       0
+      ],
+      [
+       0.064172,
+       -0.002828
+      ],
+      [
+       0.067,
+       -0.004
+      ],
+      [
+       0.069828,
+       -0.002828
+      ]
+     ]
+    },
+    "angle": 6.283185307179586,
+    "segments": 40,
+    "smoothAngle": 0.54,
+    "position": [
+     0.092,
+     1.095,
+     0.037
+    ],
+    "material": "brass"
+   }
+  ]
+ },
+ "materials": {
+  "dark": {
+   "baseColor": [
+    0.071,
+    0.081,
+    0.08
+   ],
+   "roughness": 0.48,
+   "metallic": 0.49,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "metal",
+   "surfacePattern": "brushed"
+  },
+  "limestone": {
+   "baseColor": [
+    0.827,
+    0.765,
+    0.667
+   ],
+   "roughness": 0.49,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "mineral",
+   "surfacePattern": "travertine",
+   "uvScale": [
+    0.5,
+    0.5
+   ]
+  },
+  "bronze": {
+   "baseColor": [
+    0.643,
+    0.427,
+    0.243
+   ],
+   "roughness": 0.35,
+   "metallic": 0.7,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "metal",
+   "surfacePattern": "brushed",
+   "anisotropy": 0.22
+  },
+  "linen": {
+   "baseColor": [
+    0.701,
+    0.599,
+    0.453
+   ],
+   "roughness": 0.8,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "materialClass": "fabric",
+   "surfaceFamily": "neutral",
+   "surfacePattern": "linen",
+   "sheen": 0.69
+  },
+  "glass": {
+   "baseColor": [
+    0.824,
+    0.91,
+    0.922
+   ],
+   "roughness": 0.07,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "materialClass": "glass",
+   "transmission": 0.94,
+   "ior": 1.52,
+   "thickness": 0.011
+  },
+  "jade": {
+   "baseColor": [
+    0.215,
+    0.437,
+    0.367
+   ],
+   "roughness": 0.35,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "clearcoat": 0.25
+  },
+  "paper": {
+   "baseColor": [
+    0.837,
+    0.76,
+    0.596
+   ],
+   "roughness": 0.94,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  },
+  "brass": {
+   "baseColor": [
+    0.839,
+    0.647,
+    0.365
+   ],
+   "roughness": 0.35,
+   "metallic": 0.7,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "metal",
+   "surfacePattern": "brushed",
+   "anisotropy": 0.22
+  },
+  "black": {
+   "baseColor": [
+    0.161,
+    0.153,
+    0.145
+   ],
+   "roughness": 0.58,
+   "metallic": 0.32,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  }
+ }
+}

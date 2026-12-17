@@ -1,0 +1,33 @@
+{
+ "meta": {"version":"1.1","type":"asset","name":"三联乳白球吊灯"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"ceiling_canopy","shape":"cylinder","position":[0,0.744,0],"radius":0.207,"height":0.051,"segments":32,"material":"bronze"},
+   {"type":"primitive","id":"cord_0","shape":"cylinder","position":[-0.12,0.5435,0.071],"radius":0.007,"height":0.357,"segments":32,"material":"dark","rotation":[0,0,3.141593]},
+   {"type":"primitive","id":"socket_0","shape":"cylinder","position":[-0.12,0.365,0.071],"radius":0.03277,"height":0.044,"segments":32,"material":"brass"},
+   {"type":"primitive","id":"opal_globe_0","shape":"sphere","position":[-0.12,0.255,0.071],"radius":0.113,"scale":[1,1,1],"segments":36,"heightSegments":22,"material":"opal","lightSource":{"lightType":"point","color":[1,0.81,0.6],"intensity":13,"distance":3.7,"offset":[0,-0.133,0]}},
+   {"type":"primitive","id":"cord_1","shape":"cylinder","position":[0.127,0.577,0.036],"radius":0.007,"height":0.29,"segments":32,"material":"dark","rotation":[0,0,3.141593]},
+   {"type":"primitive","id":"socket_1","shape":"cylinder","position":[0.127,0.432,0.036],"radius":0.029,"height":0.044,"segments":32,"material":"brass"},
+   {"type":"primitive","id":"opal_globe_1","shape":"sphere","position":[0.127,0.335,0.036],"radius":0.1,"scale":[1,1,1],"segments":36,"heightSegments":22,"material":"opal","lightSource":{"lightType":"point","color":[1,0.81,0.6],"intensity":13,"distance":3.7,"offset":[0,-0.12,0]}},
+   {"type":"primitive","id":"cord_2","shape":"cylinder","position":[-0.015,0.6255,-0.119],"radius":0.007,"height":0.193,"segments":32,"material":"dark","rotation":[0,0,3.141593]},
+   {"type":"primitive","id":"socket_2","shape":"cylinder","position":[-0.015,0.529,-0.119],"radius":0.0261,"height":0.044,"segments":32,"material":"brass"},
+   {"type":"primitive","id":"opal_globe_2","shape":"sphere","position":[-0.015,0.442,-0.119],"radius":0.09,"scale":[1,1,1],"segments":36,"heightSegments":22,"material":"opal","lightSource":{"lightType":"point","color":[1,0.81,0.6],"intensity":13,"distance":3.7,"offset":[0,-0.11,0]}},
+   {"type":"solid","id":"canopy_inlay","kind":"revolve","position":[0,0.72,0],"section":{"outer":[[0.181,-0.0025],[0.19,-0.0025],[0.19,0.0025],[0.181,0.0025]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"dark"},
+   {"type":"primitive","id":"grip_0","shape":"cylinder","material":"brass","position":[-0.12,0.716,0.071],"radius":0.014,"height":0.024,"segments":32},
+   {"type":"primitive","id":"collar_0","shape":"cylinder","material":"dark","position":[-0.12,0.39,0.071],"radius":0.014,"height":0.015,"segments":32},
+   {"type":"solid","id":"shade_lip_0","kind":"revolve","position":[-0.12,0.353,0.071],"section":{"outer":[[0.02977,-0.0045],[0.03577,-0.0045],[0.03577,0.0045],[0.02977,0.0045]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"bronze"},
+   {"type":"primitive","id":"grip_1","shape":"cylinder","material":"brass","position":[0.127,0.716,0.036],"radius":0.014,"height":0.024,"segments":32},
+   {"type":"primitive","id":"collar_1","shape":"cylinder","material":"dark","position":[0.127,0.457,0.036],"radius":0.014,"height":0.015,"segments":32},
+   {"type":"solid","id":"shade_lip_1","kind":"revolve","position":[0.127,0.42,0.036],"section":{"outer":[[0.026,-0.0045],[0.032,-0.0045],[0.032,0.0045],[0.026,0.0045]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"bronze"},
+   {"type":"primitive","id":"grip_2","shape":"cylinder","material":"brass","position":[-0.015,0.716,-0.119],"radius":0.014,"height":0.024,"segments":32},
+   {"type":"primitive","id":"collar_2","shape":"cylinder","material":"dark","position":[-0.015,0.554,-0.119],"radius":0.014,"height":0.015,"segments":32},
+   {"type":"solid","id":"shade_lip_2","kind":"revolve","position":[-0.015,0.517,-0.119],"section":{"outer":[[0.0231,-0.0045],[0.0291,-0.0045],[0.0291,0.0045],[0.0231,0.0045]]},"angle":6.283185307179586,"segments":48,"smoothAngle":0.57,"material":"bronze"}
+  ]
+ },
+ "materials": {
+  "bronze": {"baseColor":[0.491,0.29,0.137],"roughness":0.32,"metallic":0.67,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed"},
+  "dark": {"baseColor":[0.071,0.081,0.08],"roughness":0.48,"metallic":0.49,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed"},
+  "brass": {"baseColor":[0.68,0.435,0.204],"roughness":0.31,"metallic":0.7,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed"},
+  "opal": {"baseColor":[0.953,0.925,0.862],"roughness":0.26,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","emissive":[1,0.832,0.604],"emissiveIntensity":0.32,"clearcoat":0.21}
+ }
+}

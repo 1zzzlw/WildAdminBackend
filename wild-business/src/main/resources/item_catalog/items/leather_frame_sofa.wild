@@ -1,0 +1,784 @@
+{
+ "meta": {
+  "version": "1.0",
+  "type": "asset",
+  "name": "木框皮面沙发"
+ },
+ "geometry": {
+  "elements": [
+   {
+    "type": "primitive",
+    "id": "deck",
+    "shape": "box",
+    "dimensions": [
+     1.78,
+     0.068,
+     0.745
+    ],
+    "position": [
+     0,
+     0.291,
+     0.022
+    ],
+    "material": "walnut_frame",
+    "bevel": 0.012
+   },
+   {
+    "type": "primitive",
+    "id": "back_crossrail",
+    "shape": "box",
+    "dimensions": [
+     1.8,
+     0.094,
+     0.059
+    ],
+    "position": [
+     0,
+     0.629,
+     -0.319
+    ],
+    "material": "walnut_frame",
+    "bevel": 0.012
+   },
+   {
+    "type": "primitive",
+    "id": "leg_0_front",
+    "shape": "box",
+    "dimensions": [
+     0.063,
+     0.57,
+     0.063
+    ],
+    "position": [
+     -0.883,
+     0.285,
+     0.317
+    ],
+    "material": "walnut_frame",
+    "bevel": 0.008
+   },
+   {
+    "type": "primitive",
+    "id": "leg_0_rear",
+    "shape": "box",
+    "dimensions": [
+     0.063,
+     0.57,
+     0.063
+    ],
+    "position": [
+     -0.883,
+     0.285,
+     -0.327
+    ],
+    "material": "walnut_frame",
+    "bevel": 0.008
+   },
+   {
+    "type": "primitive",
+    "id": "arm_0",
+    "shape": "box",
+    "dimensions": [
+     0.106,
+     0.062,
+     0.792
+    ],
+    "position": [
+     -0.883,
+     0.572,
+     0
+    ],
+    "material": "walnut_frame",
+    "bevel": 0.023
+   },
+   {
+    "type": "primitive",
+    "id": "seat_seam_0",
+    "shape": "box",
+    "position": [
+     -0.416,
+     0.332,
+     0.052
+    ],
+    "dimensions": [
+     0.818,
+     0.025,
+     0.65
+    ],
+    "bevel": 0.01,
+    "material": "welt"
+   },
+   {
+    "type": "primitive",
+    "id": "seat_0",
+    "shape": "box",
+    "dimensions": [
+     0.818,
+     0.142,
+     0.65
+    ],
+    "position": [
+     -0.416,
+     0.406,
+     0.052
+    ],
+    "material": "saddle",
+    "bevel": 0.045
+   },
+   {
+    "type": "primitive",
+    "id": "back_0",
+    "shape": "box",
+    "dimensions": [
+     0.818,
+     0.412,
+     0.155
+    ],
+    "position": [
+     -0.416,
+     0.601,
+     -0.246
+    ],
+    "material": "saddle",
+    "rotation": [
+     -0.16,
+     0,
+     0
+    ],
+    "bevel": 0.065
+   },
+   {
+    "type": "primitive",
+    "id": "leg_1_front",
+    "shape": "box",
+    "dimensions": [
+     0.063,
+     0.57,
+     0.063
+    ],
+    "position": [
+     0.883,
+     0.285,
+     0.317
+    ],
+    "material": "walnut_frame",
+    "bevel": 0.008
+   },
+   {
+    "type": "primitive",
+    "id": "leg_1_rear",
+    "shape": "box",
+    "dimensions": [
+     0.063,
+     0.57,
+     0.063
+    ],
+    "position": [
+     0.883,
+     0.285,
+     -0.327
+    ],
+    "material": "walnut_frame",
+    "bevel": 0.008
+   },
+   {
+    "type": "primitive",
+    "id": "arm_1",
+    "shape": "box",
+    "dimensions": [
+     0.106,
+     0.062,
+     0.792
+    ],
+    "position": [
+     0.883,
+     0.572,
+     0
+    ],
+    "material": "walnut_frame",
+    "bevel": 0.023
+   },
+   {
+    "type": "primitive",
+    "id": "seat_seam_1",
+    "shape": "box",
+    "position": [
+     0.416,
+     0.332,
+     0.052
+    ],
+    "dimensions": [
+     0.818,
+     0.025,
+     0.65
+    ],
+    "bevel": 0.01,
+    "material": "welt"
+   },
+   {
+    "type": "primitive",
+    "id": "seat_1",
+    "shape": "box",
+    "dimensions": [
+     0.818,
+     0.142,
+     0.65
+    ],
+    "position": [
+     0.416,
+     0.406,
+     0.052
+    ],
+    "material": "saddle",
+    "bevel": 0.045
+   },
+   {
+    "type": "primitive",
+    "id": "back_1",
+    "shape": "box",
+    "dimensions": [
+     0.818,
+     0.412,
+     0.155
+    ],
+    "position": [
+     0.416,
+     0.601,
+     -0.246
+    ],
+    "material": "saddle",
+    "rotation": [
+     -0.16,
+     0,
+     0
+    ],
+    "bevel": 0.065
+   },
+   {
+    "type": "primitive",
+    "id": "seat_piping_0",
+    "shape": "profile_sweep",
+    "path": [
+     [
+      0.4085,
+      0,
+      0.2795
+     ],
+     [
+      0.405075,
+      0,
+      0.296721
+     ],
+     [
+      0.39532,
+      0,
+      0.31132
+     ],
+     [
+      0.380721,
+      0,
+      0.321075
+     ],
+     [
+      0.3635,
+      0,
+      0.3245
+     ],
+     [
+      -0.3635,
+      0,
+      0.3245
+     ],
+     [
+      -0.380721,
+      0,
+      0.321075
+     ],
+     [
+      -0.39532,
+      0,
+      0.31132
+     ],
+     [
+      -0.405075,
+      0,
+      0.296721
+     ],
+     [
+      -0.4085,
+      0,
+      0.2795
+     ],
+     [
+      -0.4085,
+      0,
+      -0.2795
+     ],
+     [
+      -0.405075,
+      0,
+      -0.296721
+     ],
+     [
+      -0.39532,
+      0,
+      -0.31132
+     ],
+     [
+      -0.380721,
+      0,
+      -0.321075
+     ],
+     [
+      -0.3635,
+      0,
+      -0.3245
+     ],
+     [
+      0.3635,
+      0,
+      -0.3245
+     ],
+     [
+      0.380721,
+      0,
+      -0.321075
+     ],
+     [
+      0.39532,
+      0,
+      -0.31132
+     ],
+     [
+      0.405075,
+      0,
+      -0.296721
+     ],
+     [
+      0.4085,
+      0,
+      -0.2795
+     ],
+     [
+      0.4085,
+      0,
+      0.2795
+     ]
+    ],
+    "radius": 0.0037,
+    "segments": 6,
+    "position": [
+     -0.416,
+     0.431,
+     0.052
+    ],
+    "material": "thread"
+   },
+   {
+    "type": "primitive",
+    "id": "leather_arm_0",
+    "shape": "box",
+    "position": [
+     -0.883,
+     0.61,
+     0
+    ],
+    "dimensions": [
+     0.099,
+     0.04,
+     0.515
+    ],
+    "bevel": 0.016,
+    "material": "saddle"
+   },
+   {
+    "type": "primitive",
+    "id": "peg_0_-1",
+    "shape": "cylinder",
+    "position": [
+     -0.915,
+     0.513,
+     -0.319
+    ],
+    "height": 0.009,
+    "segments": 16,
+    "radius": 0.012,
+    "rotation": [
+     0,
+     0,
+     1.570796
+    ],
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "button_0_-1",
+    "shape": "cylinder",
+    "position": [
+     -0.579,
+     0.63,
+     -0.174
+    ],
+    "height": 0.013,
+    "segments": 16,
+    "radius": 0.014,
+    "rotation": [
+     1.410796,
+     0,
+     0
+    ],
+    "material": "welt"
+   },
+   {
+    "type": "primitive",
+    "id": "peg_0_1",
+    "shape": "cylinder",
+    "position": [
+     -0.915,
+     0.513,
+     0.319
+    ],
+    "height": 0.009,
+    "segments": 16,
+    "radius": 0.012,
+    "rotation": [
+     0,
+     0,
+     1.570796
+    ],
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "button_0_1",
+    "shape": "cylinder",
+    "position": [
+     -0.253,
+     0.63,
+     -0.174
+    ],
+    "height": 0.013,
+    "segments": 16,
+    "radius": 0.014,
+    "rotation": [
+     1.410796,
+     0,
+     0
+    ],
+    "material": "welt"
+   },
+   {
+    "type": "primitive",
+    "id": "rear_strut_0",
+    "shape": "box",
+    "position": [
+     -0.416,
+     0.459,
+     -0.32
+    ],
+    "dimensions": [
+     0.082,
+     0.332,
+     0.045
+    ],
+    "bevel": 0.008,
+    "material": "walnut_frame"
+   },
+   {
+    "type": "primitive",
+    "id": "seat_piping_1",
+    "shape": "profile_sweep",
+    "path": [
+     [
+      0.4085,
+      0,
+      0.2795
+     ],
+     [
+      0.405075,
+      0,
+      0.296721
+     ],
+     [
+      0.39532,
+      0,
+      0.31132
+     ],
+     [
+      0.380721,
+      0,
+      0.321075
+     ],
+     [
+      0.3635,
+      0,
+      0.3245
+     ],
+     [
+      -0.3635,
+      0,
+      0.3245
+     ],
+     [
+      -0.380721,
+      0,
+      0.321075
+     ],
+     [
+      -0.39532,
+      0,
+      0.31132
+     ],
+     [
+      -0.405075,
+      0,
+      0.296721
+     ],
+     [
+      -0.4085,
+      0,
+      0.2795
+     ],
+     [
+      -0.4085,
+      0,
+      -0.2795
+     ],
+     [
+      -0.405075,
+      0,
+      -0.296721
+     ],
+     [
+      -0.39532,
+      0,
+      -0.31132
+     ],
+     [
+      -0.380721,
+      0,
+      -0.321075
+     ],
+     [
+      -0.3635,
+      0,
+      -0.3245
+     ],
+     [
+      0.3635,
+      0,
+      -0.3245
+     ],
+     [
+      0.380721,
+      0,
+      -0.321075
+     ],
+     [
+      0.39532,
+      0,
+      -0.31132
+     ],
+     [
+      0.405075,
+      0,
+      -0.296721
+     ],
+     [
+      0.4085,
+      0,
+      -0.2795
+     ],
+     [
+      0.4085,
+      0,
+      0.2795
+     ]
+    ],
+    "radius": 0.0037,
+    "segments": 6,
+    "position": [
+     0.416,
+     0.431,
+     0.052
+    ],
+    "material": "thread"
+   },
+   {
+    "type": "primitive",
+    "id": "leather_arm_1",
+    "shape": "box",
+    "position": [
+     0.883,
+     0.61,
+     0
+    ],
+    "dimensions": [
+     0.099,
+     0.04,
+     0.515
+    ],
+    "bevel": 0.016,
+    "material": "saddle"
+   },
+   {
+    "type": "primitive",
+    "id": "peg_1_-1",
+    "shape": "cylinder",
+    "position": [
+     0.915,
+     0.513,
+     -0.319
+    ],
+    "height": 0.009,
+    "segments": 16,
+    "radius": 0.012,
+    "rotation": [
+     0,
+     0,
+     1.570796
+    ],
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "button_1_-1",
+    "shape": "cylinder",
+    "position": [
+     0.253,
+     0.63,
+     -0.174
+    ],
+    "height": 0.013,
+    "segments": 16,
+    "radius": 0.014,
+    "rotation": [
+     1.410796,
+     0,
+     0
+    ],
+    "material": "welt"
+   },
+   {
+    "type": "primitive",
+    "id": "peg_1_1",
+    "shape": "cylinder",
+    "position": [
+     0.915,
+     0.513,
+     0.319
+    ],
+    "height": 0.009,
+    "segments": 16,
+    "radius": 0.012,
+    "rotation": [
+     0,
+     0,
+     1.570796
+    ],
+    "material": "brass"
+   },
+   {
+    "type": "primitive",
+    "id": "button_1_1",
+    "shape": "cylinder",
+    "position": [
+     0.579,
+     0.63,
+     -0.174
+    ],
+    "height": 0.013,
+    "segments": 16,
+    "radius": 0.014,
+    "rotation": [
+     1.410796,
+     0,
+     0
+    ],
+    "material": "welt"
+   },
+   {
+    "type": "primitive",
+    "id": "rear_strut_1",
+    "shape": "box",
+    "position": [
+     0.416,
+     0.459,
+     -0.32
+    ],
+    "dimensions": [
+     0.082,
+     0.332,
+     0.045
+    ],
+    "bevel": 0.008,
+    "material": "walnut_frame"
+   }
+  ]
+ },
+ "materials": {
+  "walnut_frame": {
+   "baseColor": [
+    0.25,
+    0.12,
+    0.056
+   ],
+   "surfaceFamily": "wood",
+   "roughness": 0.43,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  },
+  "welt": {
+   "baseColor": [
+    0.439,
+    0.341,
+    0.263
+   ],
+   "roughness": 0.7,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  },
+  "saddle": {
+   "baseColor": [
+    0.667,
+    0.365,
+    0.212
+   ],
+   "roughness": 0.54,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "materialClass": "clearcoat",
+   "clearcoat": 0.23,
+   "clearcoatRoughness": 0.42
+  },
+  "thread": {
+   "baseColor": [
+    0.827,
+    0.741,
+    0.635
+   ],
+   "roughness": 0.7,
+   "metallic": 0,
+   "albedo": 1,
+   "lightingCondition": "D65_noon"
+  },
+  "brass": {
+   "baseColor": [
+    0.839,
+    0.647,
+    0.365
+   ],
+   "roughness": 0.35,
+   "metallic": 0.7,
+   "albedo": 1,
+   "lightingCondition": "D65_noon",
+   "surfaceFamily": "metal",
+   "surfacePattern": "brushed",
+   "anisotropy": 0.22
+  }
+ },
+ "behaviors": {}
+}

@@ -1,0 +1,4 @@
+2026-12-17T10:44:58.028+08:00  INFO 11040 --- [main] com.zzzlew.WildBusinessApplication       : Starting WildBusinessApplication using Java 21.0.8 with PID 11040 (E:\JavaProject\WildAdminBackend\wild-business\target\classes started by CodexSandboxOffline in E:\JavaProject\WildAdminBackend\wild-business)
+2026-12-17T10:44:58.029+08:00  INFO 11040 --- [main] com.zzzlew.WildBusinessApplication       : The following 1 profile is active: "dev"
+2026-12-17T10:44:58.267+08:00  INFO 11040 --- [main] o.s.cloud.context.scope.GenericScope     : BeanFactory id=e4f64c15-7f66-3128-acc1-54adfbb7e2f5
+2026-12-17T10:44:58.376+08:00  INFO 11040 --- [main] com.zzzlew.WildBusinessApplication       : Started WildBusinessApplication in 0.577 seconds (process running for 0.759)

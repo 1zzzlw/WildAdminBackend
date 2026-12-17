@@ -1,0 +1,41 @@
+{
+ "meta": {"version":"1.1","type":"asset","name":"落地音箱"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"cabinet","shape":"box","dimensions":[0.23,0.942,0.334],"bevel":0.009,"position":[0,0.499,-0.006],"material":"walnut"},
+   {"type":"primitive","id":"grille","shape":"box","dimensions":[0.212,0.926,0.014],"bevel":0.005,"position":[0,0.499,0.161],"material":"felt"},
+   {"type":"primitive","id":"spike_0","shape":"cylinder","radius":0.013,"height":0.028,"segments":32,"position":[-0.091,0.014,-0.135],"material":"black"},
+   {"type":"primitive","id":"spike_1","shape":"cylinder","radius":0.013,"height":0.028,"segments":32,"position":[-0.091,0.014,0.135],"material":"black"},
+   {"type":"primitive","id":"spike_2","shape":"cylinder","radius":0.013,"height":0.028,"segments":32,"position":[0.091,0.014,-0.135],"material":"black"},
+   {"type":"primitive","id":"spike_3","shape":"cylinder","radius":0.013,"height":0.028,"segments":32,"position":[0.091,0.014,0.135],"material":"black"},
+   {"type":"primitive","id":"woofer","shape":"cylinder","radius":0.094,"height":0.007,"segments":48,"position":[0,0.284,0.168],"rotation":[1.5707963,0,0],"material":"black"},
+   {"type":"solid","id":"woofer_trim","kind":"revolve","section":{"outer":[[0.08977,-0.002],[0.094,-0.002],[0.094,0.002],[0.08977,0.002]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.284,0.171],"rotation":[1.5707963,0,0],"material":"steel"},
+   {"type":"solid","id":"woofer_cone","kind":"revolve","section":{"outer":[[0.0005,0],[0.08648,0],[0.08554,0.004],[0.07238,0.006],[0.05828,0.004],[0.0376,0.0018],[0.0005,0.0018]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.284,0.172],"rotation":[1.5707963,0,0],"material":"slate"},
+   {"type":"primitive","id":"woofer_dome","shape":"sphere","radius":0.03008,"scale":[1,1,0.48],"segments":24,"heightSegments":14,"position":[0,0.284,0.173],"material":"rubber"},
+   {"type":"primitive","id":"bass","shape":"cylinder","radius":0.094,"height":0.007,"segments":48,"position":[0,0.513,0.168],"rotation":[1.5707963,0,0],"material":"black"},
+   {"type":"solid","id":"bass_trim","kind":"revolve","section":{"outer":[[0.08977,-0.002],[0.094,-0.002],[0.094,0.002],[0.08977,0.002]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.513,0.171],"rotation":[1.5707963,0,0],"material":"steel"},
+   {"type":"solid","id":"bass_cone","kind":"revolve","section":{"outer":[[0.0005,0],[0.08648,0],[0.08554,0.004],[0.07238,0.006],[0.05828,0.004],[0.0376,0.0018],[0.0005,0.0018]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.513,0.172],"rotation":[1.5707963,0,0],"material":"slate"},
+   {"type":"primitive","id":"bass_dome","shape":"sphere","radius":0.03008,"scale":[1,1,0.48],"segments":24,"heightSegments":14,"position":[0,0.513,0.173],"material":"rubber"},
+   {"type":"primitive","id":"mid","shape":"cylinder","radius":0.083,"height":0.007,"segments":48,"position":[0,0.713,0.168],"rotation":[1.5707963,0,0],"material":"black"},
+   {"type":"solid","id":"mid_trim","kind":"revolve","section":{"outer":[[0.079265,-0.002],[0.083,-0.002],[0.083,0.002],[0.079265,0.002]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.713,0.171],"rotation":[1.5707963,0,0],"material":"steel"},
+   {"type":"solid","id":"mid_cone","kind":"revolve","section":{"outer":[[0.0005,0],[0.07636,0],[0.07553,0.004],[0.06391,0.006],[0.05146,0.004],[0.0332,0.0018],[0.0005,0.0018]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.713,0.172],"rotation":[1.5707963,0,0],"material":"slate"},
+   {"type":"primitive","id":"mid_dome","shape":"sphere","radius":0.02656,"scale":[1,1,0.48],"segments":24,"heightSegments":14,"position":[0,0.713,0.173],"material":"rubber"},
+   {"type":"primitive","id":"tweeter","shape":"cylinder","radius":0.04,"height":0.007,"segments":48,"position":[0,0.874,0.168],"rotation":[1.5707963,0,0],"material":"black"},
+   {"type":"solid","id":"tweeter_trim","kind":"revolve","section":{"outer":[[0.0382,-0.002],[0.04,-0.002],[0.04,0.002],[0.0382,0.002]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.874,0.171],"rotation":[1.5707963,0,0],"material":"steel"},
+   {"type":"solid","id":"tweeter_cone","kind":"revolve","section":{"outer":[[0.0005,0],[0.0368,0],[0.0364,0.004],[0.0308,0.006],[0.0248,0.004],[0.016,0.0018],[0.0005,0.0018]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.874,0.172],"rotation":[1.5707963,0,0],"material":"slate"},
+   {"type":"primitive","id":"tweeter_dome","shape":"sphere","radius":0.0128,"scale":[1,1,0.48],"segments":24,"heightSegments":14,"position":[0,0.874,0.173],"material":"brass"},
+   {"type":"primitive","id":"port","shape":"cylinder","radius":0.047,"height":0.009,"segments":32,"position":[0,0.113,0.169],"rotation":[1.5707963,0,0],"material":"rubber"},
+   {"type":"solid","id":"port_rim","kind":"revolve","section":{"outer":[[0.043,-0.0025],[0.049,-0.0025],[0.049,0.0025],[0.043,0.0025]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.113,0.174],"rotation":[1.5707963,0,0],"material":"steel"}
+  ]
+ },
+ "materials": {
+  "walnut": {"baseColor":[0.4,0.247,0.157],"roughness":0.48,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks"},
+  "felt": {"baseColor":[0.157,0.157,0.165],"roughness":0.82,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfacePattern":"linen"},
+  "black": {"baseColor":[0.086,0.098,0.11],"roughness":0.35,"metallic":0.18,"albedo":1,"lightingCondition":"D65_noon"},
+  "steel": {"baseColor":[0.639,0.651,0.659],"roughness":0.31,"metallic":0.8,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.35},
+  "slate": {"baseColor":[0.188,0.212,0.231],"roughness":0.39,"metallic":0.32,"albedo":1,"lightingCondition":"D65_noon"},
+  "rubber": {"baseColor":[0.063,0.075,0.09],"roughness":0.84,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "brass": {"baseColor":[0.733,0.533,0.325],"roughness":0.29,"metallic":0.78,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.35}
+ },
+ "behaviors": {}
+}

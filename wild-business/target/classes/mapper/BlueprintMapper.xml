@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.zzzlew.mapper.BlueprintMapper">
+    <sql id="columns">
+        b.filename, b.session_id, b.category_id, b.name, b.elements_count, b.components_count,
+        b.locked, b.locked_at, b.created_at, b.updated_at
+    </sql>
+
+    <select id="listSummaries" resultType="com.zzzlew.domain.entity.Blueprint">
+        SELECT <include refid="columns"/> FROM blueprints b
+        <if test="publicOnly">WHERE b.owner_id IS NULL</if>
+        ORDER BY b.updated_at DESC, b.filename
+    </select>
+
+    <sql id="adminFilter">
+        FROM blueprints b
+        LEFT JOIN users u ON b.owner_id = u.id
+        LEFT JOIN building_categories c ON b.category_id = c.id
+        <where>
+            <if test="query != ''">
+                AND (strpos(b.name, #{query}) &gt; 0 OR strpos(b.filename, #{query}) &gt; 0
+                    OR strpos(u.username, #{query}) &gt; 0)
+            </if>
+            <if test="locked != null">AND b.locked = #{locked}</if>
+            <if test="categoryId != null">
+                <choose>
+                    <when test="categoryId == 0">AND b.category_id IS NULL</when>
+                    <otherwise>AND b.category_id = #{categoryId}</otherwise>
+                </choose>
+            </if>
+        </where>
+    </sql>
+
+    <select id="adminPage" resultType="map">
+        SELECT <include refid="columns"/>, b.owner_id, b.locked_by, u.username AS owner_name, c.name AS category_name
+        <include refid="adminFilter"/>
+        ORDER BY b.updated_at DESC, b.filename LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="adminCount" resultType="long">
+        SELECT COUNT(*) <include refid="adminFilter"/>
+    </select>
+</mapper>

@@ -1,0 +1,31 @@
+{
+ "meta": {"version":"1.1","type":"asset","name":"书架音箱"},
+ "geometry": {
+  "elements": [
+   {"type":"primitive","id":"cabinet","shape":"box","dimensions":[0.18,0.257,0.192],"bevel":0.009,"position":[0,0.1315,-0.006],"material":"oak"},
+   {"type":"primitive","id":"grille","shape":"box","dimensions":[0.162,0.241,0.014],"bevel":0.005,"position":[0,0.1315,0.09],"material":"felt"},
+   {"type":"primitive","id":"spike_0","shape":"cylinder","radius":0.013,"height":0.003,"segments":32,"position":[-0.066,0.0015,-0.064],"material":"black"},
+   {"type":"primitive","id":"spike_1","shape":"cylinder","radius":0.013,"height":0.003,"segments":32,"position":[-0.066,0.0015,0.064],"material":"black"},
+   {"type":"primitive","id":"spike_2","shape":"cylinder","radius":0.013,"height":0.003,"segments":32,"position":[0.066,0.0015,-0.064],"material":"black"},
+   {"type":"primitive","id":"spike_3","shape":"cylinder","radius":0.013,"height":0.003,"segments":32,"position":[0.066,0.0015,0.064],"material":"black"},
+   {"type":"primitive","id":"woofer","shape":"cylinder","radius":0.066,"height":0.007,"segments":48,"position":[0,0.092,0.097],"rotation":[1.5707963,0,0],"material":"black"},
+   {"type":"solid","id":"woofer_trim","kind":"revolve","section":{"outer":[[0.06303,-0.002],[0.066,-0.002],[0.066,0.002],[0.06303,0.002]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.092,0.1],"rotation":[1.5707963,0,0],"material":"steel"},
+   {"type":"solid","id":"woofer_cone","kind":"revolve","section":{"outer":[[0.0005,0],[0.06072,0],[0.06006,0.004],[0.05082,0.006],[0.04092,0.004],[0.0264,0.0018],[0.0005,0.0018]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.092,0.101],"rotation":[1.5707963,0,0],"material":"slate"},
+   {"type":"primitive","id":"woofer_dome","shape":"sphere","radius":0.02112,"scale":[1,1,0.48],"segments":24,"heightSegments":14,"position":[0,0.092,0.102],"material":"rubber"},
+   {"type":"primitive","id":"tweeter","shape":"cylinder","radius":0.03,"height":0.007,"segments":48,"position":[0,0.202,0.097],"rotation":[1.5707963,0,0],"material":"black"},
+   {"type":"solid","id":"tweeter_trim","kind":"revolve","section":{"outer":[[0.02865,-0.002],[0.03,-0.002],[0.03,0.002],[0.02865,0.002]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.202,0.1],"rotation":[1.5707963,0,0],"material":"steel"},
+   {"type":"solid","id":"tweeter_cone","kind":"revolve","section":{"outer":[[0.0005,0],[0.0276,0],[0.0273,0.004],[0.0231,0.006],[0.0186,0.004],[0.012,0.0018],[0.0005,0.0018]]},"angle":6.283185307179586,"smoothAngle":0.63,"segments":40,"position":[0,0.202,0.101],"rotation":[1.5707963,0,0],"material":"slate"},
+   {"type":"primitive","id":"tweeter_dome","shape":"sphere","radius":0.0096,"scale":[1,1,0.48],"segments":24,"heightSegments":14,"position":[0,0.202,0.102],"material":"brass"}
+  ]
+ },
+ "materials": {
+  "oak": {"baseColor":[0.714,0.541,0.345],"roughness":0.55,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"wood","surfacePattern":"planks"},
+  "felt": {"baseColor":[0.157,0.157,0.165],"roughness":0.82,"metallic":0,"albedo":1,"lightingCondition":"D65_noon","surfacePattern":"linen"},
+  "black": {"baseColor":[0.086,0.098,0.11],"roughness":0.35,"metallic":0.18,"albedo":1,"lightingCondition":"D65_noon"},
+  "steel": {"baseColor":[0.639,0.651,0.659],"roughness":0.31,"metallic":0.8,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.35},
+  "slate": {"baseColor":[0.188,0.212,0.231],"roughness":0.39,"metallic":0.32,"albedo":1,"lightingCondition":"D65_noon"},
+  "rubber": {"baseColor":[0.063,0.075,0.09],"roughness":0.84,"metallic":0,"albedo":1,"lightingCondition":"D65_noon"},
+  "brass": {"baseColor":[0.733,0.533,0.325],"roughness":0.29,"metallic":0.78,"albedo":1,"lightingCondition":"D65_noon","surfaceFamily":"metal","surfacePattern":"brushed","anisotropy":0.35}
+ },
+ "behaviors": {}
+}
