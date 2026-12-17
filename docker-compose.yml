@@ -1,0 +1,16 @@
+name: wildadminbackend
+
+services:
+  wild-business:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "7000:7000"
+      - "7001:7001"
+    volumes:
+      - storage:/app/storage
+      - logs:/app/logs
+
+volumes:
+  storage:
+  logs:
