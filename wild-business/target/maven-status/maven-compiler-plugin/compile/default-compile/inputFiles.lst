@@ -14,6 +14,7 @@ E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\WildBusin
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\websocket\WebSocketFrameHandler.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\controller\BlueprintController.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\domain\dto\UserRegisterDTO.java
+E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\storage\LegacyItemCatalogMigration.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\BlueprintService.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\impl\AdminServiceImpl.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\UserService.java
@@ -22,7 +23,6 @@ E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\domain\vo
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\mapper\SessionMapper.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\impl\SessionServiceImpl.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\config\PresenceRedisConfig.java
-E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\storage\ItemCatalogStorage.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\security\ClientIdentity.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\ItemCatalogService.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\controller\UserController.java
@@ -64,7 +64,9 @@ E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\domain\ca
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\security\AccessInterceptor.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\controller\SessionController.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\domain\vo\PageVO.java
+E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\mapper\ItemCatalogMapper.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\AssetService.java
+E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\domain\entity\ItemCatalogItem.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\storage\PbrAssetStorage.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\domain\vo\AuthUserVO.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\storage\BusinessStorage.java
