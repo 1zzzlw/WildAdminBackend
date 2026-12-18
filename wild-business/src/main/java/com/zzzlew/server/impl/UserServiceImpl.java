@@ -14,13 +14,13 @@ import com.zzzlew.server.UserService;
 import com.zzzlew.server.AccountActivityService;
 import com.zzzlew.utils.JsonData;
 import com.zzzlew.utils.RedisState;
+import com.zzzlew.utils.RegistrationEmail;
 import org.bouncycastle.crypto.generators.SCrypt;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.mail.MailException;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -104,12 +104,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         try {
             redis.opsForValue().set(codeKey, json.write(Map.of("nonce", nonce,
                     "digest", JsonData.sha256(nonce + code), "attempts", 0)), Duration.ofSeconds(codeSeconds));
-            SimpleMailMessage message = new SimpleMailMessage();
-            message.setFrom(from);
-            message.setTo(email.toLowerCase(Locale.ROOT));
-            message.setSubject("WildAgent 注册验证码");
-            message.setText("你的 WildAgent 注册验证码为 " + code + "，有效期 " + codeSeconds + " 秒。");
-            sender.send(message);
+            sender.send(message -> RegistrationEmail.prepare(message, from, email.toLowerCase(Locale.ROOT),
+                    code, codeSeconds));
         } catch (MailException error) {
             redis.delete(List.of(codeKey, cooldown));
             throw new BusinessException(503, "验证码发送失败，请稍后重试");

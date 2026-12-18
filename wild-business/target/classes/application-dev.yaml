@@ -23,7 +23,7 @@ wild:
     port: 6379
     password: 7$sK9@qR2z&xG5
   nacos:
-    enabled: true
+    enabled: false
     port: 8848
     host: 121.41.78.197
     nacos_username: nacos
