@@ -22,7 +22,7 @@ public class ItemAssetValidator {
     private final Schema compact;
 
     public ItemAssetValidator(ObjectMapper mapper) throws IOException {
-        try (var stream = new ClassPathResource("item_catalog/schema.json").getInputStream()) {
+        try (var stream = new ClassPathResource("schema/item-catalog.json").getInputStream()) {
             ObjectNode definition = (ObjectNode) mapper.readTree(stream);
             ObjectNode strict = definition.deepCopy();
             ObjectNode geometry = (ObjectNode) strict.at("/properties/geometry");

@@ -19,7 +19,7 @@ public class ItemCatalogController {
 
     @GetMapping
     public Map<String, Object> list() throws IOException {
-        return items.list();
+        return items.listItems();
     }
 
     @GetMapping("/{id}")
@@ -35,7 +35,7 @@ public class ItemCatalogController {
     }
 
     @DeleteMapping("/{id}")
-    public Map<String, Object> delete(@PathVariable String id) throws IOException {
+    public Map<String, Object> delete(@PathVariable String id) {
         return items.delete(id);
     }
 }

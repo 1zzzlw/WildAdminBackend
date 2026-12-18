@@ -1,0 +1,30 @@
+wild:
+  mail:
+    host: 'smtp.qq.com'
+    port: 465
+    username: 'zzzlew@foxmail.com'
+    password: 'awlwslsravfdidij'
+    from: 'zzzlew@foxmail.com'
+    auth: true
+    ssl: true
+    starttls: false
+    code-seconds: 600
+    resend-seconds: 60
+  web:
+    allowed-origins: 'http://localhost:5173,http://127.0.0.1:5173'
+  postgresql:
+    host: 121.41.78.197
+    port: 5432
+    database: wild_agent
+    username: postgres
+    password: 7$sK9@qR2z&xG5
+  redis:
+    host: 121.41.78.197
+    port: 6379
+    password: 7$sK9@qR2z&xG5
+  nacos:
+    enabled: true
+    port: 8848
+    host: 121.41.78.197
+    nacos_username: nacos
+    nacos_password: 7$sK9@qR2z&xG5
