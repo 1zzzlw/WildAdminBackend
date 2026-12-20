@@ -19,6 +19,8 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;
 
+import java.util.Objects;
+
 @Slf4j
 @RequiredArgsConstructor
 final class WebSocketFrameHandler extends SimpleChannelInboundHandler<WebSocketFrame> {
@@ -84,7 +86,7 @@ final class WebSocketFrameHandler extends SimpleChannelInboundHandler<WebSocketF
         }
         JsonNode version = message.path("protocol_version");
         if (!version.isMissingNode() && !version.isNull() && !"1.0".equals(version.asText())) {
-            sendError(context, message, "unsupported_protocol_version", "不支持的 Agent 协议版本");
+            sendError(context, message, "unsupported_protocol_version", "不支持的 WebSocket 协议版本");
             return;
         }
         String type = message.path("type").asText();
@@ -99,16 +101,6 @@ final class WebSocketFrameHandler extends SimpleChannelInboundHandler<WebSocketF
                 }
                 case "presence_identify" -> client = presence.identify(client, message.path("display_name"));
                 case "presence_activity" -> client = presence.updateActivity(client, handshake, message);
-                case "user_message", "stop_generation", "resume_generation" -> {
-                    if ("resume_generation".equals(type) && message.path("request_id").asText().isEmpty()) {
-                        break;
-                    }
-                    if (handshake.editor()) {
-                        sendError(context, message, "agent_unavailable", "当前 Java 服务尚未接入 Agent");
-                    } else {
-                        sendError(context, message, "permission_denied", "请使用账号密码登录后操作");
-                    }
-                }
                 default -> sendError(context, message, "invalid_request", "未知消息类型");
             }
         } catch (BusinessException error) {
@@ -122,7 +114,8 @@ final class WebSocketFrameHandler extends SimpleChannelInboundHandler<WebSocketF
             return true;
         }
         ClientIdentity latest = tokens.resolveDigest(handshake.tokenDigest());
-        if (latest.tokenDigest() == null || latest.guest() != handshake.guest()) {
+        if (latest.tokenDigest() == null || latest.guest() != handshake.guest()
+                || !Objects.equals(latest.userId(), handshake.userId())) {
             return false;
         }
         return !latest.editor() || latest.admin() == handshake.admin();

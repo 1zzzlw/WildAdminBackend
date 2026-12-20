@@ -30,7 +30,7 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 public class WebSocketChannelInitializer extends ChannelInitializer<SocketChannel> {
-    public static final String PATH = "/ws/agent";
+    public static final String PATH = "/ws/presence";
     private static final int MAX_FRAME = 1024 * 1024;
     static final AttributeKey<HandshakeIdentity> IDENTITY = AttributeKey.valueOf("wild.handshake");
 
@@ -73,7 +73,8 @@ public class WebSocketChannelInitializer extends ChannelInitializer<SocketChanne
                 .websocketPath(PATH).checkStartsWith(false).allowExtensions(false).maxFramePayloadLength(MAX_FRAME)
                 .handshakeTimeoutMillis(10_000).build()));
         channel.pipeline().addLast(new WebSocketFrameAggregator(MAX_FRAME));
-        channel.pipeline().addLast(business, new WebSocketFrameHandler(tokens, presence, registry, json, refresh));
+        channel.pipeline().addLast(business,
+                new WebSocketFrameHandler(tokens, presence, registry, json, refresh));
     }
 
     private final class HandshakeHandler extends SimpleChannelInboundHandler<FullHttpRequest> {

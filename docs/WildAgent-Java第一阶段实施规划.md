@@ -1,5 +1,7 @@
 # WildAgent Java 第一阶段实施规划
 
+> 本文记录第一阶段的历史规划。当前工程的双 WebSocket 路由、认证和部署方式见 [WildAgent 连接流程](WildAgent连接流程与Netty服务发现.md)。
+
 ## 1. 交付目标
 
 第一阶段在 `E:\JavaProject\WildAdminBackend\wild-business` 实现 WildAgent 当前 Python 服务承载的完整非 AI 功能。Java 使用 Spring MVC 提供业务 HTTP 接口，使用 Netty 管理浏览器 WebSocket 连接。业务包括账号、认证与权限、会话及历史消息、蓝图、建筑分类、PBR 资产、WILD 物品库、后台管理、额度和审计、在线状态。保留现有前端使用的路径、数据格式和业务规则。

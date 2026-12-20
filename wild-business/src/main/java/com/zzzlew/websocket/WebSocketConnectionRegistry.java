@@ -13,6 +13,7 @@ import java.util.concurrent.ConcurrentHashMap;
 @Component
 public class WebSocketConnectionRegistry {
     private static final AttributeKey<String> LAST_PRESENCE = AttributeKey.valueOf("wild.last-presence");
+
     private record Session(Channel channel, ClientIdentity identity) {
     }
 

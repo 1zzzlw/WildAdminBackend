@@ -4,6 +4,7 @@ E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\controlle
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\domain\entity\ConversationSession.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\impl\BlueprintServiceImpl.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\domain\dto\EmailCodeDTO.java
+E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\utils\RegistrationEmail.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\AdminService.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\domain\catalog\ItemBounds.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\websocket\WebSocketConnectionRegistry.java
@@ -15,6 +16,7 @@ E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\websocket
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\controller\BlueprintController.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\domain\dto\UserRegisterDTO.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\storage\LegacyItemCatalogMigration.java
+E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\controller\AgentGatewayController.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\BlueprintService.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\impl\AdminServiceImpl.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\UserService.java
@@ -23,6 +25,7 @@ E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\domain\vo
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\mapper\SessionMapper.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\impl\SessionServiceImpl.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\config\PresenceRedisConfig.java
+E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\gateway\AgentServiceDiscovery.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\security\ClientIdentity.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\ItemCatalogService.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\controller\UserController.java
@@ -53,6 +56,7 @@ E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\exception
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\impl\BuildingCategoryServiceImpl.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\mapper\ConversationMessageMapper.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\domain\vo\SessionSummaryVO.java
+E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\websocket\AgentWebSocketBridge.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\server\impl\UserServiceImpl.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\utils\JsonData.java
 E:\JavaProject\WildAdminBackend\wild-business\src\main\java\com\zzzlew\websocket\WebSocketChannelInitializer.java

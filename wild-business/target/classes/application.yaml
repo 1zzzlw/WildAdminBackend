@@ -6,17 +6,6 @@ spring:
     active: dev
   application:
     name: wild-business
-  cloud:
-    nacos:
-      discovery:
-        enabled: ${wild.nacos.enabled:false}
-        server-addr: ${wild.nacos.host}:${wild.nacos.port}
-        username: ${wild.nacos.nacos_username:}
-        password: ${wild.nacos.nacos_password:}
-        namespace: ${wild.nacos.namespace:}
-        group: ${wild.nacos.group:DEFAULT_GROUP}
-        metadata:
-          websocket-port: ${wild.websocket.port}
   datasource:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://${wild.postgresql.host}:${wild.postgresql.port}/${wild.postgresql.database}
