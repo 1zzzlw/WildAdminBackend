@@ -36,6 +36,8 @@ import java.util.regex.Pattern;
 public class BlueprintServiceImpl extends ServiceImpl<BlueprintMapper, Blueprint> implements BlueprintService {
     private static final Pattern FILENAME = Pattern.compile("(?:[0-9]{4}-[0-9]{2}-[0-9]{2}/)?[^/]+\\.wild");
     private static final Pattern SESSION_PREFIX = Pattern.compile("^(session_[A-Za-z0-9-]+)(?:_|\\.)");
+    // 行版本用于当前进程内的重验证，服务重启时分配新的 ETag 命名空间。
+    private static final String ETAG_NAMESPACE = UUID.randomUUID().toString();
 
     private final SessionMapper sessions;
     private final BuildingCategoryMapper categories;
@@ -49,12 +51,19 @@ public class BlueprintServiceImpl extends ServiceImpl<BlueprintMapper, Blueprint
     }
 
     @Override
-    public byte[] scene(String filename, ClientIdentity actor) {
-        Blueprint row = readVisible(filename, actor);
+    public Scene scene(String filename, ClientIdentity actor, List<String> validators) {
+        validateFilename(filename);
+        BlueprintMapper.SceneContent row = baseMapper.readScene(filename, ETAG_NAMESPACE,
+                validators.contains("*"), validators);
+        if (row == null) {
+            throw new BusinessException(404, "蓝图不存在");
+        }
+        AccessControl.checkVisible(row.ownerId(), actor);
         if (actor.editor()) {
             activity.audit(actor.user(), "blueprint.view", filename, null, Map.of());
         }
-        return row.getBlueprintJson().getBytes(StandardCharsets.UTF_8);
+        String blueprintJson = row.blueprintJson();
+        return new Scene(row.etag(), blueprintJson == null ? null : blueprintJson.getBytes(StandardCharsets.UTF_8));
     }
 
     @Override

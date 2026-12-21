@@ -2,6 +2,7 @@ package com.zzzlew.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.zzzlew.domain.entity.Blueprint;
+import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;
 
 import java.util.List;
@@ -10,6 +11,12 @@ import java.util.Map;
 public interface BlueprintMapper extends BaseMapper<Blueprint> {
     record Filter(String query, Boolean locked, Integer categoryId, long offset, int limit) {
     }
+
+    record SceneContent(String ownerId, String etag, String blueprintJson) {
+    }
+
+    SceneContent readScene(@Param("filename") String filename, @Param("etagNamespace") String etagNamespace,
+                           @Param("matchAny") boolean matchAny, @Param("validators") List<String> validators);
 
     @Select("SELECT * FROM blueprints WHERE filename = #{filename} FOR UPDATE")
     Blueprint lockByFilename(String filename);

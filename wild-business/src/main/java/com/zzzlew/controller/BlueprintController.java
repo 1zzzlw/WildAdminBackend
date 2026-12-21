@@ -5,7 +5,6 @@ import com.zzzlew.domain.vo.BlueprintSummaryVO;
 import com.zzzlew.exception.BusinessException;
 import com.zzzlew.security.ClientIdentity;
 import com.zzzlew.server.BlueprintService;
-import com.zzzlew.utils.JsonData;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -42,16 +41,18 @@ public class BlueprintController {
                                       @RequestHeader(value = "If-None-Match", defaultValue = "") String condition,
                                       @RequestHeader(value = "Accept-Encoding", defaultValue = "") String encoding)
             throws IOException {
+        List<String> validators = Arrays.stream(condition.split(",")).map(String::strip)
+                .filter(value -> !value.isEmpty())
+                .map(value -> value.startsWith("W/\"") ? value.substring(2) : value)
+                .toList();
         long begin = System.nanoTime();
-        byte[] body = blueprints.scene(relative(filename), actor);
-        String etag = "\"" + JsonData.sha256(body) + "\"";
+        BlueprintService.Scene scene = blueprints.scene(relative(filename), actor, validators);
+        byte[] body = scene.body();
         String timing = String.format(Locale.ROOT, "wild-db;dur=%.2f", (System.nanoTime() - begin) / 1_000_000.0);
-        boolean fresh = Arrays.stream(condition.split(",")).map(String::strip)
-                .anyMatch(value -> value.equals(etag) || value.equals("W/" + etag) || value.equals("*"));
-        ResponseEntity.BodyBuilder response = ResponseEntity.status(fresh ? 304 : 200)
-                .header(HttpHeaders.CACHE_CONTROL, "private, no-cache").eTag("W/" + etag)
+        ResponseEntity.BodyBuilder response = ResponseEntity.status(body == null ? 304 : 200)
+                .header(HttpHeaders.CACHE_CONTROL, "private, no-cache").eTag("W/" + scene.etag())
                 .header(HttpHeaders.VARY, HttpHeaders.ACCEPT_ENCODING);
-        if (fresh) {
+        if (body == null) {
             return response.header("Server-Timing", timing).build();
         }
         if (body.length >= 4096 && acceptsGzip(encoding)) {

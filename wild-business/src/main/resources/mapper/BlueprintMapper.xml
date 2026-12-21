@@ -6,6 +6,27 @@
         b.locked, b.locked_at, b.created_at, b.updated_at
     </sql>
 
+    <select id="readScene" resultType="com.zzzlew.mapper.BlueprintMapper$SceneContent">
+        SELECT owner_id, etag,
+            CASE
+                WHEN #{matchAny} THEN NULL
+                <if test="validators.size() > 0">
+                    WHEN etag IN
+                    <foreach collection="validators" item="validator" open="(" separator="," close=")">
+                        #{validator}
+                    </foreach>
+                    THEN NULL
+                </if>
+                ELSE blueprint_json::text
+            END AS blueprint_json
+        FROM (
+            SELECT owner_id, blueprint_json,
+                '"pg-' || #{etagNamespace} || '-' || tableoid::text || '-' || xmin::text
+                    || '-' || replace(ctid::text, ',', '-') || '"' AS etag
+            FROM blueprints WHERE filename = #{filename}
+        ) scene
+    </select>
+
     <select id="listSummaries" resultType="com.zzzlew.domain.entity.Blueprint">
         SELECT <include refid="columns"/> FROM blueprints b
         <if test="publicOnly">WHERE b.owner_id IS NULL</if>

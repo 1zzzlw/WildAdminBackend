@@ -11,9 +11,12 @@ import java.util.List;
 import java.util.Map;
 
 public interface BlueprintService extends IService<Blueprint> {
+    record Scene(String etag, byte[] body) {
+    }
+
     List<BlueprintSummaryVO> scenes(ClientIdentity actor);
 
-    byte[] scene(String filename, ClientIdentity actor);
+    Scene scene(String filename, ClientIdentity actor, List<String> validators);
 
     Map<String, Object> saveScene(String filename, ClientIdentity actor, JsonNode blueprint,
                                   String operationId, String label, Long baseRevision, Integer category);
