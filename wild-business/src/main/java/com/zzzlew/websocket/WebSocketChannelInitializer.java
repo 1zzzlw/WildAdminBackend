@@ -46,6 +46,7 @@ public class WebSocketChannelInitializer extends ChannelInitializer<SocketChanne
     private final ObjectMapper json;
     private final Runnable refresh;
     private final List<IpSubnetFilterRule> proxies;
+    private final List<String> proxyHosts;
 
     public WebSocketChannelInitializer(EventExecutorGroup business, ChannelGroup children,
                                        TokenSessionService tokens, WebOrigin origin, PresenceService presence,
@@ -59,7 +60,22 @@ public class WebSocketChannelInitializer extends ChannelInitializer<SocketChanne
         this.registry = registry;
         this.json = json;
         this.refresh = refresh;
-        this.proxies = proxies(properties.trustedProxies());
+        List<IpSubnetFilterRule> subnets = new ArrayList<>();
+        List<String> hosts = new ArrayList<>();
+        for (String configured : properties.trustedProxies().split(",")) {
+            String value = configured.strip();
+            if (value.isEmpty()) {
+                continue;
+            }
+            if (value.contains("/")) {
+                String[] parts = value.split("/", 2);
+                subnets.add(new IpSubnetFilterRule(parts[0], Integer.parseInt(parts[1]), IpFilterRuleType.ACCEPT));
+            } else {
+                hosts.add(value);
+            }
+        }
+        this.proxies = List.copyOf(subnets);
+        this.proxyHosts = List.copyOf(hosts);
     }
 
     @Override
@@ -127,45 +143,52 @@ public class WebSocketChannelInitializer extends ChannelInitializer<SocketChanne
 
         private InetAddress address(ChannelHandlerContext context, FullHttpRequest request) {
             InetAddress peer = ((InetSocketAddress) context.channel().remoteAddress()).getAddress();
-            String forwarded = request.headers().get("X-Forwarded-For");
-            if (forwarded == null) {
-                return peer;
-            }
-            String[] hops = forwarded.split(",");
-            for (int index = hops.length - 1; index >= 0 && trusted(peer); index--) {
-                byte[] bytes = NetUtil.createByteArrayFromIpAddressString(hops[index].strip());
-                if (bytes == null) {
-                    break;
-                }
-                try {
-                    peer = InetAddress.getByAddress(bytes);
-                } catch (UnknownHostException error) {
-                    break;
-                }
-            }
+            return resolveClientAddress(peer, request.headers().getAll("X-Forwarded-For"));
+        }
+    }
+
+    InetAddress resolveClientAddress(InetAddress peer, List<String> forwarded) {
+        if (forwarded.isEmpty()) {
             return peer;
         }
-
-        private boolean trusted(InetAddress address) {
-            InetSocketAddress socket = new InetSocketAddress(address, 0);
-            return proxies.stream().anyMatch(rule -> rule.matches(socket));
+        String[] hops = String.join(",", forwarded).split(",");
+        for (int index = hops.length - 1; index >= 0 && trusted(peer); index--) {
+            byte[] bytes = NetUtil.createByteArrayFromIpAddressString(hops[index].strip());
+            if (bytes == null) {
+                break;
+            }
+            try {
+                peer = InetAddress.getByAddress(bytes);
+            } catch (UnknownHostException error) {
+                break;
+            }
         }
+        return peer;
+    }
+
+    private boolean trusted(InetAddress address) {
+        InetSocketAddress socket = new InetSocketAddress(address, 0);
+        if (proxies.stream().anyMatch(rule -> rule.matches(socket))) {
+            return true;
+        }
+        for (String host : proxyHosts) {
+            try {
+                // Docker 为同一网络中的代理容器提供 DNS 名称，容器地址可能发生变化。
+                for (InetAddress candidate : InetAddress.getAllByName(host)) {
+                    if (candidate.equals(address)) {
+                        return true;
+                    }
+                }
+            } catch (UnknownHostException ignored) {
+                // 代理可能还未启动，后续握手会重新查询。
+            }
+        }
+        return false;
     }
 
     private static void reject(ChannelHandlerContext context, HttpResponseStatus status) {
         FullHttpResponse response = new DefaultFullHttpResponse(HttpVersion.HTTP_1_1, status, Unpooled.EMPTY_BUFFER);
         response.headers().setInt(HttpHeaderNames.CONTENT_LENGTH, 0);
         context.writeAndFlush(response).addListener(ChannelFutureListener.CLOSE);
-    }
-
-    private static List<IpSubnetFilterRule> proxies(String configured) {
-        List<IpSubnetFilterRule> result = new ArrayList<>();
-        for (String value : configured.split(",")) {
-            if (!value.isBlank()) {
-                String[] parts = value.strip().split("/", 2);
-                result.add(new IpSubnetFilterRule(parts[0], Integer.parseInt(parts[1]), IpFilterRuleType.ACCEPT));
-            }
-        }
-        return List.copyOf(result);
     }
 }

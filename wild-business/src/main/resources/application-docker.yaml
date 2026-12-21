@@ -1,4 +1,7 @@
 wild:
+  websocket:
+    # 与 nginx 位于同一 Docker 网络，可信代理支持 CIDR 和容器名称。
+    trusted-proxies: ${WILD_WS_TRUSTED_PROXIES:127.0.0.0/8,::1/128,nginx}
   mail:
     host: 'smtp.qq.com'
     port: 465
