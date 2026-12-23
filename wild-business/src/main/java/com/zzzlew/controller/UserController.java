@@ -2,6 +2,8 @@ package com.zzzlew.controller;
 
 import com.fasterxml.jackson.databind.node.NullNode;
 import com.zzzlew.domain.dto.EmailCodeDTO;
+import com.zzzlew.domain.dto.PasswordResetDTO;
+import com.zzzlew.domain.dto.PasswordResetVerifyDTO;
 import com.zzzlew.domain.dto.UserLoginDTO;
 import com.zzzlew.domain.dto.UserRegisterDTO;
 import com.zzzlew.domain.vo.AuthUserVO;
@@ -49,9 +51,32 @@ public class UserController {
         return users.sendEmailCode(body.email(), request.getRemoteAddr());
     }
 
+    @PostMapping("/password-reset/email-code")
+    public ResponseEntity<Map<String, Long>> passwordResetCode(@Valid @RequestBody EmailCodeDTO body,
+                                                               HttpServletRequest request) {
+        return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "no-store")
+                .body(users.sendPasswordResetCode(body.email(), request.getRemoteAddr()));
+    }
+
+    @PostMapping("/password-reset/verify")
+    public ResponseEntity<Map<String, Object>> verifyPasswordReset(@Valid @RequestBody PasswordResetVerifyDTO body,
+                                                                    HttpServletRequest request) {
+        return ResponseEntity.ok().header(HttpHeaders.CACHE_CONTROL, "no-store")
+                .body(users.verifyPasswordResetCode(body, request.getRemoteAddr()));
+    }
+
+    @PostMapping("/password-reset")
+    public ResponseEntity<Map<String, Boolean>> passwordReset(@Valid @RequestBody PasswordResetDTO body,
+                                                               HttpServletRequest request) {
+        users.resetPassword(body, request.getRemoteAddr());
+        tokens.revoke(AccessInterceptor.token(request));
+        return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, cookie("", Duration.ZERO, request))
+                .header(HttpHeaders.CACHE_CONTROL, "no-store").body(Map.of("ok", true));
+    }
+
     @PostMapping("/guest")
     public ResponseEntity<AuthUserVO> guest(HttpServletRequest request) {
-        return signedIn(AuthUserVO.guest(), request, 200);
+        return signedIn(new UserService.SignedIn(AuthUserVO.guest(), null), request, 200);
     }
 
     @GetMapping("/session")
@@ -71,8 +96,9 @@ public class UserController {
                 .header(HttpHeaders.CACHE_CONTROL, "no-store").body(Map.of("ok", true));
     }
 
-    private ResponseEntity<AuthUserVO> signedIn(AuthUserVO user, HttpServletRequest request, int status) {
-        String token = tokens.issue(user.id(), AccessInterceptor.token(request));
+    private ResponseEntity<AuthUserVO> signedIn(UserService.SignedIn identity, HttpServletRequest request, int status) {
+        AuthUserVO user = identity.user();
+        String token = tokens.issue(user.id(), AccessInterceptor.token(request), identity.passwordVersion());
         return ResponseEntity.status(status).header(HttpHeaders.SET_COOKIE, cookie(token, tokens.ttl(), request))
                 .header(HttpHeaders.CACHE_CONTROL, "no-store").body(user);
     }

@@ -25,22 +25,34 @@ public final class RegistrationEmail {
 
     public static void prepare(MimeMessage message, String from, String recipient, String code, long validitySeconds)
             throws IOException, MessagingException {
+        prepare(message, from, recipient, code, validitySeconds, false);
+    }
+
+    public static void prepare(MimeMessage message, String from, String recipient, String code, long validitySeconds,
+                               boolean reset) throws IOException, MessagingException {
+        String purpose = reset ? "密码重置" : "注册";
+        String intro = reset ? "你正在重置 WILD 账号密码。请回到找回密码页面，输入下方验证码。"
+                : "欢迎加入 WILD。请回到注册页面，输入下方验证码，完成邮箱验证。";
         String validity = validitySeconds % 60 == 0 ? validitySeconds / 60 + " 分钟" : validitySeconds + " 秒";
         String escapedValidity = HtmlUtils.htmlEscape(validity);
         String html = TEMPLATE.getContentAsString(StandardCharsets.UTF_8)
                 .replace("${validity}", escapedValidity)
                 .replace("$validity", escapedValidity)
-                .replace("$code", HtmlUtils.htmlEscape(code));
+                .replace("$code", HtmlUtils.htmlEscape(code))
+                .replace("$intro", HtmlUtils.htmlEscape(intro))
+                .replace("$purpose", purpose)
+                .replace("$preheader", reset ? "验证邮箱以重置密码。" : "完成邮箱验证，开启你的建筑创作。");
 
         MimeBodyPart plainText = new MimeBodyPart();
         plainText.setText("""
-                欢迎加入 WILD 建筑蓝图工作台。
+                WILD 建筑蓝图工作台
 
-                你的注册验证码：%s
-                请在 %s内返回注册页面完成验证。
+                %s
+                你的%s验证码：%s
+                请在 %s内完成验证。
 
                 请勿向任何人透露验证码。如果这不是你的操作，请忽略此邮件。
-                """.formatted(code, validity), ENCODING);
+                """.formatted(intro, purpose, code, validity), ENCODING);
 
         MimeBodyPart htmlText = new MimeBodyPart();
         htmlText.setText(html, ENCODING, "html");
@@ -60,7 +72,7 @@ public final class RegistrationEmail {
         alternatives.addBodyPart(htmlWithLogo);
         message.setFrom(new InternetAddress(from));
         message.setRecipient(Message.RecipientType.TO, new InternetAddress(recipient));
-        message.setSubject("WILD · 邮箱注册验证码", ENCODING);
+        message.setSubject(reset ? "WILD · 密码重置验证码" : "WILD · 邮箱注册验证码", ENCODING);
         message.setContent(alternatives);
     }
 }

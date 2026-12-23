@@ -48,13 +48,13 @@ public class TokenSessionService {
         return ttl;
     }
 
-    public String issue(String userId, String previous) {
+    public String issue(String userId, String previous, String passwordVersion) {
         byte[] bytes = new byte[32];
         RANDOM.nextBytes(bytes);
         String token = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
         String digest = JsonData.sha256(token);
         Map<String, String> data = userId == null ? Map.of("username", "游客", "role", "guest")
-                : Map.of("id", userId);
+                : Map.of("id", userId, "passwordVersion", passwordVersion);
         String oldDigest = digest(previous);
         if (oldDigest == null) {
             redis.opsForValue().set(sessionKey(digest), json.write(data), ttl);
@@ -84,8 +84,13 @@ public class TokenSessionService {
         }
         String id = data.path("id").asText(null);
         User user = id == null ? null : users.selectById(id);
-        return user != null && "active".equals(user.getStatus())
-                ? new ClientIdentity(user, false, digest) : ClientIdentity.ANONYMOUS;
+        if (user == null || !"active".equals(user.getStatus())) return ClientIdentity.ANONYMOUS;
+        String version = data.path("passwordVersion").asText(null);
+        // 历史会话在重置密码后失效，新会话直接与登录时的凭据版本绑定。
+        boolean valid = version == null
+                ? !Boolean.TRUE.equals(redis.hasKey(legacyRevocationKey(id)))
+                : version.equals(passwordVersion(user));
+        return valid ? new ClientIdentity(user, false, digest) : ClientIdentity.ANONYMOUS;
     }
 
     public void revoke(String token) {
@@ -94,6 +99,18 @@ public class TokenSessionService {
             redis.delete(sessionKey(digest));
             publish("token:" + digest);
         }
+    }
+
+    public static String passwordVersion(User user) {
+        return JsonData.sha256(user.getPasswordHash());
+    }
+
+    public void revokeLegacyAccountSessions(String userId) {
+        redis.opsForValue().set(legacyRevocationKey(userId), "1", ttl);
+    }
+
+    private String legacyRevocationKey(String userId) {
+        return state.key("auth:legacy-revoked:" + userId);
     }
 
     public void notifyAccountChange(String userId) {

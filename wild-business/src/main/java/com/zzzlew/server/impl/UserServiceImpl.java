@@ -3,6 +3,9 @@ package com.zzzlew.server.impl;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.zzzlew.domain.dto.PasswordResetDTO;
+import com.zzzlew.domain.dto.PasswordResetVerifyDTO;
 import com.zzzlew.domain.dto.UserLoginDTO;
 import com.zzzlew.domain.dto.UserRegisterDTO;
 import com.zzzlew.domain.entity.User;
@@ -10,14 +13,19 @@ import com.zzzlew.domain.vo.AuthUserVO;
 import com.zzzlew.exception.BusinessException;
 import com.zzzlew.mapper.UserMapper;
 import com.zzzlew.security.ClientIdentity;
+import com.zzzlew.security.TokenSessionService;
 import com.zzzlew.server.UserService;
 import com.zzzlew.server.AccountActivityService;
 import com.zzzlew.utils.JsonData;
 import com.zzzlew.utils.RedisState;
 import com.zzzlew.utils.RegistrationEmail;
+import lombok.extern.slf4j.Slf4j;
 import org.bouncycastle.crypto.generators.SCrypt;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.core.task.TaskExecutor;
+import org.springframework.core.task.TaskRejectedException;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.mail.MailException;
@@ -35,6 +43,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
 
+@Slf4j
 @Service
 public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements UserService {
     private static final SecureRandom RANDOM = new SecureRandom();
@@ -48,6 +57,13 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     private final AccountActivityService activity;
     private final ObjectProvider<JavaMailSender> mail;
     private final TransactionTemplate transactions;
+    private static final DefaultRedisScript<Long> CONSUME = new DefaultRedisScript<>("""
+            if redis.call('GET', KEYS[1]) == ARGV[1] then return redis.call('DEL', KEYS[1]) end
+            return 0
+            """, Long.class);
+
+    private final TaskExecutor mailExecutor;
+    private final TokenSessionService tokens;
     private final String from;
     private final String mailHost;
     private final long codeSeconds;
@@ -55,6 +71,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
 
     public UserServiceImpl(StringRedisTemplate redis, RedisState cache, JsonData json,
                            AccountActivityService activity, ObjectProvider<JavaMailSender> mail, TransactionTemplate transactions,
+                           @Qualifier("applicationTaskExecutor") TaskExecutor mailExecutor, TokenSessionService tokens,
                            @Value("${wild.mail.from:}") String from, @Value("${spring.mail.host:}") String mailHost,
                            @Value("${wild.mail.code-seconds:600}") long codeSeconds,
                            @Value("${wild.mail.resend-seconds:60}") long resendSeconds) {
@@ -64,6 +81,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         this.activity = activity;
         this.mail = mail;
         this.transactions = transactions;
+        this.mailExecutor = mailExecutor;
+        this.tokens = tokens;
         this.from = from;
         this.mailHost = mailHost;
         this.codeSeconds = codeSeconds;
@@ -71,7 +90,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     }
 
     @Override
-    public AuthUserVO login(UserLoginDTO input, String clientIp) {
+    public SignedIn login(UserLoginDTO input, String clientIp) {
         cache.limit("login:" + JsonData.sha256(clientIp), 30, 60);
         User user = find(input.email());
         String encoded = user == null ? "scrypt$" + "00".repeat(16) + "$" + "00".repeat(32) : user.getPasswordHash();
@@ -80,7 +99,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
             throw new BusinessException(401, "邮箱或密码错误");
         }
         activity.audit(user, "auth.login", "", null, Map.of());
-        return view(user);
+        return new SignedIn(view(user), TokenSessionService.passwordVersion(user));
     }
 
     @Override
@@ -114,7 +133,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     }
 
     @Override
-    public AuthUserVO register(UserRegisterDTO input) {
+    public SignedIn register(UserRegisterDTO input) {
         String name = input.username().strip();
         if (name.length() < 2 || name.chars().anyMatch(character -> character < 32)) {
             throw new BusinessException(422, "用户名至少 2 个字符，且不能包含控制字符");
@@ -148,8 +167,120 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
                 return row;
             });
             redis.delete(codeKey);
-            return view(user);
+            return new SignedIn(view(user), TokenSessionService.passwordVersion(user));
         }
+    }
+
+    @Override
+    public Map<String, Long> sendPasswordResetCode(String email, String clientIp) {
+        JavaMailSender sender = mail.getIfAvailable();
+        if (sender == null || mailHost.isBlank() || from.isBlank()) {
+            throw new BusinessException(503, "邮箱验证服务暂未配置");
+        }
+        cache.limit("reset:send:ip:" + JsonData.sha256(clientIp), 20, 3600);
+        String digest = emailDigest(email);
+        String normalized = email.toLowerCase(Locale.ROOT);
+        String cooldown = cache.key("reset:cooldown:" + digest);
+        Map<String, Long> response = Map.of("resend_after", resendSeconds, "expires_in", codeSeconds);
+        try (RedisState.Lease ignored = resetLease(digest)) {
+            // 已注册和未注册邮箱使用相同的响应；邮件发送移出请求线程。
+            if (!Boolean.TRUE.equals(redis.opsForValue().setIfAbsent(cooldown, "1", Duration.ofSeconds(resendSeconds)))) {
+                throw new BusinessException(429, "请稍后再获取验证码");
+            }
+            User user = find(normalized);
+            if (user == null || !"active".equals(user.getStatus())) return response;
+            String code = String.format(Locale.ROOT, "%06d", RANDOM.nextInt(1_000_000));
+            String nonce = randomHex(16);
+            String codeKey = cache.key("reset:code:" + digest);
+            String data = json.write(Map.of("nonce", nonce, "digest", JsonData.sha256(nonce + code),
+                    "attempts", 0, "userId", user.getId(), "version", TokenSessionService.passwordVersion(user)));
+            redis.opsForValue().set(codeKey, data, Duration.ofSeconds(codeSeconds));
+            redis.delete(cache.key("reset:grant:" + digest));
+            try {
+                mailExecutor.execute(() -> {
+                    try {
+                        String current = redis.opsForValue().get(codeKey);
+                        if (current != null && nonce.equals(json.read(current).path("nonce").asText())) {
+                            sender.send(message -> RegistrationEmail.prepare(message, from, normalized, code, codeSeconds, true));
+                        }
+                    } catch (RuntimeException error) {
+                        log.warn("密码重置验证码发送失败");
+                    }
+                });
+            } catch (TaskRejectedException error) {
+                redis.execute(CONSUME, List.of(codeKey), data);
+                log.warn("密码重置验证码发送任务队列已满");
+            }
+            return response;
+        }
+    }
+
+    @Override
+    public Map<String, Object> verifyPasswordResetCode(PasswordResetVerifyDTO input, String clientIp) {
+        cache.limit("reset:verify:ip:" + JsonData.sha256(clientIp), 30, 600);
+        String digest = emailDigest(input.email());
+        try (RedisState.Lease ignored = resetLease(digest)) {
+            String codeKey = cache.key("reset:code:" + digest);
+            JsonNode verified = verifyCode(codeKey, input.code());
+            User user = matchingResetUser(input.email(), verified);
+            // 验证码只能换取一次短时凭据，并且不能用于登录或注册。
+            if (!Long.valueOf(1).equals(redis.execute(CONSUME, List.of(codeKey), json.write(verified)))) throw invalidReset();
+            String token = randomHex(32);
+            long expires = Math.min(600, codeSeconds);
+            redis.opsForValue().set(cache.key("reset:grant:" + digest), json.write(Map.of(
+                    "digest", JsonData.sha256(token), "userId", user.getId(),
+                    "version", TokenSessionService.passwordVersion(user))), Duration.ofSeconds(expires));
+            return Map.of("reset_token", token, "expires_in", expires);
+        }
+    }
+
+    @Override
+    public void resetPassword(PasswordResetDTO input, String clientIp) {
+        cache.limit("reset:complete:ip:" + JsonData.sha256(clientIp), 20, 600);
+        if (!input.password().equals(input.confirmPassword())) {
+            throw new BusinessException(422, "两次输入的密码不一致");
+        }
+        String digest = emailDigest(input.email());
+        try (RedisState.Lease ignored = resetLease(digest)) {
+            String grantKey = cache.key("reset:grant:" + digest);
+            String raw = redis.opsForValue().get(grantKey);
+            if (raw == null) throw invalidReset();
+            JsonNode grant = json.read(raw);
+            if (!MessageDigest.isEqual(grant.path("digest").asText().getBytes(StandardCharsets.UTF_8),
+                    JsonData.sha256(input.resetToken()).getBytes(StandardCharsets.UTF_8))) {
+                throw invalidReset();
+            }
+            User user = matchingResetUser(input.email(), grant);
+            String newHash = hash(input.password());
+            if (!Long.valueOf(1).equals(redis.execute(CONSUME, List.of(grantKey), raw))) throw invalidReset();
+            tokens.revokeLegacyAccountSessions(user.getId());
+            transactions.executeWithoutResult(status -> {
+                boolean changed = lambdaUpdate().eq(User::getId, user.getId())
+                        .eq(User::getPasswordHash, user.getPasswordHash()).eq(User::getStatus, "active")
+                        .set(User::getPasswordHash, newHash).update();
+                if (!changed) throw invalidReset();
+                activity.audit(user, "auth.password_reset", "", null, Map.of());
+            });
+            redis.delete(cache.key("reset:code:" + digest));
+            tokens.notifyAccountChange(user.getId());
+        }
+    }
+
+    private RedisState.Lease resetLease(String digest) {
+        return cache.tryLease("reset:lock:" + digest, Duration.ofSeconds(30), 429, "正在处理，请稍后重试");
+    }
+
+    private User matchingResetUser(String email, JsonNode proof) {
+        User user = find(email);
+        if (user == null || !"active".equals(user.getStatus()) || !user.getId().equals(proof.path("userId").asText())
+                || !TokenSessionService.passwordVersion(user).equals(proof.path("version").asText())) {
+            throw invalidReset();
+        }
+        return user;
+    }
+
+    private static BusinessException invalidReset() {
+        return new BusinessException(400, "密码重置凭据无效或已过期，请重新获取验证码");
     }
 
     @Override
@@ -176,23 +307,23 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return getOne(Wrappers.<User>lambdaQuery().eq(User::getEmail, email.toLowerCase(Locale.ROOT)));
     }
 
-    private void verifyCode(String key, String code) {
+    private JsonNode verifyCode(String key, String code) {
         String raw = redis.opsForValue().get(key);
         if (raw == null) {
             throw new BusinessException(400, "验证码已过期，请重新获取");
         }
-        JsonNode data = json.read(raw);
+        ObjectNode data = (ObjectNode) json.read(raw);
         String nonce = data.path("nonce").asText();
         String expected = data.path("digest").asText();
         if (MessageDigest.isEqual(expected.getBytes(StandardCharsets.UTF_8),
                 JsonData.sha256(nonce + code).getBytes(StandardCharsets.UTF_8))) {
-            return;
+            return data;
         }
         int attempts = data.path("attempts").asInt() + 1;
         if (attempts >= 5) {
             redis.delete(key);
         } else {
-            redis.execute(KEEP_TTL, List.of(key), json.write(Map.of("nonce", nonce, "digest", expected, "attempts", attempts)));
+            redis.execute(KEEP_TTL, List.of(key), json.write(data.put("attempts", attempts)));
         }
         throw new BusinessException(400, "验证码错误");
     }
