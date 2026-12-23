@@ -31,6 +31,36 @@ public interface AgentTurnMapper {
     @Select("SELECT request_id, status FROM generation_jobs WHERE session_id = #{sessionId}")
     List<JobStatus> jobStatuses(String sessionId);
 
-    @Select("SELECT EXISTS(SELECT 1 FROM generation_jobs WHERE session_id = #{sessionId})")
-    boolean hasJobs(String sessionId);
+    @Select("SELECT request_id, status FROM generation_jobs WHERE session_id = #{sessionId} FOR UPDATE")
+    List<JobStatus> lockJobStatuses(String sessionId);
+
+    @Select("SELECT to_regclass(#{relationName}) IS NOT NULL")
+    boolean relationExists(String relationName);
+
+    @Delete("""
+            DELETE FROM wild_agent_checkpoints.checkpoint_writes
+            WHERE thread_id IN (SELECT 'generation:' || request_id FROM generation_jobs WHERE session_id = #{sessionId})
+            """)
+    void deleteCheckpointWrites(String sessionId);
+
+    @Delete("""
+            DELETE FROM wild_agent_checkpoints.checkpoint_blobs
+            WHERE thread_id IN (SELECT 'generation:' || request_id FROM generation_jobs WHERE session_id = #{sessionId})
+            """)
+    void deleteCheckpointBlobs(String sessionId);
+
+    @Delete("""
+            DELETE FROM wild_agent_checkpoints.checkpoints
+            WHERE thread_id IN (SELECT 'generation:' || request_id FROM generation_jobs WHERE session_id = #{sessionId})
+            """)
+    void deleteCheckpoints(String sessionId);
+
+    @Delete("""
+            DELETE FROM generation_events
+            WHERE request_id IN (SELECT request_id FROM generation_jobs WHERE session_id = #{sessionId})
+            """)
+    void deleteJobEvents(String sessionId);
+
+    @Delete("DELETE FROM generation_jobs WHERE session_id = #{sessionId}")
+    void deleteJobs(String sessionId);
 }

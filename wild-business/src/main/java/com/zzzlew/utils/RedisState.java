@@ -44,6 +44,10 @@ public class RedisState {
         }
     }
 
+    public boolean isLeased(String suffix) {
+        return Boolean.TRUE.equals(redis.hasKey(key(suffix)));
+    }
+
     public Lease tryLease(String suffix, Duration duration, int status, String message) {
         String key = key(suffix);
         String owner = UUID.randomUUID().toString();

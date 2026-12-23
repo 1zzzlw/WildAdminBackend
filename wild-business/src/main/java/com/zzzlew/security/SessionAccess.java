@@ -1,8 +1,11 @@
 package com.zzzlew.security;
 
 import com.zzzlew.domain.entity.ConversationSession;
+import com.zzzlew.domain.entity.OperationReceipt;
 import com.zzzlew.exception.BusinessException;
 import com.zzzlew.mapper.BlueprintMapper;
+import com.zzzlew.mapper.OperationReceiptMapper;
+import com.zzzlew.utils.JsonData;
 import com.zzzlew.mapper.SessionMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -16,6 +19,7 @@ public class SessionAccess {
 
     private final SessionMapper sessions;
     private final BlueprintMapper blueprints;
+    private final OperationReceiptMapper receipts;
 
     public void validate(String id) {
         if (id == null || !SESSION_ID.matcher(id).matches()) {
@@ -39,11 +43,27 @@ public class SessionAccess {
         }
     }
 
+    // 删除凭证仅保存会话 ID，防止迟到的历史同步或 Agent 请求重新创建已删除的会话。
+    public void markDeleted(String id) {
+        OperationReceipt receipt = new OperationReceipt();
+        receipt.setId(deletionReceiptId(id));
+        receipt.setResource("session.delete");
+        receipt.setSessionId(id);
+        receipts.insertIfAbsent(receipt);
+    }
+
+    private static String deletionReceiptId(String id) {
+        return JsonData.sha256("session.delete:" + id);
+    }
+
     public ConversationSession ensure(String id, String ownerId) {
         validate(id);
         ConversationSession row = sessions.lockById(id);
         if (row != null) {
             return row;
+        }
+        if (receipts.selectById(deletionReceiptId(id)) != null) {
+            throw new BusinessException(410, "会话已删除，请新建会话");
         }
         long now = System.currentTimeMillis();
         row = new ConversationSession();

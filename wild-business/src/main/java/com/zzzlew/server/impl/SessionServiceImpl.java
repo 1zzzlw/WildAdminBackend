@@ -172,14 +172,39 @@ public class SessionServiceImpl extends ServiceImpl<SessionMapper, ConversationS
                     AccessControl.requireAdmin(user);
                 }
                 access.requireUnlocked(id);
-                if (turns.hasJobs(id)) {
-                    throw new BusinessException(409, "会话包含 Agent 任务记录，请通过 Agent 服务清理后再删除");
+                deleteGenerationRecords(id);
+                access.markDeleted(id);
+                if (!removeById(id)) {
+                    throw new BusinessException(409, "会话删除失败，请稍后重试");
                 }
-                removeById(id);
-                return Map.of("status", "deleted", "session_id", id,
-                        "blueprint_files", filenames.isEmpty() ? List.of() : List.of(filenames.get(0)));
+                return Map.of("status", "deleted", "session_id", id, "blueprint_files", filenames);
             });
         }
+    }
+
+    private void deleteGenerationRecords(String id) {
+        List<AgentTurnMapper.JobStatus> jobs = turns.lockJobStatuses(id);
+        if (jobs.isEmpty()) return;
+        for (AgentTurnMapper.JobStatus job : jobs) {
+            if ("running".equals(job.getStatus()) || "waiting_review".equals(job.getStatus())) {
+                throw new BusinessException(409, "会话仍有生成任务，请先停止任务或等待生成结束后删除");
+            }
+            if (redis.isLeased("generation:lease:" + job.getRequestId())) {
+                throw new BusinessException(409, "生成任务正在收尾，请稍后重试删除");
+            }
+        }
+        // 检查点以 generation:request_id 为 thread_id，与任务及事件在同一数据库事务中清理。
+        if (turns.relationExists("wild_agent_checkpoints.checkpoint_writes")) {
+            turns.deleteCheckpointWrites(id);
+        }
+        if (turns.relationExists("wild_agent_checkpoints.checkpoint_blobs")) {
+            turns.deleteCheckpointBlobs(id);
+        }
+        if (turns.relationExists("wild_agent_checkpoints.checkpoints")) {
+            turns.deleteCheckpoints(id);
+        }
+        turns.deleteJobEvents(id);
+        turns.deleteJobs(id);
     }
 
     @Override
