@@ -4,7 +4,8 @@
     <sql id="summaryColumns">
         s.session_id, s.owner_id, s.metadata_json, s.created_at, s.updated_at,
         CASE WHEN b.filename IS NULL THEN s.category_id ELSE b.category_id END AS category_id,
-        b.filename, b.name AS blueprint_name, b.elements_count, b.components_count, b.locked
+        b.filename, b.name AS blueprint_name, b.elements_count, b.components_count, b.locked,
+        (b.blueprint_json -> 'meta')::text AS blueprint_meta
     </sql>
 
     <sql id="counts">

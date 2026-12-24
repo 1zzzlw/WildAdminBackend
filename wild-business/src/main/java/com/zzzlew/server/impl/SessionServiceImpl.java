@@ -346,11 +346,28 @@ public class SessionServiceImpl extends ServiceImpl<SessionMapper, ConversationS
             String title = saved ? row.getBlueprintName() : name;
             name = compactTitle(title == null ? "" : title);
         }
+        JsonNode blueprintMeta = row.getBlueprintMeta() == null || row.getBlueprintMeta().isBlank()
+                ? null : json.read(row.getBlueprintMeta());
         return new SessionSummaryVO(row.getSessionId(),
                 saved ? row.getFilename() : metadata.path("filename").asText(null),
-                name, metadata.path("building_type").asText(null), row.getCategoryId(), row.getCreatedAt(),
+                name, metadata.path("building_type").asText(null),
+                metaText(blueprintMeta, "author"), metaText(blueprintMeta, "style"), metaText(blueprintMeta, "type"),
+                row.getCategoryId(), row.getCreatedAt(),
                 row.getUpdatedAt(), saved ? row.getElementsCount() : 0, saved ? row.getComponentsCount() : 0,
                 saved ? "saved" : "draft", Boolean.TRUE.equals(row.getLocked()), row.getMessageCount(), row.getTurnCount());
+    }
+
+    private static String metaText(JsonNode meta, String field) {
+        JsonNode value = meta == null ? null : meta.get(field);
+        return value != null && value.isTextual() ? cleanMetaText(value.textValue()) : null;
+    }
+
+    private static String cleanMetaText(String value) {
+        if (value == null) {
+            return null;
+        }
+        String stripped = value.strip();
+        return stripped.isEmpty() ? null : stripped;
     }
 
     private static String compactTitle(String title) {

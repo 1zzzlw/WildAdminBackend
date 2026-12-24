@@ -20,6 +20,7 @@ public interface SessionMapper extends BaseMapper<ConversationSession> {
         private Boolean locked;
         private Long messageCount;
         private Long turnCount;
+        private String blueprintMeta;
     }
 
     record Filter(boolean publicOnly, Integer limit, Long beforeTime, String beforeId,
